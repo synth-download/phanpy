@@ -149,12 +149,6 @@ function CustomEmojisModal({
   }, [instance]);
 
   const customEmojisCatList = useMemo(() => {
-    const recent = recentlyUsedCustomEmojis.filter((emoji) =>
-      customEmojis.find((e) => e.shortcode === emoji.shortcode),
-    );
-    if (recent.length) {
-      emojisCat['--recent--'] = recent;
-    }
     const unicodeCat = {};
     const customCat = {};
     const shortcodeSet = new Set(customEmojis.map((e) => e.shortcode));
@@ -177,6 +171,12 @@ function CustomEmojisModal({
         shortcodeSet.has(emoji.shortcode),
       ),
     };
+    const recent = recentlyUsedCustomEmojis.filter((emoji) =>
+        customEmojis.find((e) => e.shortcode === emoji.shortcode),
+    );
+    if (recent.length) {
+      emojisCat['--recent--'] = recent;
+    }
     if (othersCat.length) {
       emojisCat['--others--'] = othersCat;
     }
