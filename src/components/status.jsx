@@ -22,14 +22,16 @@ import { useLongPress } from 'use-long-press';
 import { useSnapshot } from 'valtio';
 
 import { api, getPreferences } from '../utils/api';
-import { langDetector } from '../utils/browser-translator';
+import { getLangDetector } from '../utils/browser-translator';
 import { useEditHistory } from '../utils/edit-history-context';
 import FilterContext from '../utils/filter-context';
 import { isFiltered } from '../utils/filters';
+import { SAVE_TERMINOLOGY } from '../utils/flags';
 import getTranslateTargetLanguage from '../utils/get-translate-target-language';
 import getHTMLText from '../utils/getHTMLText';
 import haptics from '../utils/haptics';
 import htmlContentLength from '../utils/html-content-length';
+import isSameURL from '../utils/is-same-url';
 import localeMatch from '../utils/locale-match';
 import mem from '../utils/mem';
 import niceDateTime from '../utils/nice-date-time';
@@ -41,6 +43,7 @@ import {
 } from '../utils/quote-utils';
 import RTF from '../utils/relative-time-format';
 import safeBoundingBoxPadding from '../utils/safe-bounding-box-padding';
+import setRef from '../utils/set-ref';
 import shortenNumber from '../utils/shorten-number';
 import showCompose from '../utils/show-compose';
 import showToast from '../utils/show-toast';
@@ -54,6 +57,7 @@ import visibilityIconsMap from '../utils/visibility-icons-map';
 import visibilityText from '../utils/visibility-text';
 
 import Avatar from './avatar';
+import CollectionCard from './collection-card';
 import CustomEmoji from './custom-emoji';
 import CustomEmojisModal from './custom-emojis-modal';
 import EmojiText from './emoji-text';
@@ -88,6 +92,7 @@ import TranslationBlock from './translation-block';
 
 const SHOW_COMMENT_COUNT_LIMIT = 280;
 const INLINE_TRANSLATE_LIMIT = 140;
+const MAX_COLLECTIONS = 4;
 
 const accountQueue = new PQueue({
   concurrency: 1,
@@ -227,6 +232,7 @@ const detectLang = pmem(async (text) => {
     return null;
   }
 
+  const langDetector = await getLangDetector();
   if (langDetector) {
     const langs = await langDetector.detect(text);
     console.groupCollapsed(
@@ -458,6 +464,7 @@ function Status({
     editedAt,
     filtered,
     card,
+    taggedCollections,
     createdAt,
     inReplyToId,
     inReplyToAccountId,
@@ -606,7 +613,11 @@ function Status({
           onMouseEnter={debugHover}
         >
           <div class="status-pre-meta">
-            <Icon icon="group" size="l" alt={t`Group`} />{' '}
+            <Icon
+              icon="group"
+              size="l"
+              alt={t({ message: 'Group', context: 'account type' })}
+            />{' '}
             <NameText account={status.account} instance={instance} showAvatar />
           </div>
           <Status
@@ -629,9 +640,14 @@ function Status({
         onMouseEnter={debugHover}
       >
         <div class="status-pre-meta">
-          <Icon icon="rocket" size="l" />{' '}
+          <Icon icon="rocket" />{' '}
           <Trans>
-            <NameText account={status.account} instance={instance} showAvatar />{' '}
+            <NameText
+              account={status.account}
+              instance={instance}
+              showAvatar
+              subtle={snapStates.settings.postUsernameOnly}
+            />{' '}
             <span>boosted</span>
           </Trans>
         </div>
@@ -687,7 +703,7 @@ function Status({
   // const targetLanguage = getTranslateTargetLanguage(true);
   // const contentTranslationHideLanguages =
   //   snapStates.settings.contentTranslationHideLanguages || [];
-  const { contentTranslation, contentTranslationAutoInline } =
+  const { contentTranslation, contentTranslationAutoInline, hidePostMetrics } =
     snapStates.settings;
   if (!contentTranslation) enableTranslate = false;
   const inlineTranslate = useMemo(() => {
@@ -1045,8 +1061,15 @@ function Status({
       if (!isSizeLarge && done) {
         showToast(
           bookmarked
-            ? t`Unbookmarked @${username || acct}'s post`
-            : t`Bookmarked @${username || acct}'s post`,
+            ? SAVE_TERMINOLOGY
+              ? t({
+                  message: `Removed @${username || acct}'s post from Saved`,
+                  comment: '"Saved" is Saved Posts.',
+                })
+              : t`Unbookmarked @${username || acct}'s post`
+            : SAVE_TERMINOLOGY
+              ? t`Saved @${username || acct}'s post`
+              : t`Bookmarked @${username || acct}'s post`,
         );
       }
     } catch (e) {}
@@ -1198,7 +1221,7 @@ function Status({
     <>
       <Icon icon="comment" />
       <span>
-        {repliesCount > 0
+        {!hidePostMetrics && repliesCount > 0
           ? shortenNumber(repliesCount)
           : tooManyMentions
             ? t`Reply…`
@@ -1378,7 +1401,7 @@ function Status({
                 <Icon icon="rocket" />
               )}
               <span>
-                {reblogsCount > 0 || quotesCount > 0
+                {!hidePostMetrics && (reblogsCount > 0 || quotesCount > 0)
                   ? `${reblogsCount > 0 ? shortenNumber(reblogsCount) : ''}${
                       reblogsCount > 0 && quotesCount > 0 ? '+' : ''
                     }${quotesCount > 0 ? shortenNumber(quotesCount) : ''}`
@@ -1395,7 +1418,7 @@ function Status({
             >
               <Icon icon="heart" />
               <span>
-                {favouritesCount > 0
+                {!hidePostMetrics && favouritesCount > 0
                   ? shortenNumber(favouritesCount)
                   : favourited
                     ? t`Unlike`
@@ -1408,7 +1431,22 @@ function Status({
                 className={`menu-bookmark ${bookmarked ? 'checked' : ''}`}
               >
                 <Icon icon="bookmark" />
-                <span>{bookmarked ? t`Unbookmark` : t`Bookmark`}</span>
+                <span>
+                  {bookmarked
+                    ? SAVE_TERMINOLOGY
+                      ? t({
+                          message: 'Unsave',
+                          context: 'saved post',
+                          comment: 'Short for "Remove from Saved".',
+                        })
+                      : t`Unbookmark`
+                    : SAVE_TERMINOLOGY
+                      ? t({
+                          message: 'Save',
+                          context: 'saved post',
+                        })
+                      : t`Bookmark`}
+                </span>
               </MenuItem>
             )}
           </div>
@@ -1442,9 +1480,14 @@ function Status({
               }}
             >
               <Icon icon="quote" />
-              <span>
+              <span class="menu-grow">
                 <Trans>View Quotes</Trans>
               </span>
+              {!hidePostMetrics && quotesCount > 0 && (
+                <small class="more-insignificant">
+                  {shortenNumber(quotesCount)}
+                </small>
+              )}
             </MenuItem>
           )}
           {quote?.quotedStatus?.quote && (
@@ -1554,9 +1597,7 @@ function Status({
                 <span class="bidi-isolate">@{username || acct}</span>
               </Trans>
               <br />
-              <span class="more-insignificant">
-                {_(visibilityText[visibility])} • {createdDateText}
-              </span>
+              <span class="more-insignificant">{createdDateText}</span>
             </small>
           </MenuLink>
         </>
@@ -1758,44 +1799,42 @@ function Status({
                     </span>
                   </MenuItem>
                 )}
-                {isSizeLarge && (
-                  <MenuConfirm
-                    subMenu
-                    confirmLabel={
-                      <>
-                        <Icon icon="trash" />
-                        <span>
-                          <Trans>Delete this post?</Trans>
-                        </span>
-                      </>
-                    }
-                    itemProps={{
-                      className: 'danger',
-                    }}
-                    menuItemClassName="danger"
-                    onClick={() => {
-                      // const yes = confirm('Delete this post?');
-                      // if (yes) {
-                      (async () => {
-                        try {
-                          await masto.v1.statuses.$select(id).remove();
-                          const cachedStatus = getStatus(id, instance);
-                          cachedStatus._deleted = true;
-                          showToast(t`Post deleted`);
-                        } catch (e) {
-                          console.error(e);
-                          showToast(t`Unable to delete post`);
-                        }
-                      })();
-                      // }
-                    }}
-                  >
-                    <Icon icon="trash" />
-                    <span>
-                      <Trans>Delete…</Trans>
-                    </span>
-                  </MenuConfirm>
-                )}
+                <MenuConfirm
+                  subMenu
+                  confirmLabel={
+                    <>
+                      <Icon icon="trash" />
+                      <span>
+                        <Trans>Delete this post?</Trans>
+                      </span>
+                    </>
+                  }
+                  itemProps={{
+                    className: 'danger',
+                  }}
+                  menuItemClassName="danger"
+                  onClick={() => {
+                    // const yes = confirm('Delete this post?');
+                    // if (yes) {
+                    (async () => {
+                      try {
+                        await masto.v1.statuses.$select(id).remove();
+                        const cachedStatus = getStatus(id, instance);
+                        cachedStatus._deleted = true;
+                        showToast(t`Post deleted`);
+                      } catch (e) {
+                        console.error(e);
+                        showToast(t`Unable to delete post`);
+                      }
+                    })();
+                    // }
+                  }}
+                >
+                  <Icon icon="trash" />
+                  <span>
+                    <Trans>Delete…</Trans>
+                  </span>
+                </MenuConfirm>
               </div>
             </>
           )}
@@ -2120,6 +2159,13 @@ function Status({
     snapStates.statusThreadNumber[sKey],
   ]);
 
+  // 1st post of thread or quoted post: meta, otherwise pre-content
+  const threadBadge =
+    isThread &&
+    (withinContext || snapStates.statusThreadNumber[sKey] === 1 || !!quoted
+      ? 'meta'
+      : 'pre-content');
+
   const showCommentHint = useMemo(() => {
     return (
       enableCommentHint &&
@@ -2179,6 +2225,19 @@ function Status({
       ? forceShowQuoteCount(quotesCount)
       : forceShowQuoteCount && quotesCount > 0;
 
+  const collectionsWithCard = useMemo(() => {
+    const tc = taggedCollections ?? [];
+    const cardUrl = card?.url;
+    const matchIndex = tc.findIndex((c) => isSameURL(c.url, cardUrl));
+
+    if (matchIndex === -1) return [];
+
+    const matched = tc[matchIndex];
+    const others = tc.filter((_, i) => i !== matchIndex);
+
+    return [matched, ...others].slice(0, MAX_COLLECTIONS);
+  }, [taggedCollections, card?.url]);
+
   return (
     <StatusParent>
       {showReplyParent && !!(inReplyToId && inReplyToAccountId) && (
@@ -2196,19 +2255,19 @@ function Status({
             node?.closest?.(
               '.timeline-item, .timeline-item-alt, .status-link, .status-focus',
             ) || node;
-          rRef.current = nodeRef;
-          fRef.current = nodeRef;
-          dRef.current = nodeRef;
-          bRef.current = nodeRef;
-          xRef.current = nodeRef;
-          qRef.current = nodeRef;
+          setRef(rRef, nodeRef);
+          setRef(fRef, nodeRef);
+          setRef(dRef, nodeRef);
+          setRef(bRef, nodeRef);
+          setRef(xRef, nodeRef);
+          setRef(qRef, nodeRef);
         }}
         tabindex="-1"
         class={`status ${
           !withinContext && inReplyToId && inReplyToAccount
             ? 'status-reply-to'
             : ''
-        } visibility-${visibility} ${_pinned ? 'status-pinned' : ''} ${
+        } ${quote ? 'status-quote' : ''} visibility-${visibility} ${_pinned ? 'status-pinned' : ''} ${
           SIZE_CLASS[size]
         } ${_deleted ? 'status-deleted' : ''} ${quoted ? 'status-card' : ''} ${
           isContextMenuOpen ? 'status-menu-open' : ''
@@ -2254,9 +2313,9 @@ function Status({
             onClose={(e) => {
               setIsContextMenuOpen(false);
               // statusRef.current?.focus?.();
-              if (e?.reason === 'click') {
-                statusRef.current?.closest('[tabindex]')?.focus?.();
-              }
+              // if (e?.reason === 'click') {
+              //   statusRef.current?.closest('[tabindex]')?.focus?.();
+              // }
             }}
             portal={{
               target: document.body,
@@ -2350,7 +2409,14 @@ function Status({
                 class="bookmark"
                 icon="bookmark"
                 size="s"
-                alt={t`Bookmarked`}
+                alt={
+                  SAVE_TERMINOLOGY
+                    ? t({
+                        message: 'Saved',
+                        comment: 'Post is saved to Saved Posts.',
+                      })
+                    : t`Bookmarked`
+                }
               />
             )}
             {_pinned && (
@@ -2363,7 +2429,7 @@ function Status({
             href={accountURL}
             tabindex="-1"
             // target="_blank"
-            title={`@${acct}`}
+            title={`@${punycode.toUnicode(acct)}`}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -2385,14 +2451,25 @@ function Status({
           {!!(status.account || createdAt) && (
             <div class="meta">
               <span class="meta-name">
-                <NameText
-                  account={status.account}
-                  instance={instance}
-                  showAvatar={size === 's'}
-                  showAcct={isSizeLarge}
-                />
+                <span class="meta-name-inner">
+                  <NameText
+                    account={status.account}
+                    instance={instance}
+                    showAvatar={size === 's'}
+                    showAcct={isSizeLarge}
+                    subtle={
+                      snapStates.settings.postUsernameOnly && !isSizeLarge
+                    }
+                  />
+                </span>
+                {visibility === 'private' && (
+                  <span class="meta-name-extras">
+                    <Icon icon="chevron-right" />{' '}
+                    {_(visibilityText[visibility])}
+                  </span>
+                )}
               </span>
-              {withinContext && isThread && (
+              {threadBadge === 'meta' && (
                 <ThreadBadge
                   showIcon={isSizeLarge}
                   index={snapStates.statusThreadNumber[sKey]}
@@ -2453,12 +2530,6 @@ function Status({
                           one: '# reply',
                           other: '# replies',
                         })}
-                      />
-                    ) : visibility !== 'public' && visibility !== 'direct' ? (
-                      <Icon
-                        icon={visibilityIconsMap[visibility]}
-                        alt={_(visibilityText[visibility])}
-                        size="s"
                       />
                     ) : editedAt && size === 's' ? (
                       <Icon icon="pencil" size="s" alt={t`Edited`} />
@@ -2535,24 +2606,24 @@ function Status({
                 ))}
             </div>
           )}
-          {(visibility === 'direct' || !withinContext) && (
-            <LazyRender id={sKey} class="pre-content-container">
-              {visibility === 'direct' && (
-                <>
-                  <div class="status-direct-badge">
-                    <Trans>Private mention</Trans>
-                  </div>{' '}
-                </>
-              )}
-              {!withinContext &&
-                (isThread ? (
-                  <ThreadBadge
-                    showIcon
-                    showText
-                    index={snapStates.statusThreadNumber[sKey]}
-                  />
-                ) : (
-                  !!inReplyToId &&
+          <LazyRender id={sKey} class="pre-content-container">
+            {visibility === 'direct' && (
+              <>
+                <div class="status-direct-badge">
+                  <Trans>Private mention</Trans>
+                </div>{' '}
+              </>
+            )}
+            {!withinContext &&
+              (isThread
+                ? threadBadge === 'pre-content' && (
+                    <ThreadBadge
+                      showIcon
+                      showText
+                      index={snapStates.statusThreadNumber[sKey]}
+                    />
+                  )
+                : !!inReplyToId &&
                   !!inReplyToAccount &&
                   (!!spoilerText ||
                     !mentions.find((mention) => {
@@ -2566,10 +2637,8 @@ function Status({
                         short
                       />
                     </div>
-                  )
-                ))}
-            </LazyRender>
-          )}
+                  ))}
+          </LazyRender>
           <div
             class={`content-container ${
               spoilerText ||
@@ -2874,13 +2943,26 @@ function Status({
                   collapsed={!isSizeLarge && !withinContext}
                   fallbackQuote={quote}
                 />
-                {!!card &&
-                  /^https/i.test(card?.url) &&
-                  !sensitive &&
-                  !spoilerText &&
-                  !poll &&
+                {!poll &&
                   !mediaAttachments.length &&
-                  !snapStates.statusQuotes[sKey] && (
+                  !snapStates.statusQuotes[sKey] &&
+                  (collectionsWithCard.length ? (
+                    <div class="collections-container">
+                      {collectionsWithCard.map((collection) => (
+                        <CollectionCard
+                          key={collection.id}
+                          collection={collection}
+                          instance={currentInstance}
+                          creatorAccount={
+                            collection.accountId === accountId
+                              ? status.account
+                              : undefined
+                          }
+                          size={size}
+                        />
+                      ))}
+                    </div>
+                  ) : !!card && /^https/i.test(card?.url) ? (
                     <StatusCard
                       card={card}
                       selfReferential={
@@ -2891,25 +2973,44 @@ function Status({
                       )}
                       instance={currentInstance}
                     />
-                  )}
+                  ) : taggedCollections?.length ? (
+                    <div class="collections-container">
+                      {/* Limit to 4, for now. */}
+                      {taggedCollections.slice(0, 4).map((collection) => (
+                        <CollectionCard
+                          key={collection.id}
+                          collection={collection}
+                          instance={currentInstance}
+                          creatorAccount={
+                            collection.accountId === accountId
+                              ? status.account
+                              : undefined
+                          }
+                          size={size}
+                        />
+                      ))}
+                    </div>
+                  ) : null)}
                 {size !== 's' && <StatusTags tags={tags} content={content} />}
               </>
             )}
           </div>
-          {!isSizeLarge && (showCommentCount || showQuoteCount) && (
-            <div class="content-comment-hint insignificant">
-              {showCommentCount && (
-                <>
-                  <Icon icon="comment2" alt={t`Replies`} /> {repliesCount}
-                </>
-              )}{' '}
-              {showQuoteCount && (
-                <>
-                  <Icon icon="quote" alt={t`Quotes`} /> {quotesCount}
-                </>
-              )}
-            </div>
-          )}
+          {!isSizeLarge &&
+            !hidePostMetrics &&
+            (showCommentCount || showQuoteCount) && (
+              <div class="content-comment-hint insignificant">
+                {showCommentCount && (
+                  <>
+                    <Icon icon="comment2" alt={t`Replies`} /> {repliesCount}
+                  </>
+                )}{' '}
+                {showQuoteCount && (
+                  <>
+                    <Icon icon="quote" alt={t`Quotes`} /> {quotesCount}
+                  </>
+                )}
+              </div>
+            )}
           {isSizeLarge && (
             <>
               <div class="extra-meta">
@@ -2919,8 +3020,6 @@ function Status({
                   </span>
                 ) : (
                   <>
-                    <Icon icon={visibilityIconsMap[visibility]} alt="" />{' '}
-                    <span>{_(visibilityText[visibility])}</span> &bull;{' '}
                     <a href={url} target="_blank" rel="noopener">
                       {
                         // within a day
@@ -2959,6 +3058,15 @@ function Status({
                           {editedDateText}
                         </time>
                       </span>
+                    )}{' '}
+                    {visibility !== 'private' && (
+                      <>
+                        &bull;{' '}
+                        {visibility !== 'public' && visibility !== 'direct' && (
+                          <Icon icon={visibilityIconsMap[visibility]} alt="" />
+                        )}{' '}
+                        <span>{_(visibilityText[visibility])}</span>
+                      </>
                     )}
                   </>
                 )}
@@ -3106,7 +3214,7 @@ function Status({
                         <span class="menu-grow">
                           {reblogged ? t`Unboost` : t`Boost`}
                         </span>
-                        {reblogsCount > 0 && (
+                        {!hidePostMetrics && reblogsCount > 0 && (
                           <small class="more-insignificant">
                             {shortenNumber(reblogsCount)}
                           </small>
@@ -3144,11 +3252,6 @@ function Status({
                             ) : (
                               <span class="menu-grow">{quoteText}</span>
                             )}
-                            {quotesCount > 0 && (
-                              <small class="more-insignificant">
-                                {shortenNumber(quotesCount)}
-                              </small>
-                            )}
                           </MenuItem>
                         )}
                         {(DEV || !supportsNativeQuote()) && (
@@ -3169,6 +3272,26 @@ function Status({
                               <small class="tag collapsed">DEV</small>
                             )}
                           </MenuItem>
+                        )}
+                        {supportsNativeQuote() && quotesCount > 0 && (
+                          <>
+                            <MenuDivider />
+                            <MenuItem
+                              onClick={() => {
+                                setShowQuotes(true);
+                              }}
+                            >
+                              <Icon icon="quote" />
+                              <span class="menu-grow">
+                                <Trans>View Quotes</Trans>
+                              </span>
+                              {!hidePostMetrics && (
+                                <small class="more-insignificant">
+                                  {shortenNumber(quotesCount)}
+                                </small>
+                              )}
+                            </MenuItem>
+                          </>
                         )}
                       </>
                     }
@@ -3208,12 +3331,39 @@ function Status({
                     }}
                   />
                 </div>
+                <div class="spacer" />
                 {supports('@mastodon/post-bookmark') && (
                   <div class="action">
                     <StatusButton
                       checked={bookmarked}
-                      title={[t`Bookmark`, t`Unbookmark`]}
-                      alt={[t`Bookmark`, t`Bookmarked`]}
+                      title={
+                        SAVE_TERMINOLOGY
+                          ? [
+                              t({
+                                message: 'Save',
+                                context: 'saved post',
+                              }),
+                              t({
+                                message: 'Remove from Saved',
+                                comment: '"Saved" is Saved Posts.',
+                              }),
+                            ]
+                          : [t`Bookmark`, t`Unbookmark`]
+                      }
+                      alt={
+                        SAVE_TERMINOLOGY
+                          ? [
+                              t({
+                                message: 'Save',
+                                context: 'saved post',
+                              }),
+                              t({
+                                message: 'Saved',
+                                comment: 'Post is saved to Saved Posts.',
+                              }),
+                            ]
+                          : [t`Bookmark`, t`Bookmarked`]
+                      }
                       class="bookmark-button"
                       icon="bookmark"
                       onClick={(e) => {
@@ -3767,22 +3917,20 @@ function FilteredStatus({
         <span class="status-filtered-info">
           <span class="status-filtered-info-1">
             {isReblog ? (
-              <Trans comment="[Name] [Visibility icon] boosted">
-                <NameText account={status.account} instance={instance} />{' '}
-                <Icon
-                  icon={visibilityIconsMap[visibility]}
-                  alt={_(visibilityText[visibility])}
-                  size="s"
+              <Trans>
+                <NameText
+                  account={status.account}
+                  instance={instance}
+                  subtle={snapStates.settings.postUsernameOnly}
                 />{' '}
-                boosted
+                <span>boosted</span>
               </Trans>
             ) : isFollowedTags ? (
               <>
-                <NameText account={status.account} instance={instance} />{' '}
-                <Icon
-                  icon={visibilityIconsMap[visibility]}
-                  alt={_(visibilityText[visibility])}
-                  size="s"
+                <NameText
+                  account={status.account}
+                  instance={instance}
+                  subtle={snapStates.settings.postUsernameOnly}
                 />{' '}
                 <span>
                   {snapStates.statusFollowedTags[sKey]
@@ -3796,11 +3944,10 @@ function FilteredStatus({
               </>
             ) : (
               <>
-                <NameText account={status.account} instance={instance} />{' '}
-                <Icon
-                  icon={visibilityIconsMap[visibility]}
-                  alt={_(visibilityText[visibility])}
-                  size="s"
+                <NameText
+                  account={status.account}
+                  instance={instance}
+                  subtle={snapStates.settings.postUsernameOnly}
                 />{' '}
                 <RelativeTime datetime={createdAtDate} format="micro" />
               </>

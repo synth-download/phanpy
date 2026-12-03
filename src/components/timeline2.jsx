@@ -9,9 +9,11 @@ import {
   useState,
 } from 'preact/hooks';
 import { useDebouncedCallback, useThrottledCallback } from 'use-debounce';
+import { subscribe, useSnapshot } from 'valtio';
 
 import { api } from '../utils/api';
 import FilterContext from '../utils/filter-context';
+import setRef from '../utils/set-ref';
 import states, { saveStatus, statusKey } from '../utils/states';
 import store from '../utils/store';
 import {
@@ -97,6 +99,8 @@ function Timeline2({
   // clearWhenRefresh,
 }) {
   const { t } = useLingui();
+  const snapStates = useSnapshot(states);
+  const autoHideBars = snapStates.settings.autoHideBars;
   const { masto } = api({ instance });
 
   const cacheKey = `timeline2-${id}`;
@@ -265,6 +269,36 @@ function Timeline2({
   const minID = useRef(cachedData.current?.minID || null);
   const maxID = useRef(cachedData.current?.maxID || null);
 
+  // Prune deleted statuses from cache
+  useEffect(() => {
+    const unsubscribe = subscribe(states, (changes) => {
+      const deletedStatusKeys = [];
+      for (const [, path, value] of changes) {
+        if (
+          path.length === 3 &&
+          path[0] === 'statuses' &&
+          path[2] === '_deleted' &&
+          value
+        ) {
+          deletedStatusKeys.push(path[1]);
+        }
+      }
+      if (deletedStatusKeys.length) {
+        const cached = store.account.get(cacheKey);
+        const cacheItems = cached?.items?.filter(
+          (item) => !deletedStatusKeys.includes(statusKey(item.id, instance)),
+        );
+        if (cacheItems?.length < cached.items.length) {
+          store.account.set(cacheKey, {
+            ...(cacheItems.length > 0 ? cached : {}),
+            items: cacheItems,
+          });
+        }
+      }
+    });
+    return unsubscribe;
+  }, [cacheKey, instance]);
+
   const loadItems = useDebouncedCallback(
     (params = {}) => {
       console.log('🔍 loadItems', { params });
@@ -279,6 +313,18 @@ function Timeline2({
 
           const { max_id, min_id } = params;
           let { value, originalValue, done } = result;
+
+          if (done && (value === undefined || value === null)) {
+            // Iterator has completed (no more pages)
+            setShowOlder(false);
+            setShowNewer(false);
+            setUIState('default');
+            __BENCHMARK.end(`timeline-${id}-load`);
+            return;
+          } else if (value === undefined || value === null) {
+            throw new Error('Timeline load failed');
+          }
+
           const hasOlder = !done;
           const minIDValue = originalValue[0]?.id;
           const maxIDValue = originalValue[originalValue.length - 1]?.id;
@@ -396,12 +442,16 @@ function Timeline2({
           scrollDirection,
           nearReachStart,
         });
-        headerRef.current.hidden = scrollDirection === 'end' && !nearReachStart;
+        headerRef.current.hidden =
+          autoHideBars &&
+          !snapStates.composerState.minimized &&
+          scrollDirection === 'end' &&
+          !nearReachStart;
       }
       // Cache scroll position on scroll
       cacheScrollAnchor();
     },
-    [cacheScrollAnchor],
+    [cacheScrollAnchor, autoHideBars, snapStates.composerState.minimized],
   );
   const { resetScrollDirection } = useScrollFn(
     {
@@ -411,6 +461,12 @@ function Timeline2({
     },
     scrollFnCallback,
   );
+  // Reveal the header when a draft is minimized so the compose button stays reachable
+  useEffect(() => {
+    if (snapStates.composerState.minimized && headerRef.current) {
+      headerRef.current.hidden = false;
+    }
+  }, [snapStates.composerState.minimized]);
 
   // Restore from cache or load fresh items on mount
   useEffect(() => {
@@ -519,9 +575,9 @@ function Timeline2({
         class="deck-container timeline-2-container"
         ref={(node) => {
           scrollableRef.current = node;
-          jRef.current = node;
-          kRef.current = node;
-          oRef.current = node;
+          setRef(jRef, node);
+          setRef(kRef, node);
+          setRef(oRef, node);
         }}
         tabIndex="-1"
         onClick={(e) => {
@@ -560,7 +616,7 @@ function Timeline2({
                 {headerStart !== null && headerStart !== undefined ? (
                   headerStart
                 ) : (
-                  <Link to="/" class="button plain home-button">
+                  <Link to="/" class="button plain4 home-button">
                     <Icon icon="home" size="l" alt={t`Home`} />
                   </Link>
                 )}
@@ -682,7 +738,7 @@ function Timeline2({
               <br />
               <br />
               <button type="button" onClick={() => loadItems()}>
-                <Trans>Try again</Trans>
+                <Trans comment="Infinitive form">Try again</Trans>
               </button>
             </p>
           )}

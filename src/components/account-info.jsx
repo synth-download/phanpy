@@ -7,12 +7,16 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useReducer,
   useRef,
   useState,
 } from 'preact/hooks';
+import punycode from 'punycode/';
+import { useSnapshot } from 'valtio';
 
 import { api } from '../utils/api';
 import enhanceContent from '../utils/enhance-content';
+import { memFetchFamiliarFollowers } from '../utils/familiar-followers';
 import getDomain from '../utils/get-domain';
 import handleContentLinks from '../utils/handle-content-links';
 import niceDateTime from '../utils/nice-date-time';
@@ -32,6 +36,7 @@ import AccountBlock from './account-block';
 import AccountHandleInfo from './account-handle-info';
 import Avatar from './avatar';
 import EditProfileSheet from './edit-profile-sheet';
+import EmailSubscriptionForm from './email-subscription-form';
 import EmojiText from './emoji-text';
 import Endorsements from './endorsements';
 import Icon from './icon';
@@ -43,15 +48,6 @@ import RelatedActions from './related-actions';
 const LIMIT = 80;
 
 const ACCOUNT_INFO_MAX_AGE = 1000 * 60 * 10; // 10 mins
-
-function fetchFamiliarFollowers(currentID, masto) {
-  return masto.v1.accounts.familiarFollowers.fetch({
-    id: [currentID],
-  });
-}
-const memFetchFamiliarFollowers = pmem(fetchFamiliarFollowers, {
-  expires: ACCOUNT_INFO_MAX_AGE,
-});
 
 async function fetchPostingStats(accountID, masto) {
   const fetchStatuses = masto.v1.accounts
@@ -140,13 +136,15 @@ function AccountInfo({
   showEndorsements = false,
 }) {
   const { i18n, t } = useLingui();
+  const { hideProfileMetrics } = useSnapshot(states.settings);
   const { masto, authenticated: currentAuthenticated } = api({
     instance,
   });
-  const { masto: currentMasto, instance: currentInstance } = api();
+  const { instance: currentInstance } = api();
   const [uiState, setUIState] = useState('default');
   const isString = typeof account === 'string';
   const [info, setInfo] = useState(isString ? null : account);
+  const [reloadCount, reload] = useReducer((c) => c + 1, 0);
 
   const sameCurrentInstance = useMemo(
     () => instance === currentInstance,
@@ -171,12 +169,13 @@ function AccountInfo({
         setUIState('error');
       }
     })();
-  }, [isString, account, fetchAccount]);
+  }, [isString, account, fetchAccount, reloadCount]);
 
   const {
     acct,
     avatar,
     avatarStatic,
+    avatarDescription,
     bot,
     createdAt,
     displayName,
@@ -187,6 +186,7 @@ function AccountInfo({
     group,
     // header,
     // headerStatic,
+    headerDescription,
     id,
     lastStatusAt,
     locked,
@@ -199,6 +199,7 @@ function AccountInfo({
     roles,
     hideCollections,
   } = info || {};
+  const unicodeAcct = acct ? punycode.toUnicode(acct) : '';
   let headerIsAvatar = false;
   let { header, headerStatic } = info || {};
   if (!header || /missing\.png$/.test(header)) {
@@ -318,13 +319,10 @@ function AccountInfo({
 
   const renderFamiliarFollowers = async (currentID) => {
     try {
-      const followers = await memFetchFamiliarFollowers(
-        currentID,
-        currentMasto,
-      );
+      const followers = await memFetchFamiliarFollowers(currentID);
       console.log('fetched familiar followers', followers);
       setFamiliarFollowers(
-        followers[0].accounts.slice(0, FAMILIAR_FOLLOWERS_LIMIT),
+        followers[0]?.accounts?.slice(0, FAMILIAR_FOLLOWERS_LIMIT) || [],
       );
     } catch (e) {
       console.error(e);
@@ -408,6 +406,11 @@ function AccountInfo({
                 </a>
               </p>
             )}
+            {isString && (
+              <button type="button" onClick={reload}>
+                <Trans comment="Infinitive form">Try again</Trans>
+              </button>
+            )}
           </div>
         )}
         {uiState === 'loading' ? (
@@ -477,7 +480,7 @@ function AccountInfo({
               {!!header && !/missing\.png$/.test(header) && (
                 <img
                   src={header}
-                  alt=""
+                  alt={headerDescription || ''}
                   class={`header-banner ${
                     headerIsAvatar ? 'header-is-avatar' : ''
                   }`}
@@ -599,6 +602,7 @@ function AccountInfo({
                           account={info}
                           instance={instance}
                           avatarSize="xxxl"
+                          avatarDescription={avatarDescription}
                           onClick={() => {}}
                         />
                       </div>
@@ -609,9 +613,9 @@ function AccountInfo({
                     </div>
                     <MenuItem
                       onClick={() => {
-                        const handleWithInstance = acct.includes('@')
-                          ? `@${acct}`
-                          : `@${acct}@${instance}`;
+                        const handleWithInstance = unicodeAcct.includes('@')
+                          ? `@${unicodeAcct}`
+                          : `@${unicodeAcct}@${punycode.toUnicode(instance)}`;
                         try {
                           navigator.clipboard.writeText(handleWithInstance);
                           showToast(t`Handle copied`);
@@ -632,9 +636,9 @@ function AccountInfo({
                           text: url,
                           arena: avatarStatic,
                           backgroundMask: headerStatic,
-                          caption: acct.includes('@')
-                            ? acct
-                            : `${acct}@${instance}`,
+                          caption: unicodeAcct.includes('@')
+                            ? unicodeAcct
+                            : `${unicodeAcct}@${punycode.toUnicode(instance)}`,
                           onScannerClick: handleScannerClick,
                         };
                       }}
@@ -658,6 +662,7 @@ function AccountInfo({
                             {
                               type: 'image',
                               url: avatarStatic,
+                              description: avatarDescription,
                             },
                           ],
                         };
@@ -676,6 +681,7 @@ function AccountInfo({
                               {
                                 type: 'image',
                                 url: headerStatic,
+                                description: headerDescription,
                               },
                             ],
                           };
@@ -728,7 +734,8 @@ function AccountInfo({
                 )}
                 {!!group && (
                   <span class="tag">
-                    <Icon icon="group" /> <Trans>Group</Trans>
+                    <Icon icon="group" />{' '}
+                    <Trans context="account type">Group</Trans>
                   </span>
                 )}
                 {/* {roles?.map((role) => (
@@ -820,25 +827,29 @@ function AccountInfo({
                           </span>
                         </span>
                       )}
-                      <Plural
-                        value={followersCount}
-                        one={
-                          <Trans>
-                            <span title={followersCount}>
-                              {shortenNumber(followersCount)}
-                            </span>{' '}
-                            Follower
-                          </Trans>
-                        }
-                        other={
-                          <Trans>
-                            <span title={followersCount}>
-                              {shortenNumber(followersCount)}
-                            </span>{' '}
-                            Followers
-                          </Trans>
-                        }
-                      />
+                      {hideProfileMetrics ? (
+                        <Trans>Followers</Trans>
+                      ) : (
+                        <Plural
+                          value={followersCount}
+                          one={
+                            <Trans>
+                              <span title={followersCount}>
+                                {shortenNumber(followersCount)}
+                              </span>{' '}
+                              Follower
+                            </Trans>
+                          }
+                          other={
+                            <Trans>
+                              <span title={followersCount}>
+                                {shortenNumber(followersCount)}
+                              </span>{' '}
+                              Followers
+                            </Trans>
+                          }
+                        />
+                      )}
                     </LinkOrDiv>
                     <LinkOrDiv
                       class="insignificant"
@@ -849,8 +860,8 @@ function AccountInfo({
                         setTimeout(() => {
                           states.showGenericAccounts = {
                             heading: t({
-                              id: 'following.stats',
                               message: 'Following',
+                              context: 'followed accounts',
                             }),
                             fetchAccounts: fetchFollowing,
                             instance,
@@ -864,17 +875,21 @@ function AccountInfo({
                         }, 0);
                       }}
                     >
-                      <Plural
-                        value={followingCount}
-                        other={
-                          <Trans>
-                            <span title={followingCount}>
-                              {shortenNumber(followingCount)}
-                            </span>{' '}
-                            Following
-                          </Trans>
-                        }
-                      />
+                      {hideProfileMetrics ? (
+                        <Trans context="followed accounts">Following</Trans>
+                      ) : (
+                        <Plural
+                          value={followingCount}
+                          other={
+                            <Trans>
+                              <span title={followingCount}>
+                                {shortenNumber(followingCount)}
+                              </span>{' '}
+                              Following
+                            </Trans>
+                          }
+                        />
+                      )}
                       <br />
                     </LinkOrDiv>
                     <LinkOrDiv
@@ -1110,6 +1125,17 @@ function AccountInfo({
                     </div>
                   </div>
                 )}
+                {!standalone && (
+                  <Link
+                    to={accountLink}
+                    class="button block view-profile-button"
+                  >
+                    <span>
+                      <Trans>View profile</Trans>
+                    </span>{' '}
+                    <Icon icon="arrow-right" />
+                  </Link>
+                )}
               </main>
               <footer>
                 <RelatedActions
@@ -1137,6 +1163,13 @@ function AccountInfo({
           )
         )}
       </div>
+      {
+        /* import.meta.env.DEV || */ !moved &&
+          info?.emailSubscriptions === true &&
+          !isSelf && (
+            <EmailSubscriptionForm accountId={id} instance={instance} />
+          )
+      }
       {!!showEditProfile && (
         <Modal
           onClose={() => {
@@ -1146,8 +1179,20 @@ function AccountInfo({
           <EditProfileSheet
             onClose={({ state, account } = {}) => {
               setShowEditProfile(false);
-              if (state === 'success' && account) {
-                onProfileUpdate(account);
+              if (state === 'success') {
+                if (account) {
+                  onProfileUpdate(account);
+                } else {
+                  (async () => {
+                    try {
+                      const updatedAccount =
+                        await masto.v1.accounts.verifyCredentials();
+                      onProfileUpdate(updatedAccount);
+                    } catch (e) {
+                      console.error(e);
+                    }
+                  })();
+                }
               }
             }}
           />

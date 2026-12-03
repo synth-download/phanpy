@@ -2,8 +2,10 @@ import { msg, t } from '@lingui/core/macro';
 import { Plural, Select, Trans, useLingui } from '@lingui/react/macro';
 import { Fragment } from 'preact';
 import { memo } from 'preact/compat';
+import { useSnapshot } from 'valtio';
 
 import { api } from '../utils/api';
+import enhanceContent from '../utils/enhance-content';
 import { isFiltered } from '../utils/filters';
 import shortenNumber from '../utils/shorten-number';
 import states, { statusKey } from '../utils/states';
@@ -11,6 +13,7 @@ import { getCurrentAccountID } from '../utils/store-utils';
 import useTruncated from '../utils/useTruncated';
 
 import Avatar from './avatar';
+import CollectionCard from './collection-card';
 import CustomEmoji from './custom-emoji';
 import FollowRequestButtons from './follow-request-buttons';
 import Icon from './icon';
@@ -38,6 +41,8 @@ const NOTIFICATION_ICONS = {
   annual_report: 'celebrate',
   quote: 'quote',
   quoted_update: 'pencil',
+  added_to_collection: 'collections',
+  collection_update: 'collections',
 };
 
 /*
@@ -97,64 +102,105 @@ const contentText = {
     account,
     postsCount,
     postType,
+    hidePostMetrics,
     components: { Subject },
-  }) => (
-    <Plural
-      value={count}
-      _1={
+  }) => {
+    if (hidePostMetrics) {
+      return (
         <Plural
-          value={postsCount}
+          value={count}
           _1={
-            <Select
-              value={postType}
-              _reply={<Trans>{account} boosted your reply.</Trans>}
-              other={<Trans>{account} boosted your post.</Trans>}
+            <Plural
+              value={postsCount}
+              _1={
+                <Select
+                  value={postType}
+                  _reply={<Trans>{account} boosted your reply.</Trans>}
+                  other={<Trans>{account} boosted your post.</Trans>}
+                />
+              }
+              other={<Trans>{account} boosted your posts.</Trans>}
             />
           }
           other={
-            <Trans>
-              {account} boosted {postsCount} of your posts.
-            </Trans>
+            <Select
+              value={postType}
+              _reply={<Trans>{account} & others boosted your reply.</Trans>}
+              other={<Trans>{account} & others boosted your post.</Trans>}
+            />
           }
         />
-      }
-      other={
-        <Select
-          value={postType}
-          _reply={
-            <Trans>
-              <Subject clickable={count > 1}>
-                <span title={count}>{shortenNumber(count)}</span> people
-              </Subject>{' '}
-              boosted your reply.
-            </Trans>
-          }
-          other={
-            <Trans>
-              <Subject clickable={count > 1}>
-                <span title={count}>{shortenNumber(count)}</span> people
-              </Subject>{' '}
-              boosted your post.
-            </Trans>
-          }
+      );
+    }
+    return (
+      <Plural
+        value={count}
+        _1={
+          <Plural
+            value={postsCount}
+            _1={
+              <Select
+                value={postType}
+                _reply={<Trans>{account} boosted your reply.</Trans>}
+                other={<Trans>{account} boosted your post.</Trans>}
+              />
+            }
+            other={
+              <Trans>
+                {account} boosted {postsCount} of your posts.
+              </Trans>
+            }
+          />
+        }
+        other={
+          <Select
+            value={postType}
+            _reply={
+              <Trans>
+                <Subject clickable={count > 1}>
+                  <span title={count}>{shortenNumber(count)}</span> people
+                </Subject>{' '}
+                boosted your reply.
+              </Trans>
+            }
+            other={
+              <Trans>
+                <Subject clickable={count > 1}>
+                  <span title={count}>{shortenNumber(count)}</span> people
+                </Subject>{' '}
+                boosted your post.
+              </Trans>
+            }
+          />
+        }
+      />
+    );
+  },
+  follow: ({ account, count, hideProfileMetrics, components: { Subject } }) => {
+    if (hideProfileMetrics) {
+      return (
+        <Plural
+          value={count}
+          _1={<Trans>{account} followed you.</Trans>}
+          other={<Trans>{account} & others followed you.</Trans>}
         />
-      }
-    />
-  ),
-  follow: ({ account, count, components: { Subject } }) => (
-    <Plural
-      value={count}
-      _1={<Trans>{account} followed you.</Trans>}
-      other={
-        <Trans>
-          <Subject clickable={count > 1}>
-            <span title={count}>{shortenNumber(count)}</span> people
-          </Subject>{' '}
-          followed you.
-        </Trans>
-      }
-    />
-  ),
+      );
+    }
+    return (
+      <Plural
+        value={count}
+        _1={<Trans>{account} followed you.</Trans>}
+        other={
+          <Trans>
+            <Subject clickable={count > 1}>
+              <span title={count}>{shortenNumber(count)}</span> people
+            </Subject>{' '}
+            followed you.
+          </Trans>
+        }
+      />
+    );
+  },
   follow_request: ({ account }) => (
     <Trans>{account} requested to follow you.</Trans>
   ),
@@ -163,50 +209,80 @@ const contentText = {
     count,
     postsCount,
     postType,
+    hidePostMetrics,
     components: { Subject },
-  }) => (
-    <Plural
-      value={count}
-      _1={
+  }) => {
+    if (hidePostMetrics) {
+      return (
         <Plural
-          value={postsCount}
+          value={count}
           _1={
-            <Select
-              value={postType}
-              _reply={<Trans>{account} liked your reply.</Trans>}
-              other={<Trans>{account} liked your post.</Trans>}
+            <Plural
+              value={postsCount}
+              _1={
+                <Select
+                  value={postType}
+                  _reply={<Trans>{account} liked your reply.</Trans>}
+                  other={<Trans>{account} liked your post.</Trans>}
+                />
+              }
+              other={<Trans>{account} liked your posts.</Trans>}
             />
           }
           other={
-            <Trans>
-              {account} liked {postsCount} of your posts.
-            </Trans>
+            <Select
+              value={postType}
+              _reply={<Trans>{account} & others liked your reply.</Trans>}
+              other={<Trans>{account} & others liked your post.</Trans>}
+            />
           }
         />
-      }
-      other={
-        <Select
-          value={postType}
-          _reply={
-            <Trans>
-              <Subject clickable={count > 1}>
-                <span title={count}>{shortenNumber(count)}</span> people
-              </Subject>{' '}
-              liked your reply.
-            </Trans>
-          }
-          other={
-            <Trans>
-              <Subject clickable={count > 1}>
-                <span title={count}>{shortenNumber(count)}</span> people
-              </Subject>{' '}
-              liked your post.
-            </Trans>
-          }
-        />
-      }
-    />
-  ),
+      );
+    }
+    return (
+      <Plural
+        value={count}
+        _1={
+          <Plural
+            value={postsCount}
+            _1={
+              <Select
+                value={postType}
+                _reply={<Trans>{account} liked your reply.</Trans>}
+                other={<Trans>{account} liked your post.</Trans>}
+              />
+            }
+            other={
+              <Trans>
+                {account} liked {postsCount} of your posts.
+              </Trans>
+            }
+          />
+        }
+        other={
+          <Select
+            value={postType}
+            _reply={
+              <Trans>
+                <Subject clickable={count > 1}>
+                  <span title={count}>{shortenNumber(count)}</span> people
+                </Subject>{' '}
+                liked your reply.
+              </Trans>
+            }
+            other={
+              <Trans>
+                <Subject clickable={count > 1}>
+                  <span title={count}>{shortenNumber(count)}</span> people
+                </Subject>{' '}
+                liked your post.
+              </Trans>
+            }
+          />
+        }
+      />
+    );
+  },
   poll: () => t`A poll you have voted in or created has ended.`,
   'poll-self': () => t`A poll you have created has ended.`,
   'poll-voted': () => t`A poll you have voted in has ended.`,
@@ -221,50 +297,84 @@ const contentText = {
     account,
     postsCount,
     postType,
+    hidePostMetrics,
     components: { Subject },
-  }) => (
-    <Plural
-      value={count}
-      _1={
+  }) => {
+    if (hidePostMetrics) {
+      return (
         <Plural
-          value={postsCount}
+          value={count}
           _1={
-            <Select
-              value={postType}
-              _reply={<Trans>{account} boosted & liked your reply.</Trans>}
-              other={<Trans>{account} boosted & liked your post.</Trans>}
+            <Plural
+              value={postsCount}
+              _1={
+                <Select
+                  value={postType}
+                  _reply={<Trans>{account} boosted & liked your reply.</Trans>}
+                  other={<Trans>{account} boosted & liked your post.</Trans>}
+                />
+              }
+              other={<Trans>{account} boosted & liked your posts.</Trans>}
             />
           }
           other={
-            <Trans>
-              {account} boosted & liked {postsCount} of your posts.
-            </Trans>
+            <Select
+              value={postType}
+              _reply={
+                <Trans>{account} & others boosted & liked your reply.</Trans>
+              }
+              other={
+                <Trans>{account} & others boosted & liked your post.</Trans>
+              }
+            />
           }
         />
-      }
-      other={
-        <Select
-          value={postType}
-          _reply={
-            <Trans>
-              <Subject clickable={count > 1}>
-                <span title={count}>{shortenNumber(count)}</span> people
-              </Subject>{' '}
-              boosted & liked your reply.
-            </Trans>
-          }
-          other={
-            <Trans>
-              <Subject clickable={count > 1}>
-                <span title={count}>{shortenNumber(count)}</span> people
-              </Subject>{' '}
-              boosted & liked your post.
-            </Trans>
-          }
-        />
-      }
-    />
-  ),
+      );
+    }
+    return (
+      <Plural
+        value={count}
+        _1={
+          <Plural
+            value={postsCount}
+            _1={
+              <Select
+                value={postType}
+                _reply={<Trans>{account} boosted & liked your reply.</Trans>}
+                other={<Trans>{account} boosted & liked your post.</Trans>}
+              />
+            }
+            other={
+              <Trans>
+                {account} boosted & liked {postsCount} of your posts.
+              </Trans>
+            }
+          />
+        }
+        other={
+          <Select
+            value={postType}
+            _reply={
+              <Trans>
+                <Subject clickable={count > 1}>
+                  <span title={count}>{shortenNumber(count)}</span> people
+                </Subject>{' '}
+                boosted & liked your reply.
+              </Trans>
+            }
+            other={
+              <Trans>
+                <Subject clickable={count > 1}>
+                  <span title={count}>{shortenNumber(count)}</span> people
+                </Subject>{' '}
+                boosted & liked your post.
+              </Trans>
+            }
+          />
+        }
+      />
+    );
+  },
   quoted_update: ({ account }) => (
     <Trans>{account} edited a post you have quoted.</Trans>
   ),
@@ -303,6 +413,12 @@ const contentText = {
   emoji_reaction: emojiText,
   'pleroma:emoji_reaction': emojiText,
   annual_report: ({ year }) => <Trans>Your {year} #Wrapstodon is here!</Trans>,
+  added_to_collection: ({ account }) => (
+    <Trans>{account} added you to a collection.</Trans>
+  ),
+  collection_update: ({ account }) => (
+    <Trans>{account} edited a collection you're in.</Trans>
+  ),
 };
 
 // account_suspension, domain_block, user_domain_block
@@ -346,6 +462,10 @@ function Notification({
   disableContextMenu,
 }) {
   const { _ } = useLingui();
+  const snapStates = useSnapshot(states);
+  const hidePostMetrics = snapStates.settings.hidePostMetrics;
+  const hideProfileMetrics = snapStates.settings.hideProfileMetrics;
+  const postUsernameOnly = snapStates.settings.postUsernameOnly;
   const { masto } = api();
   const {
     id,
@@ -355,6 +475,7 @@ function Notification({
     event,
     moderation_warning,
     annualReport,
+    collection,
     // Client-side grouped notification
     _ids,
     _accounts,
@@ -403,11 +524,27 @@ function Notification({
     if (!favsCount && reblogsCount) type = 'reblog';
   }
 
+  // Likes/boosts/follow notifications
+  const hideNotificationMetrics =
+    (hidePostMetrics &&
+      (type === 'favourite' ||
+        type === 'reblog' ||
+        type === 'favourite+reblog')) ||
+    (hideProfileMetrics && type === 'follow');
+
   let text;
   if (type === 'poll') {
     text = contentText[isSelf ? 'poll-self' : isVoted ? 'poll-voted' : 'poll'];
   } else if (contentText[type]) {
     text = contentText[type];
+  } else if (notification.fallback?.title) {
+    text = (
+      <span
+        dangerouslySetInnerHTML={{
+          __html: enhanceContent(notification.fallback.title),
+        }}
+      />
+    );
   } else {
     // Anticipate unhandled notification types, possibly from Mastodon forks or non-Mastodon instances
     // This surfaces the error to the user, hoping that users will report it
@@ -427,7 +564,11 @@ function Notification({
 
   if (typeof text === 'function') {
     const count =
-      (type === 'favourite' || type === 'reblog' || type === 'admin.sign_up' || type === 'reaction') &&
+      (type === 'favourite' ||
+        type === 'reblog' ||
+        type === 'follow' ||
+        type === 'admin.sign_up' ||
+        type === 'reaction') &&
       notificationsCount
         ? diffCount
           ? notificationsCount
@@ -438,8 +579,16 @@ function Notification({
       const targetAccount = report?.targetAccount;
       if (targetAccount) {
         text = text({
-          account: <NameText account={account} showAvatar />,
-          targetAccount: <NameText account={targetAccount} showAvatar />,
+          account: (
+            <NameText account={account} showAvatar subtle={postUsernameOnly} />
+          ),
+          targetAccount: (
+            <NameText
+              account={targetAccount}
+              showAvatar
+              subtle={postUsernameOnly}
+            />
+          ),
         });
       }
     } else if (type === 'severed_relationships') {
@@ -471,7 +620,9 @@ function Notification({
             notification.emoji.replace(/^:/, '').replace(/:$/, ''),
         ); // Emoji object instead of string
       text = text({
-        account: <NameText account={account} showAvatar />,
+        account: (
+          <NameText account={account} showAvatar subtle={postUsernameOnly} />
+        ),
         emoji: notification.emoji,
         emojiURL,
       });
@@ -482,15 +633,21 @@ function Notification({
     } else {
       text = text({
         account: account ? (
-          <NameText account={account} showAvatar />
+          <NameText account={account} showAvatar subtle={postUsernameOnly} />
         ) : (
           sampleAccounts?.[0] && (
-            <NameText account={sampleAccounts[0]} showAvatar />
+            <NameText
+              account={sampleAccounts[0]}
+              showAvatar
+              subtle={postUsernameOnly}
+            />
           )
         ),
         count,
         postsCount,
         postType: isReplyToOthers ? 'reply' : 'post',
+        hidePostMetrics,
+        hideProfileMetrics,
         components: { Subject },
       });
     }
@@ -677,6 +834,32 @@ function Notification({
                 </Link>
               </div>
             )}
+            {!!notification.fallback?.summary &&
+              (!!notification.fallback?.details ? (
+                <details class="notification-fallback-details">
+                  <summary
+                    dangerouslySetInnerHTML={{
+                      __html: enhanceContent(notification.fallback.summary),
+                    }}
+                  />
+                  <div
+                    class="notification-fallback-details-content"
+                    dangerouslySetInnerHTML={{
+                      __html: enhanceContent(notification.fallback.details),
+                    }}
+                  />
+                </details>
+              ) : (
+                <div
+                  class="notification-fallback-details"
+                  dangerouslySetInnerHTML={{
+                    __html: enhanceContent(notification.fallback.summary),
+                  }}
+                />
+              ))}
+            {!!collection && (
+              <CollectionCard collection={collection} instance={instance} />
+            )}
           </>
         )}
         {_accounts?.length > 1 && (
@@ -726,13 +909,18 @@ function Notification({
                 class="small plain"
                 data-group-keys={_groupKeys?.join(' ')}
                 onClick={handleOpenGenericAccounts}
+                title={hideNotificationMetrics ? t`More` : undefined}
               >
-                +
-                {(type === 'favourite' ||
-                  type === 'reblog' ||
-                  type === 'admin.sign_up' || 
-                  type === 'reaction') &&
-                  notificationsCount - _accounts.length}
+                {!hideNotificationMetrics && (
+                  <>
+                    +
+                    {(type === 'favourite' ||
+                      type === 'reblog' ||
+                      type === 'admin.sign_up' ||
+		      type === 'reaction') &&
+                      notificationsCount - _accounts.length}
+                  </>
+                )}
                 <Icon icon="chevron-down" />
               </button>
             ) : (
@@ -740,8 +928,10 @@ function Notification({
                 type="button"
                 class="small plain"
                 onClick={handleOpenGenericAccounts}
+                title={hideNotificationMetrics ? t`More` : undefined}
               >
-                {_accounts.length > AVATARS_LIMIT &&
+                {!hideNotificationMetrics &&
+                  _accounts.length > AVATARS_LIMIT &&
                   `+${_accounts.length - AVATARS_LIMIT}`}
                 <Icon icon="chevron-down" />
               </button>
@@ -789,8 +979,10 @@ function Notification({
                   instance ? `/${instance}/s/${status.id}` : `/s/${status.id}`
                 }
                 class="button small plain centered"
+                title={hideNotificationMetrics ? t`More` : undefined}
               >
-                +{notificationsCount - sampleAccounts.length}
+                {!hideNotificationMetrics &&
+                  `+${notificationsCount - sampleAccounts.length}`}
                 <Icon icon="chevron-right" />
               </Link>
             )}

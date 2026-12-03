@@ -4,6 +4,8 @@ import { useAutoAnimate } from '@formkit/auto-animate/preact';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { MenuDivider, MenuItem } from '@szhsin/react-menu';
 import { useReducer } from 'preact/hooks';
+import punycode from 'punycode/';
+import { matchPath } from 'react-router-dom';
 
 import Avatar from '../components/avatar';
 import Icon from '../components/icon';
@@ -17,6 +19,7 @@ import { api } from '../utils/api';
 import { revokeAccessToken } from '../utils/auth';
 import haptics from '../utils/haptics';
 import niceDateTime from '../utils/nice-date-time';
+import { removeAccountPushSettings } from '../utils/push-notifications';
 import states from '../utils/states';
 import store from '../utils/store';
 import {
@@ -28,6 +31,19 @@ import {
 
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
 
+// Pages that may not work with the switched account
+const SWITCH_BREAKING_PATHS = [
+  '/l/:id', // List ID is scoped to account
+  // Below are legacy non-instance prefix URLs
+  '/s/:id', // Post
+  '/a/:id', // Account
+  '/a/:id/c', // Account collections
+  '/c/:id', // Collection
+];
+function pathBreaksSwitch(pathname) {
+  return SWITCH_BREAKING_PATHS.some((path) => matchPath(path, pathname));
+}
+
 function Accounts({ onClose }) {
   const { t } = useLingui();
   const { masto } = api();
@@ -38,6 +54,18 @@ function Accounts({ onClose }) {
 
   const [_, reload] = useReducer((x) => x + 1, 0);
   const [accountsListParent] = useAutoAnimate();
+
+  const switchAccount = (account) => {
+    setCurrentAccountID(account.info.id);
+    const pathname = location.hash.replace(/^#/, '').split('?')[0] || '/';
+    if (pathBreaksSwitch(pathname)) {
+      // Page won't work with the switched account, reload at Home instead
+      store.local.del('pwaLastPath');
+      location.replace(location.pathname);
+    } else {
+      location.reload();
+    }
+  };
 
   return (
     <div id="accounts-container" class="sheet" tabIndex="-1">
@@ -58,8 +86,11 @@ function Accounts({ onClose }) {
               const isCurrent = account.info.id === currentAccount;
               const isDefault = i === 0; // first account is always default
               const isLoggedOut = !account.accessToken;
+              const unicodeAcct = account.info.acct
+                ? punycode.toUnicode(account.info.acct)
+                : account.info.acct;
 
-              const removeAccount = () => {
+              const removeAccount = async () => {
                 accounts.splice(i, 1);
                 saveAccounts(accounts);
                 try {
@@ -67,6 +98,7 @@ function Accounts({ onClose }) {
                     store.session.del('currentAccount');
                   }
                 } catch (e) {}
+                await removeAccountPushSettings(account);
               };
 
               const logOutAccount = async () => {
@@ -123,8 +155,7 @@ function Accounts({ onClose }) {
                         } else if (isCurrent) {
                           states.showAccount = `${account.info.username}@${account.instanceURL}`;
                         } else {
-                          setCurrentAccountID(account.info.id);
-                          location.reload();
+                          switchAccount(account);
                         }
                       }}
                     />
@@ -145,7 +176,7 @@ function Accounts({ onClose }) {
                     <Menu2
                       align="end"
                       menuButton={
-                        <button type="button" class="plain more-button">
+                        <button type="button" class="plain4 more-button">
                           <Icon icon="more" size="l" alt={t`More`} />
                         </button>
                       }
@@ -154,10 +185,7 @@ function Accounts({ onClose }) {
                         <>
                           <MenuItem
                             disabled={isCurrent || isLoggedOut}
-                            onClick={() => {
-                              setCurrentAccountID(account.info.id);
-                              location.reload();
-                            }}
+                            onClick={() => switchAccount(account)}
                           >
                             <Icon icon="transfer" />{' '}
                             <Trans>Switch to this account</Trans>
@@ -247,7 +275,7 @@ function Accounts({ onClose }) {
                                 <Trans>
                                   Log out{' '}
                                   <span class="bidi-isolate">
-                                    @{account.info.acct}
+                                    @{unicodeAcct}
                                   </span>
                                   ?
                                 </Trans>
@@ -259,6 +287,7 @@ function Accounts({ onClose }) {
                             await logOutAccount();
                             delete account.accessToken;
                             saveAccounts(accounts);
+                            await removeAccountPushSettings(account);
                             reload();
                           }}
                           menuExtras={
@@ -266,7 +295,7 @@ function Accounts({ onClose }) {
                               className="danger"
                               onClick={async () => {
                                 await logOutAccount();
-                                removeAccount();
+                                await removeAccount();
                                 location.href = location.pathname || '/';
                               }}
                             >
@@ -275,7 +304,7 @@ function Accounts({ onClose }) {
                                 <Trans>
                                   Log out and remove{' '}
                                   <span class="bidi-isolate">
-                                    @{account.info.acct}
+                                    @{unicodeAcct}
                                   </span>
                                 </Trans>
                               </span>
@@ -297,7 +326,7 @@ function Accounts({ onClose }) {
                                 <Trans>
                                   Remove{' '}
                                   <span class="bidi-isolate">
-                                    @{account.info.acct}
+                                    @{unicodeAcct}
                                   </span>
                                   ?
                                 </Trans>
@@ -305,8 +334,8 @@ function Accounts({ onClose }) {
                             </>
                           }
                           menuItemClassName="danger"
-                          onClick={() => {
-                            removeAccount();
+                          onClick={async () => {
+                            await removeAccount();
                             reload();
                           }}
                         >

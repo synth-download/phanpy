@@ -11,6 +11,7 @@ import {
 } from 'preact/hooks';
 
 import getCustomEmojis from '../utils/custom-emojis';
+import NF from '../utils/nf';
 import store from '../utils/store';
 
 import Icon from './icon';
@@ -22,7 +23,7 @@ const EMOJI_SIZE_MIN = 1;
 const EMOJI_SIZE_MAX = 2;
 const EMOJI_SIZE_STEP = 0.5;
 
-const CustomEmojiButton = memo(({ emoji, onClick, showCode }) => {
+const CustomEmojiButton = memo(({ emoji, onSelect, showCode }) => {
   const addEdges = (e) => {
     // Add edge-left or edge-right class based on self position relative to scrollable parent
     // If near left edge, add edge-left, if near right edge, add edge-right
@@ -44,11 +45,15 @@ const CustomEmojiButton = memo(({ emoji, onClick, showCode }) => {
     }
   };
 
+  const handleClick = useCallback(() => {
+    onSelect(`:${emoji.shortcode}:`);
+  }, [onSelect, emoji.shortcode]);
+
   return (
     <button
       type="button"
       className="plain4"
-      onClick={onClick}
+      onClick={handleClick}
       data-title={showCode ? undefined : emoji.shortcode}
       onPointerEnter={addEdges}
       onFocus={addEdges}
@@ -87,34 +92,31 @@ const CustomEmojisList = memo(({ emojis, onSelect, category }) => {
   const showMore = emojis.length > max;
 
   return (
-      <div className='emoji-grid'>
-        {emojis.slice(0, max).map((emoji) => (
-          <CustomEmojiButton
-            key={emoji.shortcode}
-            emoji={emoji}
-            onClick={() => {
-              onSelect(emoji.unicode ? emoji.unicode : `:${emoji.shortcode}:`);
-            }}
-          />
-        ))}
-        {showMore && (
-          <button
-            type="button"
-            class="plain small"
-            onClick={() => setMax(max + CUSTOM_EMOJIS_COUNT)}
-          >
-            <Trans>{i18n.number(emojis.length - max)} more…</Trans>
-          </button>
-        )}
-      </div>
+    <section className='emoji-grid'>
+      {emojis.slice(0, max).map((emoji) => (
+        <CustomEmojiButton
+          key={emoji.shortcode}
+          emoji={emoji}
+          onSelect={onSelect}
+        />
+      ))}
+      {showMore && (
+        <button
+          type="button"
+          class="plain small"
+          onClick={() => setMax(max + CUSTOM_EMOJIS_COUNT)}
+        >
+          <Trans>{NF(i18n.locale).format(emojis.length - max)} more…</Trans>
+        </button>
+      )}
+    </section>
   );
 });
 
 const CUSTOM_EMOJI_SIZE = 'composer-customEmojiSize';
 
 function CustomEmojisModal({
-  masto,
-  instance,
+  instance: propInstance,
   onClose = () => {},
   onSelect = () => {},
   defaultSearchTerm,
@@ -123,6 +125,9 @@ function CustomEmojisModal({
   const [uiState, setUIState] = useState('default');
   const customEmojisList = useRef([]);
   const [customEmojis, setCustomEmojis] = useState([]);
+  const [customInstance, setCustomInstance] = useState(null);
+  const instance = customInstance || propInstance;
+
   const recentlyUsedCustomEmojis = useMemo(
     () => store.account.get('recentlyUsedCustomEmojis') || [],
   );
@@ -131,7 +136,7 @@ function CustomEmojisModal({
     setUIState('loading');
     (async () => {
       try {
-        const [emojis, searcher] = await getCustomEmojis(instance, masto);
+        const [emojis, searcher] = await getCustomEmojis(instance);
         console.log('emojis', emojis);
         searcherRef.current = searcher;
         setCustomEmojis(emojis);
@@ -141,10 +146,9 @@ function CustomEmojisModal({
         console.error(e);
       }
     })();
-  }, []);
+  }, [instance]);
 
   const customEmojisCatList = useMemo(() => {
-    const emojisCat = {};
     const recent = recentlyUsedCustomEmojis.filter((emoji) =>
       customEmojis.find((e) => e.shortcode === emoji.shortcode),
     );
@@ -153,6 +157,8 @@ function CustomEmojisModal({
     }
     const unicodeCat = {};
     const customCat = {};
+    const shortcodeSet = new Set(customEmojis.map((e) => e.shortcode));
+    const categoryMap = new Map();
     const othersCat = [];
     customEmojis.forEach((emoji) => {
       customEmojisList.current?.push?.(emoji);
@@ -161,23 +167,31 @@ function CustomEmojisModal({
         othersCat.push(emoji);
         return;
       }
-      if (!targetCat[emoji.category]) {
-        targetCat[emoji.category] = [];
+      if (!categoryMap.has(emoji.category)) {
+        categoryMap.set(emoji.category, []);
       }
-      targetCat[emoji.category].push(emoji);
+      categoryMap.get(emoji.category).push(emoji);
     });
-    Object.assign(emojisCat, unicodeCat, customCat);
+    const emojisCat = {
+      '--recent--': recentlyUsedCustomEmojis.filter((emoji) =>
+        shortcodeSet.has(emoji.shortcode),
+      ),
+    };
     if (othersCat.length) {
       emojisCat['--others--'] = othersCat;
+    }
+    for (const [category, list] of categoryMap) {
+      emojisCat[category] = list;
     }
     return emojisCat;
   }, [customEmojis]);
 
   const scrollableRef = useRef();
   const [matches, setMatches] = useState(null);
-  const [emojiSize, setEmojiSize] = useState(
-    store.local.get(CUSTOM_EMOJI_SIZE) || EMOJI_SIZE_MIN,
-  );
+  const [emojiSize, setEmojiSize] = useState(() => {
+    const stored = Number(store.local.get(CUSTOM_EMOJI_SIZE));
+    return stored && stored >= EMOJI_SIZE_MIN ? stored : EMOJI_SIZE_MIN;
+  });
   const onEmojiSizeDecrease = useCallback(() => {
     const newSize = Math.max(EMOJI_SIZE_MIN, emojiSize - EMOJI_SIZE_STEP);
     setEmojiSize(newSize);
@@ -303,7 +317,31 @@ function CustomEmojisModal({
           {uiState === 'loading' ? (
             <Loader />
           ) : (
-            <small class="insignificant"> • {instance}</small>
+            <small class="insignificant">
+              {' '}
+              •{' '}
+              {import.meta.env.DEV ? (
+                <button
+                  type="button"
+                  class="textual"
+                  onClick={() => {
+                    const newInstance = prompt(
+                      '[DEV] Change instance. Leave blank to reset',
+                      instance,
+                    );
+                    if (newInstance && newInstance.trim()) {
+                      setCustomInstance(newInstance.trim());
+                    } else {
+                      setCustomInstance(null);
+                    }
+                  }}
+                >
+                  {instance}
+                </button>
+              ) : (
+                instance
+              )}
+            </small>
           )}
         </div>
         {hasCustomEmojis && (
@@ -341,9 +379,7 @@ function CustomEmojisModal({
                   <li key={emoji.shortcode} class="custom-emojis-match">
                     <CustomEmojiButton
                       emoji={emoji}
-                      onClick={() => {
-                        onSelectEmoji(emoji.unicode ? emoji.unicode : `:${emoji.shortcode}:`);
-                      }}
+                      onSelect={onSelectEmoji}
                       showCode
                     />
                   </li>
