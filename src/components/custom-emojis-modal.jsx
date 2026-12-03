@@ -233,6 +233,9 @@ function CustomEmojisModal({
     }
   }, [defaultSearchTerm, onFind, customEmojis]);
 
+  // The `emoji` parameter here is:
+  // - for Unicode emojis, a string with the Unicode representation of the emoji
+  // - for custom emojis, a string with their shortcode surrounded by colons
   const onSelectEmoji = useCallback(
     (emoji) => {
       onSelect?.(emoji);
