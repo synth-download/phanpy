@@ -1,3 +1,10 @@
+## synth-download phanpy
+
+a soft-fork of phanpy that adds support for queuing reposts and emoji
+reactions.
+
+---
+
 <div align="center">
   <img src="design/logo-4.svg" width="128" height="128" alt="">
 
