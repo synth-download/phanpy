@@ -293,7 +293,7 @@ msgstr "View post stats"
 #: src/components/collection-add-edit.jsx:42
 #: src/components/collection-manage-accounts.jsx:114
 #: src/components/compose.jsx:1153
-#: src/components/custom-emojis-modal.jsx:309
+#: src/components/custom-emojis-modal.jsx:310
 #: src/components/drafts.jsx:57
 #: src/components/edit-profile-sheet.jsx:262
 #: src/components/embed-modal.jsx:13
@@ -893,75 +893,75 @@ msgstr "Failed to download GIF"
 msgid "{0} more…"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:285
+#: src/components/custom-emojis-modal.jsx:286
 msgid "Recently used"
 msgstr "Recently used"
 
-#: src/components/custom-emojis-modal.jsx:286
+#: src/components/custom-emojis-modal.jsx:287
 msgid "Others"
 msgstr "Others"
 
-#: src/components/custom-emojis-modal.jsx:287
+#: src/components/custom-emojis-modal.jsx:288
 msgid "Smileys"
 msgstr "Smileys"
 
-#: src/components/custom-emojis-modal.jsx:288
+#: src/components/custom-emojis-modal.jsx:289
 msgid "People & Body"
 msgstr "People & Body"
 
-#: src/components/custom-emojis-modal.jsx:289
+#: src/components/custom-emojis-modal.jsx:290
 msgid "Components"
 msgstr "Components"
 
-#: src/components/custom-emojis-modal.jsx:290
+#: src/components/custom-emojis-modal.jsx:291
 msgid "Animals & Nature"
 msgstr "Animals & Nature"
 
-#: src/components/custom-emojis-modal.jsx:291
+#: src/components/custom-emojis-modal.jsx:292
 msgid "Food & Drink"
 msgstr "Food & Drink"
 
-#: src/components/custom-emojis-modal.jsx:292
+#: src/components/custom-emojis-modal.jsx:293
 msgid "Travel & Places"
 msgstr "Travel & Places"
 
-#: src/components/custom-emojis-modal.jsx:293
+#: src/components/custom-emojis-modal.jsx:294
 msgid "Activities"
 msgstr "Activities"
 
-#: src/components/custom-emojis-modal.jsx:294
+#: src/components/custom-emojis-modal.jsx:295
 msgid "Objects"
 msgstr "Objects"
 
-#: src/components/custom-emojis-modal.jsx:295
+#: src/components/custom-emojis-modal.jsx:296
 msgid "Symbols"
 msgstr "Symbols"
 
-#: src/components/custom-emojis-modal.jsx:296
+#: src/components/custom-emojis-modal.jsx:297
 msgid "Flags"
 msgstr "Flags"
 
-#: src/components/custom-emojis-modal.jsx:315
+#: src/components/custom-emojis-modal.jsx:316
 msgid "Custom emojis"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:360
+#: src/components/custom-emojis-modal.jsx:361
 msgid "Search emoji"
 msgstr "Search emoji"
 
-#: src/components/custom-emojis-modal.jsx:393
+#: src/components/custom-emojis-modal.jsx:394
 msgid "Error loading custom emojis"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:425
+#: src/components/custom-emojis-modal.jsx:426
 msgid "Zoom out"
 msgstr "Zoom out"
 
-#: src/components/custom-emojis-modal.jsx:433
+#: src/components/custom-emojis-modal.jsx:434
 msgid "Zoom in"
 msgstr "Zoom in"
 
-#: src/components/custom-emojis-modal.jsx:440
+#: src/components/custom-emojis-modal.jsx:441
 msgid "Custom emojis are not available on this server."
 msgstr "Custom emojis are not available on this server."
 
