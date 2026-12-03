@@ -2581,6 +2581,13 @@ body:has(#modal-container .carousel) .status .media img:hover {
 .status.large .emoji-reactions {
   cursor: default;
   margin-inline-start: calc(-50px - 12px);
+  display: flex;
+  gap: 4px;
+  button {
+    min-height: 40px;
+    max-height: 40px;
+    border: none;
+  }
 }
 
 /* ACTIONS */
@@ -3036,14 +3043,20 @@ body:has(#modal-container .carousel) .status .media img:hover {
 }
 
 .emoji-reaction {
+  margin: 0;
   display: inline-flex;
   align-items: end;
   gap: 0.5ex;
-  
   font-size: 1.5rem;
+  border-radius: 2.5em;
+  padding: 6px;
 }
 .emoji-reaction-count {
   font-size: 1.0rem;
+  margin-block: auto;
+}
+.emoji-reaction-name {
+  margin-block: auto;
 }
 
 /* EDIT HISTORY */
