@@ -46,8 +46,8 @@ const CustomEmojiButton = memo(({ emoji, onSelect, showCode }) => {
   };
 
   const handleClick = useCallback(() => {
-    onSelect(`:${emoji.shortcode}:`);
-  }, [onSelect, emoji.shortcode]);
+    onSelect(emoji.unicode ? emoji.unicode : `:${emoji.shortcode}:`);
+  }, [onSelect, emoji]);
 
   return (
     <button
