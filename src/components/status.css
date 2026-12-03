@@ -2579,14 +2579,29 @@ body:has(#modal-container .carousel) .status .media img:hover {
 /* EMOJI REACTIONS */
 
 .status.large .emoji-reactions {
+  margin-block: 0.25lh;
   cursor: default;
   margin-inline-start: calc(-50px - 12px);
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   button {
-    min-height: 40px;
-    max-height: 40px;
-    border: none;
+    font-size: 1em;
+    --height: 32px;
+    min-height: var(--height);
+    max-height: var(--height);
+    border: solid var(--hairline-width) var(--outline-color);
+    background-color: inherit;
+    color: inherit;
+    &.tag:not(.insignificant) {
+      border-color: var(--blue-color);
+    }
+    &.tag[disabled] {
+      border-style: dashed;
+    }
+    .icon {
+      vertical-align: text-top;
+    }
   }
 }
 
