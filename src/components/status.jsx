@@ -3086,7 +3086,6 @@ function Status({
                   <Icon icon="emoji2" alt={_(msg`Add custom emoji`)} />
                 </button>
                 {!!(reactions ?? emojiReactions)?.length && (reactions ?? emojiReactions).map((emojiReaction) => {
-                  console.log("EMOJIRE", emojiReaction)
                   const { name, count, me, url, staticUrl } = emojiReaction;
                   if (url) {
                     // Some servers return url and staticUrl
