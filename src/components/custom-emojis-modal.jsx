@@ -379,7 +379,7 @@ function CustomEmojisModal({
             {matches !== null ? (
               <ul class="custom-emojis-matches custom-emojis-list">
                 {matches.map((emoji) => (
-                  <li key={emoji.unicode ? emoji.unicode : `:${emoji.shortcode}:`} class="custom-emojis-match">
+                  <li key={emoji.unicode ? emoji.unicode : emoji.shortcode} class="custom-emojis-match">
                     <CustomEmojiButton
                       emoji={emoji}
                       onSelect={onSelectEmoji}
