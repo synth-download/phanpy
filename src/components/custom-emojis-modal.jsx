@@ -46,7 +46,7 @@ const CustomEmojiButton = memo(({ emoji, onSelect, showCode }) => {
   };
 
   const handleClick = useCallback(() => {
-    onSelect(emoji.unicode ? emoji.unicode : `:${emoji.shortcode}:`);
+    onSelect(emoji);
   }, [onSelect, emoji]);
 
   return (
@@ -233,9 +233,6 @@ function CustomEmojisModal({
     }
   }, [defaultSearchTerm, onFind, customEmojis]);
 
-  // The `emoji` parameter here is:
-  // - for Unicode emojis, a string with the Unicode representation of the emoji
-  // - for custom emojis, a string with their shortcode surrounded by colons
   const onSelectEmoji = useCallback(
     (emoji) => {
       onSelect?.(emoji);
@@ -245,7 +242,14 @@ function CustomEmojisModal({
         let recentlyUsedCustomEmojis =
           store.account.get('recentlyUsedCustomEmojis') || [];
         const recentlyUsedEmojiIndex = recentlyUsedCustomEmojis.findIndex(
-          (e) => e.shortcode === emoji.shortcode,
+          (e) => {
+            if(emoji.unicode) {
+              return e.unicode === emoji.unicode
+            }
+            else {
+              return e.shortcode === emoji.shortcode
+            }
+          },
         );
         if (recentlyUsedEmojiIndex !== -1) {
           // Move emoji to index 0
@@ -256,7 +260,14 @@ function CustomEmojisModal({
           // Remove unavailable ones
           recentlyUsedCustomEmojis = recentlyUsedCustomEmojis.filter((e) =>
             customEmojisList.current?.find?.(
-              (emoji) => emoji.shortcode === e.shortcode,
+              (emoji) => {
+                if(e.unicode) {
+                  return e.unicode === emoji.unicode
+                }
+                else {
+                  return e.shortcode === emoji.shortcode
+                }
+              },
             ),
           );
           // Limit to 10
@@ -353,7 +364,7 @@ function CustomEmojisModal({
               e.preventDefault();
               const emoji = matches[0];
               if (emoji) {
-                onSelectEmoji(emoji.unicode ? emoji.unicode : `:${emoji.shortcode}:`);
+                onSelectEmoji(emoji);
               }
             }}
           >

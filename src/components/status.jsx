@@ -949,7 +949,7 @@ function Status({
       const done = await reactStatus(reaction);
       if (!isSizeLarge && done) {
         showToast(
-          reacts?.some(r => r.name === emoji && r.me)
+          reacts?.some(r => r.name === reaction.name && r.me)
             ? t`Unreacted @${username || acct}'s post`
             : t`Reacted @${username || acct}'s post`,
         );
@@ -3086,6 +3086,7 @@ function Status({
                   <Icon icon="emoji2" alt={_(msg`Add custom emoji`)} />
                 </button>
                 {!!(reactions ?? emojiReactions)?.length && (reactions ?? emojiReactions).map((emojiReaction) => {
+                  console.log("EMOJIRE", emojiReaction)
                   const { name, count, me, url, staticUrl } = emojiReaction;
                   if (url) {
                     // Some servers return url and staticUrl
@@ -3414,7 +3415,13 @@ function Status({
                 setShowEmoji2Picker(false);
               }}
               defaultSearchTerm={showEmoji2Picker?.defaultSearchTerm}
-              onSelect={(emojiShortcode) => reactStatusNotify(emojiShortcode)}
+              onSelect={(emoji) => (
+                // Here `emoji` is the full emoji object with both Unicode and shortcode representations.
+                // However, reactStatusNotify expects as a parameter the *name* of the emoji, as it is returned by the API.
+                // Since the same function is also used to *remove* a reaction, it's not possible to bubble the full emoji up further.
+                // So we just convert it here.
+                reactStatusNotify(emoji.unicode ? emoji.unicode : `:${emoji.shortcode}:`)
+              )}
             />
           </Modal>
         )}
