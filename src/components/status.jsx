@@ -947,9 +947,16 @@ function Status({
   const reactStatusNotify = async (reaction) => {
     try {
       const done = await reactStatus(reaction);
+      // This technically never triggers:
+      // there's no way to react to a post when it's not `isSizeLarge`.
+      // Maybe you might like to remove the `!isSizeLarge` check?
+      // It would be inconsistent with the rest of the Phanpy design language...
+      // ...but it would also provide some feedback that's currently missing when reacting
+      // as emojis reactions don't have an animation as likes and boosts do.
       if (!isSizeLarge && done) {
+        const reacts = (reactions ?? emojiReactions)
         showToast(
-          reacts?.some(r => r.name === reaction.name && r.me)
+          reacts?.some(r => r.name === reaction && r.me)
             ? t`Unreacted @${username || acct}'s post`
             : t`Reacted @${username || acct}'s post`,
         );
