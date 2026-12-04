@@ -1019,6 +1019,25 @@ function Settings({ onClose }) {
                   @cheeaun
                 </a>
               </Trans>
+              <br />
+              <Trans>
+                <a
+                  href="https://github.com/synth-download/phanpy"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Forked
+                </a>{' '}
+                by{' '}
+                <a
+                  href="https://synth.download"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  synth.download
+                </a>{' '}
+                💛
+              </Trans>
             </div>
           </div>
           <p>

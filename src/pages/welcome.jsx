@@ -71,6 +71,24 @@ function Welcome() {
             </p>
           )}
           {!DEFAULT_INSTANCE && (
+            <p>
+              <Trans>
+                <span style="color: var(--reply-to-text-color);">
+                  This Phanpy is a fork.
+                </span>
+                <br />
+                <a href="https://github.com/synth-download/phanpy" target="_blank" rel="noopener">
+                  synthy
+                </a>{' '}
+                by{' '}
+                <a href="https://synth.download" target="_blank" rel="noopener">
+                  synth.download
+                </a>{' '}
+                💛
+              </Trans>
+            </p>
+          )}
+          {!DEFAULT_INSTANCE && (
             <p class="insignificant">
               <small>
                 <Trans>

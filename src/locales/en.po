@@ -262,7 +262,7 @@ msgstr ""
 #: src/components/status.jsx:3016
 #: src/pages/catchup.jsx:77
 #: src/pages/catchup.jsx:1602
-#: src/pages/settings.jsx:1508
+#: src/pages/settings.jsx:1527
 #: src/pages/year-in-posts.jsx:1402
 msgid "Quotes"
 msgstr "Quotes"
@@ -272,7 +272,7 @@ msgstr "Quotes"
 #: src/pages/catchup.jsx:78
 #: src/pages/catchup.jsx:1601
 #: src/pages/catchup.jsx:2266
-#: src/pages/settings.jsx:1502
+#: src/pages/settings.jsx:1521
 #: src/pages/year-in-posts.jsx:1408
 msgid "Boosts"
 msgstr ""
@@ -1724,7 +1724,7 @@ msgstr "Following"
 #: src/components/shortcuts-settings.jsx:63
 #: src/components/shortcuts-settings.jsx:227
 #: src/pages/catchup.jsx:1027
-#: src/pages/welcome.jsx:154
+#: src/pages/welcome.jsx:172
 msgid "Catch-up"
 msgstr ""
 
@@ -1735,7 +1735,7 @@ msgstr ""
 #: src/pages/mentions.jsx:25
 #: src/pages/mentions.jsx:256
 #: src/pages/notifications.jsx:988
-#: src/pages/settings.jsx:1494
+#: src/pages/settings.jsx:1513
 #: src/pages/trending.jsx:384
 msgid "Mentions"
 msgstr ""
@@ -1789,7 +1789,7 @@ msgstr ""
 #: src/pages/catchup.jsx:2260
 #: src/pages/favourites.jsx:13
 #: src/pages/favourites.jsx:31
-#: src/pages/settings.jsx:1498
+#: src/pages/settings.jsx:1517
 msgid "Likes"
 msgstr ""
 
@@ -3427,7 +3427,7 @@ msgid "{index}/X"
 msgstr "{index}/X"
 
 #: src/components/timeline.jsx:579
-#: src/pages/settings.jsx:1530
+#: src/pages/settings.jsx:1549
 msgid "New posts"
 msgstr ""
 
@@ -4434,7 +4434,7 @@ msgid "{0, plural, one {Announcement} other {Announcements}}"
 msgstr ""
 
 #: src/pages/notifications.jsx:858
-#: src/pages/settings.jsx:1518
+#: src/pages/settings.jsx:1537
 msgid "Follow requests"
 msgstr ""
 
@@ -4857,97 +4857,101 @@ msgstr ""
 msgid "<0>Built</0> by <1>@cheeaun</1>"
 msgstr ""
 
-#: src/pages/settings.jsx:1030
+#: src/pages/settings.jsx:1023
+msgid "<0>synthy</0> by <1>synth.download</1> 💛"
+msgstr "<0>synthy</0> by <1>synth.download</1> 💛"
+
+#: src/pages/settings.jsx:1049
 msgid "Sponsor"
 msgstr ""
 
-#: src/pages/settings.jsx:1038
+#: src/pages/settings.jsx:1057
 msgid "Donate"
 msgstr "Donate"
 
-#: src/pages/settings.jsx:1054
+#: src/pages/settings.jsx:1073
 msgid "What's new"
 msgstr "What's new"
 
-#: src/pages/settings.jsx:1058
+#: src/pages/settings.jsx:1077
 msgid "Privacy Policy"
 msgstr ""
 
 #. placeholder {0}: WEBSITE.replace(/https?:\/\//g, '').replace(/\/$/, '')
-#: src/pages/settings.jsx:1065
+#: src/pages/settings.jsx:1084
 msgid "<0>Site:</0> {0}"
 msgstr ""
 
 #. placeholder {0}: !__FAKE_COMMIT_HASH__ && ( <span class="ib insignificant"> ( <a href={`https://github.com/cheeaun/phanpy/commit/${__COMMIT_HASH__}`} target="_blank" rel="noopener" > <RelativeTime datetime={new Date(__BUILD_TIME__)} /> </a> ) </span> )
-#: src/pages/settings.jsx:1072
+#: src/pages/settings.jsx:1091
 msgid "<0>Version:</0> <1/> {0}"
 msgstr ""
 
-#: src/pages/settings.jsx:1087
+#: src/pages/settings.jsx:1106
 msgid "Version string copied"
 msgstr ""
 
-#: src/pages/settings.jsx:1090
+#: src/pages/settings.jsx:1109
 msgid "Unable to copy version string"
 msgstr ""
 
 #. Preview of one character, in largest size
 #. Preview of one character, in smallest size
-#: src/pages/settings.jsx:1234
-#: src/pages/settings.jsx:1258
+#: src/pages/settings.jsx:1253
+#: src/pages/settings.jsx:1277
 msgid "A"
 msgstr ""
 
-#: src/pages/settings.jsx:1411
+#: src/pages/settings.jsx:1430
 msgid "Failed to update subscription. Please try again."
 msgstr ""
 
-#: src/pages/settings.jsx:1416
+#: src/pages/settings.jsx:1435
 msgid "Failed to remove subscription. Please try again."
 msgstr ""
 
-#: src/pages/settings.jsx:1423
+#: src/pages/settings.jsx:1442
 msgid "Push Notifications (beta)"
 msgstr ""
 
-#: src/pages/settings.jsx:1445
+#: src/pages/settings.jsx:1464
 msgid "Push notifications are blocked. Please enable them in your browser settings."
 msgstr ""
 
 #. placeholder {0}: [ { value: 'all', label: t`anyone`, }, { value: 'followed', label: t`people I follow`, }, { value: 'follower', label: t`followers`, }, ].map((type) => ( <option value={type.value}>{type.label}</option> ))
-#: src/pages/settings.jsx:1455
+#: src/pages/settings.jsx:1474
 msgid "Allow from <0>{0}</0>"
 msgstr ""
 
-#: src/pages/settings.jsx:1464
+#: src/pages/settings.jsx:1483
 msgid "anyone"
 msgstr ""
 
-#: src/pages/settings.jsx:1468
+#: src/pages/settings.jsx:1487
 msgid "people I follow"
 msgstr ""
 
-#: src/pages/settings.jsx:1472
+#: src/pages/settings.jsx:1491
 msgid "followers"
 msgstr ""
 
-#: src/pages/settings.jsx:1514
+#: src/pages/settings.jsx:1533
 msgid "Follows"
 msgstr ""
 
-#: src/pages/settings.jsx:1522
+#: src/pages/settings.jsx:1541
 msgid "Polls"
 msgstr ""
 
-#: src/pages/settings.jsx:1526
+#: src/pages/settings.jsx:1545
 msgid "Post edits"
 msgstr ""
 
-#: src/pages/settings.jsx:1547
+#: src/pages/settings.jsx:1566
 msgid "Push permission was not granted since your last login. You'll need to <0><1>log in</1> again to grant push permission</0>."
 msgstr ""
 
-#: src/pages/settings.jsx:1563
+#: src/pages/settings.jsx:1582
 msgid "NOTE: Push notifications only work for <0>one account</0>."
 msgstr ""
 
@@ -5091,75 +5095,79 @@ msgstr ""
 msgid "Sign up"
 msgstr ""
 
-#: src/pages/welcome.jsx:76
+#: src/pages/welcome.jsx:75
+msgid "<0>This Phanpy is a fork.</0><1/><2>synthy</2> by <3>synth.download</3> 💛"
+msgstr "<0>This Phanpy is a fork.</0><1/><2>synthy</2> by <3>synth.download</3> 💛"
+
+#: src/pages/welcome.jsx:94
 msgid "Connect your existing Mastodon/Fediverse account.<0/>Your credentials are not stored on this server."
 msgstr ""
 
-#: src/pages/welcome.jsx:96
+#: src/pages/welcome.jsx:114
 msgid "Screenshot of Phanpy home timeline on mobile device"
 msgstr "Screenshot of Phanpy home timeline on mobile device"
 
-#: src/pages/welcome.jsx:113
+#: src/pages/welcome.jsx:131
 msgid "Screenshot of Phanpy home timeline on tablet device"
 msgstr "Screenshot of Phanpy home timeline on tablet device"
 
-#: src/pages/welcome.jsx:127
+#: src/pages/welcome.jsx:145
 msgid "Screenshot of Boosts Carousel"
 msgstr ""
 
-#: src/pages/welcome.jsx:134
+#: src/pages/welcome.jsx:152
 msgid "Boosts Carousel"
 msgstr ""
 
-#: src/pages/welcome.jsx:137
+#: src/pages/welcome.jsx:155
 msgid "Visually separate original posts and re-shared posts (boosted posts)."
 msgstr ""
 
-#: src/pages/welcome.jsx:147
+#: src/pages/welcome.jsx:165
 msgid "Screenshot of Catch-up"
 msgstr "Screenshot of Catch-up"
 
-#: src/pages/welcome.jsx:157
+#: src/pages/welcome.jsx:175
 msgid "A separate timeline for followings. Email-inspired interface to sort and filter posts."
 msgstr "A separate timeline for followings. Email-inspired interface to sort and filter posts."
 
-#: src/pages/welcome.jsx:167
+#: src/pages/welcome.jsx:185
 msgid "Screenshot of nested comments thread"
 msgstr ""
 
-#: src/pages/welcome.jsx:174
+#: src/pages/welcome.jsx:192
 msgid "Nested comments thread"
 msgstr ""
 
-#: src/pages/welcome.jsx:177
+#: src/pages/welcome.jsx:195
 msgid "Effortlessly follow conversations. Semi-collapsible replies."
 msgstr ""
 
-#: src/pages/welcome.jsx:186
+#: src/pages/welcome.jsx:204
 msgid "Screenshot of multi-column UI"
 msgstr ""
 
-#: src/pages/welcome.jsx:193
+#: src/pages/welcome.jsx:211
 msgid "Single or multi-column"
 msgstr ""
 
-#: src/pages/welcome.jsx:196
+#: src/pages/welcome.jsx:214
 msgid "By default, single column for zen-mode seekers. Configurable multi-column for power users."
 msgstr ""
 
-#: src/pages/welcome.jsx:206
+#: src/pages/welcome.jsx:224
 msgid "Screenshot of multi-hashtag timeline with a form to add more hashtags"
 msgstr ""
 
-#: src/pages/welcome.jsx:213
+#: src/pages/welcome.jsx:231
 msgid "Multi-hashtag timeline"
 msgstr ""
 
-#: src/pages/welcome.jsx:216
+#: src/pages/welcome.jsx:234
 msgid "Up to 5 hashtags combined into a single timeline."
 msgstr ""
 
-#: src/pages/welcome.jsx:231
+#: src/pages/welcome.jsx:249
 msgid "<0>Built</0> by <1>@cheeaun</1>. <2>Privacy Policy</2>."
 msgstr ""
 
