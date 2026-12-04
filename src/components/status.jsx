@@ -3090,7 +3090,7 @@ function Status({
                     });
                   }}
                 >
-                  <Icon icon="emoji2" alt={_(msg`Add custom emoji`)} />
+                  <Icon icon="plus" alt={_(msg`Add custom emoji`)} />
                 </button>
                 {!!(reactions ?? emojiReactions)?.length && (reactions ?? emojiReactions).map((emojiReaction) => {
                   const { name, count, me, url, staticUrl } = emojiReaction;

@@ -2600,7 +2600,10 @@ body:has(#modal-container .carousel) .status .media img:hover {
       border-style: dashed;
     }
     .icon {
-      vertical-align: text-top;
+      /* ↓ Dirty hack to make it horizontally centered */
+      margin-top: -1px;
+      vertical-align: top;
+      color: var(--blue-color);
     }
   }
 }
