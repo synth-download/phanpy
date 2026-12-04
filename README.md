@@ -1,7 +1,15 @@
-## synth-download phanpy
+## [synthy](https://phanpy.synth.download)
 
-a soft-fork of phanpy that adds support for queuing reposts and emoji
-reactions.
+a soft-fork of phanpy that adds support for:
+- queuing reposts
+- emoji reactions (on supported instances)
+
+special thanks to:
+- @zenfyrdev (initial repost queue & emoji reactions implementation)
+- @cyrneko (rebasing to upstream because @SnenxyTengoku couldn't do it)
+- @Steffo99 (helped with rebasing)
+
+💛
 
 ---
 
