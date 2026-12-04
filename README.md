@@ -5,9 +5,9 @@ a soft-fork of phanpy that adds support for:
 - emoji reactions (on supported instances)
 
 special thanks to:
-- @zenfyrdev (initial repost queue & emoji reactions implementation)
-- @cyrneko (rebasing to upstream because @SnenxyTengoku couldn't do it)
-- @Steffo99 (helped with rebasing)
+- [@zenfyrdev](https://github.com/zenfyrdev) (initial repost queue & emoji reactions implementation)
+- [@cyrneko](https://github.com/cyrneko) (rebasing to upstream because [@SnenxyTengoku](https://github.com/SnenxyTengoku) couldn't do it)
+- [@Steffo99](https://github.com/Steffo99) (helped with rebasing)
 
 💛
 
