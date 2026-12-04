@@ -1,6 +1,5 @@
 import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { ExpirationPlugin } from 'workbox-expiration';
-import * as navigationPreload from 'workbox-navigation-preload';
 import { pageCache } from 'workbox-recipes';
 import { RegExpRoute, registerRoute, Route } from 'workbox-routing';
 import {
@@ -9,9 +8,11 @@ import {
   StaleWhileRevalidate,
 } from 'workbox-strategies';
 
-navigationPreload.enable();
-
 self.__WB_DISABLE_DEV_LOGS = true;
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim());
+});
 
 // Cache HTML pages
 pageCache({
@@ -151,6 +152,14 @@ const iconsRoute = new Route(
   new CacheFirst({
     cacheName: 'icons',
     plugins: [
+      // Only enable AssetHashPlugin in production
+      ...(import.meta.env.PROD
+        ? [
+            new AssetHashPlugin({
+              maxHashes: 2, // Keep only 2 most recent hashes of each icon
+            }),
+          ]
+        : []),
       new ExpirationPlugin({
         // Weirdly high maxEntries number, due to some old icons suddenly disappearing and not rendering
         // NOTE: Temporary fix
@@ -170,7 +179,7 @@ const assetsRoute = new Route(
   ({ request, sameOrigin }) => {
     const isAsset =
       request.destination === 'style' || request.destination === 'script';
-    const hasHash = /-[0-9a-z-]{4,}\./i.test(request.url);
+    const hasHash = /-[0-9a-z_-]{4,}\./i.test(request.url);
     return sameOrigin && isAsset && hasHash;
   },
   new StaleWhileRevalidate({
@@ -309,6 +318,18 @@ registerRoute(apiRoute);
 // PUSH NOTIFICATIONS
 // ==================
 
+function getNotificationURL({ data, tag }) {
+  const accessToken = data?.access_token;
+  return new URL(
+    `#/notifications?id=${encodeURIComponent(tag ?? '')}${
+      accessToken
+        ? `&access_token=${encodeURIComponent(btoa(accessToken))}`
+        : ''
+    }`,
+    self.registration.scope,
+  ).href;
+}
+
 self.addEventListener('push', (event) => {
   const { data } = event;
   if (data) {
@@ -343,17 +364,56 @@ self.addEventListener('push', (event) => {
           access_token,
           notification_type,
         },
+        // Let iOS own the tap so it doesn't race the worker at launch
+        navigate: getNotificationURL({
+          data: { access_token },
+          tag: notification_id,
+        }),
       }),
     );
   }
 });
 
+self.addEventListener('pushsubscriptionchange', (event) => {
+  console.warn('PUSH Subscription changed', event);
+  event.waitUntil(
+    (async () => {
+      const clients = await self.clients.matchAll({
+        type: 'window',
+        includeUncontrolled: true,
+      });
+      // No clients, app will repair on next launch
+      if (!clients.length) return;
+      const bestClient =
+        clients.find(
+          (client) => client.focused || client.visibilityState === 'visible',
+        ) || clients[0];
+      let newSubscription = null;
+      if (event.newSubscription) {
+        const { endpoint, keys } = event.newSubscription.toJSON();
+        newSubscription = { endpoint, keys };
+      }
+      bestClient.postMessage({
+        type: 'pushsubscriptionchange',
+        oldEndpoint: event.oldSubscription?.endpoint,
+        newSubscription,
+      });
+    })(),
+  );
+});
+
 self.addEventListener('notificationclick', (event) => {
   const payload = event.notification;
   console.log('NOTIFICATION CLICK payload', payload);
-  const { badge, body, data, dir, icon, lang, tag, timestamp, title } = payload;
-  const { access_token, notification_type } = data;
-  const url = `/#/notifications?id=${tag}&access_token=${btoa(access_token)}`;
+  const { data, tag } = payload;
+  const accessToken = data?.access_token;
+  // No token, falls back to current account
+  const url = getNotificationURL(payload);
+  // iOS can deliver notificationclick while the app is still launching, so
+  // the worker must not navigate there
+  // https://bugs.webkit.org/show_bug.cgi?id=268797
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  event.notification.close();
 
   event.waitUntil(
     (async () => {
@@ -361,32 +421,44 @@ self.addEventListener('notificationclick', (event) => {
         type: 'window',
         includeUncontrolled: true,
       });
-      console.log('NOTIFICATION CLICK clients 1', clients);
-      if (clients.length && 'navigate' in clients[0]) {
-        console.log('NOTIFICATION CLICK clients 2', clients);
-        const bestClient =
-          clients.find(
-            (client) => client.focused || client.visibilityState === 'visible',
-          ) || clients[0];
-        console.log('NOTIFICATION CLICK navigate', url);
-        if (bestClient) {
-          console.log('NOTIFICATION CLICK postMessage', bestClient);
-          bestClient.focus();
-          bestClient.postMessage?.({
-            type: 'notification',
-            id: tag,
-            accessToken: access_token,
-          });
-        } else {
-          console.log('NOTIFICATION CLICK openWindow', url);
-          await self.clients.openWindow(url);
+      // Real pages only, about:blank can't be navigated
+      const appClients = clients.filter((c) => /^https?:/.test(c.url));
+      const client =
+        appClients.find((c) => c.focused || c.visibilityState === 'visible') ||
+        appClients[0];
+
+      if (isIOS) {
+        // The system already opens or foregrounds the app on tap. Navigating
+        // or opening a window here races the launch and can leave it blank.
+        if (client) {
+          const focused = await client.focus().catch(() => null);
+          if (focused) {
+            client.postMessage({ type: 'notification', id: tag, accessToken });
+          }
         }
-        // }
-      } else {
-        console.log('NOTIFICATION CLICK openWindow', url);
-        await self.clients.openWindow(url);
+        return;
       }
-      await event.notification.close();
+
+      if (client) {
+        // focus() rejects if the window cannot be brought forward
+        const focused = await client.focus().catch(() => null);
+        if (focused) {
+          client.postMessage({ type: 'notification', id: tag, accessToken });
+          return;
+        }
+        try {
+          await client.navigate(url);
+          // Best-effort, the URL is applied regardless
+          await client.focus().catch(() => {});
+          return;
+        } catch (e) {
+          console.warn('NOTIFICATION CLICK navigate failed', e);
+        }
+      }
+      console.log('NOTIFICATION CLICK openWindow', url);
+      await self.clients.openWindow(url).catch((e) => {
+        console.warn('NOTIFICATION CLICK openWindow failed', e);
+      });
     })(),
   );
 });

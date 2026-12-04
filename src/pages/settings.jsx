@@ -60,6 +60,7 @@ function Settings({ onClose }) {
   const systemTargetLanguage = getTranslateTargetLanguage();
   const systemTargetLanguageText = localeCode2Text(systemTargetLanguage);
   const currentTextSize = store.local.get('textSize') || DEFAULT_TEXT_SIZE;
+  const currentTimeFormat = store.local.get('timeFormat') || 'auto';
 
   const [prefs, setPrefs] = useState(getPreferences());
   const { masto, authenticated, instance } = api();
@@ -82,10 +83,6 @@ function Settings({ onClose }) {
 
   const [expTabBarV2, setExpTabBarV2] = useState(
     store.local.get('experiments-tabBarV2') ?? false,
-  );
-
-  const [expTimeline2, setExpTimeline2] = useState(
-    store.local.get('experiments-timeline2') ?? false,
   );
 
   const disableQuotePolicy = prefs['posting:default:visibility'] === 'private';
@@ -187,6 +184,19 @@ function Settings({ onClose }) {
                       <input
                         type="radio"
                         name="theme"
+                        value="auto"
+                        defaultChecked={
+                          currentTheme !== 'light' && currentTheme !== 'dark'
+                        }
+                      />
+                      <span>
+                        <Trans>Auto</Trans>
+                      </span>
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="theme"
                         value="light"
                         defaultChecked={currentTheme === 'light'}
                       />
@@ -203,19 +213,6 @@ function Settings({ onClose }) {
                       />
                       <span>
                         <Trans>Dark</Trans>
-                      </span>
-                    </label>
-                    <label>
-                      <input
-                        type="radio"
-                        name="theme"
-                        value="auto"
-                        defaultChecked={
-                          currentTheme !== 'light' && currentTheme !== 'dark'
-                        }
-                      />
-                      <span>
-                        <Trans>Auto</Trans>
                       </span>
                     </label>
                   </div>
@@ -246,6 +243,98 @@ function Settings({ onClose }) {
                 </small>
               </span>
               <LangSelector />
+            </li>
+            <li>
+              <div>
+                <label>
+                  <Trans>Time format</Trans>
+                </label>
+              </div>
+              <div>
+                <form
+                  onInput={(e) => {
+                    e.preventDefault();
+                    const timeFormat = new FormData(e.currentTarget).get(
+                      'timeFormat',
+                    );
+                    if (timeFormat === 'auto') {
+                      store.local.del('timeFormat');
+                    } else {
+                      store.local.set('timeFormat', timeFormat);
+                    }
+                  }}
+                >
+                  <div class="radio-group">
+                    <label>
+                      <input
+                        type="radio"
+                        name="timeFormat"
+                        value="auto"
+                        defaultChecked={currentTimeFormat === 'auto'}
+                      />
+                      <span>
+                        <Trans>Auto</Trans>
+                      </span>
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="timeFormat"
+                        value="h12"
+                        defaultChecked={currentTimeFormat === 'h12'}
+                      />
+                      <span>
+                        <Trans>12-hour</Trans>
+                      </span>
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="timeFormat"
+                        value="h23"
+                        defaultChecked={currentTimeFormat === 'h23'}
+                      />
+                      <span>
+                        <Trans>24-hour</Trans>
+                      </span>
+                    </label>
+                  </div>
+                </form>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <ul class="checkbox-list">
+            <li class="block">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={!snapStates.settings.autoHideBars}
+                  onChange={(e) => {
+                    states.settings.autoHideBars = !e.target.checked;
+                  }}
+                />
+                <span>
+                  <Trans>Keep navigation bars visible while scrolling</Trans>
+                </span>
+              </label>
+            </li>
+            <li class="block">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={snapStates.settings.postUsernameOnly}
+                  onChange={(e) => {
+                    states.settings.postUsernameOnly = e.target.checked;
+                  }}
+                />
+                <span>
+                  <Trans>
+                    Show username instead of display name on timeline posts
+                  </Trans>
+                </span>
+              </label>
             </li>
           </ul>
         </section>
@@ -369,11 +458,114 @@ function Settings({ onClose }) {
             </p>
           </>
         )}
+        {authenticated && (
+          <>
+            <h3>
+              <Trans>Wellbeing</Trans>
+            </h3>
+            <section>
+              <ul class="checkbox-list">
+                <li class="block">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={snapStates.settings.hideTrendingTimeline}
+                      onChange={(e) => {
+                        states.settings.hideTrendingTimeline = e.target.checked;
+                      }}
+                    />
+                    <span>
+                      <Trans>Hide Trending timeline</Trans>
+                    </span>
+                  </label>
+                </li>
+                <li class="block">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={snapStates.settings.hideLocalTimeline}
+                      onChange={(e) => {
+                        states.settings.hideLocalTimeline = e.target.checked;
+                      }}
+                    />
+                    <span>
+                      <Trans>Hide Local timeline</Trans>
+                    </span>
+                  </label>
+                </li>
+                <li class="block">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={snapStates.settings.hideFederatedTimeline}
+                      onChange={(e) => {
+                        states.settings.hideFederatedTimeline =
+                          e.target.checked;
+                      }}
+                    />
+                    <span>
+                      <Trans>Hide Federated timeline</Trans>
+                    </span>
+                  </label>
+                </li>
+                <li class="block">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={snapStates.settings.hidePostMetrics}
+                      onChange={(e) => {
+                        states.settings.hidePostMetrics = e.target.checked;
+                      }}
+                    />
+                    <span>
+                      <Trans>Hide post metrics</Trans>
+                    </span>
+                  </label>
+                </li>
+                <li class="block">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={snapStates.settings.hideProfileMetrics}
+                      onChange={(e) => {
+                        states.settings.hideProfileMetrics = e.target.checked;
+                      }}
+                    />
+                    <span>
+                      <Trans>Hide profile metrics</Trans>
+                    </span>
+                  </label>
+                </li>
+                <li class="block">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={snapStates.settings.lowercasePostText}
+                      onChange={(e) => {
+                        states.settings.lowercasePostText = e.target.checked;
+                      }}
+                    />
+                    <span>
+                      <Trans>Lowercase timeline post text</Trans>
+                    </span>
+                  </label>
+                  <div class="sub-section insignificant">
+                    <small>
+                      <Trans>
+                        Only affects languages with letter case, like English.
+                      </Trans>
+                    </small>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </>
+        )}
         <h3>
           <Trans>Experiments</Trans>
         </h3>
         <section>
-          <ul>
+          <ul class="checkbox-list">
             <li class="block">
               <label>
                 <input
@@ -382,8 +574,10 @@ function Settings({ onClose }) {
                   onChange={(e) => {
                     states.settings.autoRefresh = e.target.checked;
                   }}
-                />{' '}
-                <Trans>Auto refresh timeline posts</Trans>
+                />
+                <span>
+                  <Trans>Auto refresh timeline posts</Trans>
+                </span>
               </label>
             </li>
             <li class="block">
@@ -394,8 +588,20 @@ function Settings({ onClose }) {
                   onChange={(e) => {
                     states.settings.boostsCarousel = e.target.checked;
                   }}
-                />{' '}
-                <Trans>Boosts carousel</Trans>
+                />
+                <span>
+                  <Trans>Boosts carousel</Trans>{' '}
+                  <button
+                    type="button"
+                    class="plain textual"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      states.showBoostsCarouselInfo = { inSettings: true };
+                    }}
+                  >
+                    <Icon icon="question" alt={t`About boosts carousel`} />
+                  </button>
+                </span>
               </label>
             </li>
             {!!TRANSLANG_INSTANCES && (
@@ -411,8 +617,10 @@ function Settings({ onClose }) {
                         states.settings.contentTranslationTargetLanguage = null;
                       }
                     }}
-                  />{' '}
-                  <Trans>Post translation</Trans>
+                  />
+                  <span>
+                    <Trans>Post translation</Trans>
+                  </span>
                 </label>
                 <div
                   class={`sub-section ${
@@ -423,7 +631,7 @@ function Settings({ onClose }) {
                 >
                   <div>
                     <label>
-                      <Trans>Translate to </Trans>{' '}
+                      <Trans>Translate to </Trans>
                       <select
                         value={targetLanguage || ''}
                         disabled={!snapStates.settings.contentTranslation}
@@ -499,7 +707,7 @@ function Settings({ onClose }) {
                                     );
                                 }
                               }}
-                            />{' '}
+                            />
                             {showCommon ? (
                               <span>
                                 {native}{' '}
@@ -542,7 +750,7 @@ function Settings({ onClose }) {
                           states.settings.contentTranslationAutoInline =
                             e.target.checked;
                         }}
-                      />{' '}
+                      />
                       <Trans>Auto inline translation</Trans>
                     </label>
                     <p class="insignificant">
@@ -563,18 +771,14 @@ function Settings({ onClose }) {
                 <label>
                   <input
                     type="checkbox"
-                    checked={expTimeline2}
+                    checked={snapStates.settings.paginatedTimeline}
                     onChange={(e) => {
-                      const { checked } = e.target;
-                      setExpTimeline2(checked);
-                      if (checked) {
-                        store.local.set('experiments-timeline2', true);
-                      } else {
-                        store.local.del('experiments-timeline2');
-                      }
+                      states.settings.paginatedTimeline = e.target.checked;
                     }}
-                  />{' '}
-                  <Trans>Paginated timeline (beta)</Trans>
+                  />
+                  <span>
+                    <Trans>Paginated timeline (beta)</Trans>
+                  </span>
                 </label>
                 <div class="sub-section insignificant">
                   <small>
@@ -597,8 +801,10 @@ function Settings({ onClose }) {
                     onChange={(e) => {
                       states.settings.composerGIFPicker = e.target.checked;
                     }}
-                  />{' '}
-                  <Trans>GIF Picker for composer</Trans>
+                  />
+                  <span>
+                    <Trans>GIF Picker for composer</Trans>
+                  </span>
                 </label>
                 <div class="sub-section insignificant">
                   <small>
@@ -630,9 +836,11 @@ function Settings({ onClose }) {
                     onChange={(e) => {
                       states.settings.mediaAltGenerator = e.target.checked;
                     }}
-                  />{' '}
-                  <Trans>Image description generator</Trans>{' '}
-                  <Icon icon="sparkles2" class="more-insignificant" />
+                  />
+                  <span>
+                    <Trans>Image description generator</Trans>{' '}
+                    <Icon icon="sparkles2" class="more-insignificant" />
+                  </span>
                 </label>
                 <div class="sub-section insignificant">
                   <small>
@@ -670,9 +878,11 @@ function Settings({ onClose }) {
                       states.settings.shortcutSettingsCloudImportExport =
                         e.target.checked;
                     }}
-                  />{' '}
-                  <Trans>"Cloud" import/export for shortcuts settings</Trans>{' '}
-                  <Icon icon="cloud" class="more-insignificant" />
+                  />
+                  <span>
+                    <Trans>"Cloud" import/export for shortcuts settings</Trans>{' '}
+                    <Icon icon="cloud" class="more-insignificant" />
+                  </span>
                 </label>
                 <div class="sub-section insignificant">
                   <small>
@@ -702,13 +912,15 @@ function Settings({ onClose }) {
                   onChange={(e) => {
                     states.settings.cloakMode = e.target.checked;
                   }}
-                />{' '}
-                <Trans>
-                  Cloak mode{' '}
-                  <span class="insignificant">
-                    (<samp>Text</samp> → <samp>████</samp>)
-                  </span>
-                </Trans>
+                />
+                <span>
+                  <Trans>
+                    Cloak mode{' '}
+                    <span class="insignificant">
+                      (<samp>Text</samp> → <samp>████</samp>)
+                    </span>
+                  </Trans>
+                </span>
               </label>
               <div class="sub-section insignificant">
                 <small>
@@ -719,31 +931,29 @@ function Settings({ onClose }) {
                 </small>
               </div>
             </li>
-            {authenticated && (
-              <li>
-                <button
-                  type="button"
-                  class="light"
-                  onClick={() => {
-                    states.showDrafts = true;
-                    states.showSettings = false;
-                  }}
-                >
-                  <Trans>Unsent drafts</Trans>
-                </button>
-              </li>
-            )}
             <li>
-              <Link to="/yip" onClick={onClose} class="button light">
-                Year in Posts
-              </Link>
-            </li>
-            <li>
-              <button-install>
-                <button type="button" class="light">
-                  <Trans>Install {CLIENT_NAME}</Trans>
-                </button>
-              </button-install>
+              <div class="sub-section actions">
+                {authenticated && (
+                  <button
+                    type="button"
+                    class="light"
+                    onClick={() => {
+                      states.showDrafts = true;
+                      states.showSettings = false;
+                    }}
+                  >
+                    <Trans>Unsent drafts</Trans>
+                  </button>
+                )}
+                <Link to="/yip" onClick={onClose} class="button light">
+                  Year in Posts
+                </Link>
+                <button-install>
+                  <button type="button" class="light">
+                    <Trans>Install {CLIENT_NAME}</Trans>
+                  </button>
+                </button-install>
+              </div>
             </li>
           </ul>
         </section>
@@ -1114,7 +1324,6 @@ function PushNotificationsSection({ onClose }) {
   const pushFormRef = useRef();
   const [allowNotifications, setAllowNotifications] = useState(false);
   const [needRelogin, setNeedRelogin] = useState(false);
-  const previousPolicyRef = useRef();
   useEffect(() => {
     (async () => {
       setUIState('loading');
@@ -1127,7 +1336,6 @@ function PushNotificationsSection({ onClose }) {
           setAllowNotifications(true);
           const { alerts, policy } = backendSubscription;
           console.log('backendSubscription', backendSubscription);
-          previousPolicyRef.current = policy;
           const { elements } = pushFormRef.current;
           const policyEl = elements.namedItem('policy');
           if (policyEl) policyEl.value = policy;
@@ -1173,6 +1381,9 @@ function PushNotificationsSection({ onClose }) {
                 poll: !!values.poll,
                 update: !!values.update,
                 status: !!values.status,
+                ...(supportsNativeQuote() && {
+                  quote: !!values.quote,
+                }),
               },
             },
           };
@@ -1187,8 +1398,6 @@ function PushNotificationsSection({ onClose }) {
               alertsCount++;
             }
           });
-          const policyChanged =
-            previousPolicyRef.current !== params.data.policy;
 
           console.log('PN Form', {
             values,
@@ -1197,22 +1406,10 @@ function PushNotificationsSection({ onClose }) {
           });
 
           if (allowNotifications && alertsCount > 0) {
-            if (policyChanged) {
-              console.debug('Policy changed.');
-              removeSubscription()
-                .then(() => {
-                  updateSubscription(params);
-                })
-                .catch((err) => {
-                  console.warn(err);
-                  alert(t`Failed to update subscription. Please try again.`);
-                });
-            } else {
-              updateSubscription(params).catch((err) => {
-                console.warn(err);
-                alert(t`Failed to update subscription. Please try again.`);
-              });
-            }
+            updateSubscription(params).catch((err) => {
+              console.warn(err);
+              alert(t`Failed to update subscription. Please try again.`);
+            });
           } else {
             removeSubscription().catch((err) => {
               console.warn(err);
@@ -1226,8 +1423,8 @@ function PushNotificationsSection({ onClose }) {
         <Trans>Push Notifications (beta)</Trans>
       </h3>
       <section>
-        <ul>
-          <li>
+        <ul class="checkbox-list">
+          <li class="block">
             <label>
               <input
                 type="checkbox"
@@ -1253,31 +1450,33 @@ function PushNotificationsSection({ onClose }) {
                     setAllowNotifications(false);
                   }
                 }}
-              />{' '}
-              <Trans>
-                Allow from{' '}
-                <select
-                  name="policy"
-                  disabled={isLoading || needRelogin || !allowNotifications}
-                >
-                  {[
-                    {
-                      value: 'all',
-                      label: t`anyone`,
-                    },
-                    {
-                      value: 'followed',
-                      label: t`people I follow`,
-                    },
-                    {
-                      value: 'follower',
-                      label: t`followers`,
-                    },
-                  ].map((type) => (
-                    <option value={type.value}>{type.label}</option>
-                  ))}
-                </select>
-              </Trans>
+              />
+              <span>
+                <Trans>
+                  Allow from{' '}
+                  <select
+                    name="policy"
+                    disabled={isLoading || needRelogin || !allowNotifications}
+                  >
+                    {[
+                      {
+                        value: 'all',
+                        label: t`anyone`,
+                      },
+                      {
+                        value: 'followed',
+                        label: t`people I follow`,
+                      },
+                      {
+                        value: 'follower',
+                        label: t`followers`,
+                      },
+                    ].map((type) => (
+                      <option value={type.value}>{type.label}</option>
+                    ))}
+                  </select>
+                </Trans>
+              </span>
             </label>
             <div
               class="shazam-container no-animation"
@@ -1302,6 +1501,14 @@ function PushNotificationsSection({ onClose }) {
                         value: 'reblog',
                         label: t`Boosts`,
                       },
+                      ...(supportsNativeQuote()
+                        ? [
+                            {
+                              value: 'quote',
+                              label: t`Quotes`,
+                            },
+                          ]
+                        : []),
                       {
                         value: 'follow',
                         label: t`Follows`,
@@ -1325,7 +1532,7 @@ function PushNotificationsSection({ onClose }) {
                     ].map((alert) => (
                       <li>
                         <label>
-                          <input type="checkbox" name={alert.value} />{' '}
+                          <input type="checkbox" name={alert.value} />
                           {alert.label}
                         </label>
                       </li>

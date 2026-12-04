@@ -8,7 +8,7 @@ msgstr ""
 "Language: cs\n"
 "Project-Id-Version: phanpy\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2025-10-14 07:01\n"
+"PO-Revision-Date: 2026-10-20 10:43\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "Plural-Forms: nplurals=4; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 3;\n"
@@ -18,63 +18,66 @@ msgstr ""
 "X-Crowdin-File: /main/src/locales/en.po\n"
 "X-Crowdin-File-ID: 18\n"
 
-#: src/components/account-block.jsx:143
+#: src/components/account-block.jsx:202
 msgid "Locked"
 msgstr "uzamčeno"
 
 #. placeholder {0}: shortenNumber(statusesCount)
-#: src/components/account-block.jsx:150
+#: src/components/account-block.jsx:209
 msgid "Posts: {0}"
 msgstr "Příspěvky: {0}"
 
-#. placeholder {0}: niceDateTime(lastStatusAt, { hideTime: true, })
-#: src/components/account-block.jsx:155
-msgid "Last posted: {0}"
-msgstr "Poslední příspěvek: {0}"
+#: src/components/account-block.jsx:215
+msgid "Last active: {date}"
+msgstr ""
 
-#: src/components/account-block.jsx:170
-#: src/components/account-info.jsx:726
+#: src/components/account-block.jsx:233
+#: src/components/account-info.jsx:732
 msgid "Automated"
 msgstr "Automaticky"
 
-#: src/components/account-block.jsx:177
-#: src/components/account-info.jsx:731
-#: src/components/status.jsx:609
+#: src/components/account-block.jsx:241
+#: src/components/account-info.jsx:738
+#: src/components/status.jsx:619
+msgctxt "account type"
 msgid "Group"
-msgstr "Skupina"
+msgstr ""
 
-#: src/components/account-block.jsx:187
+#: src/components/account-block.jsx:251
 msgid "Mutual"
 msgstr "Vzájemné"
 
-#: src/components/account-block.jsx:191
-#: src/components/related-actions.jsx:962
+#: src/components/account-block.jsx:255
+#: src/components/related-actions.jsx:1018
 msgid "Requested"
 msgstr "Vyžadováno"
 
-#: src/components/account-block.jsx:195
-#: src/components/related-actions.jsx:953
+#: src/components/account-block.jsx:259
+#: src/components/related-actions.jsx:1009
+msgctxt "follow state"
 msgid "Following"
-msgstr "Sleduji"
+msgstr ""
 
-#: src/components/account-block.jsx:199
-#: src/components/related-actions.jsx:200
+#: src/components/account-block.jsx:263
+#: src/components/related-actions.jsx:224
 msgid "Follows you"
 msgstr "Sleduje vás"
 
-#: src/components/account-block.jsx:207
-msgid "{followersCount, plural, one {# follower} other {# followers}}"
-msgstr "{followersCount, plural, one {# odpověď} few {# odpovědi} many {# odpovědi} other {# odpovědi}}"
+#. placeholder {0}: shortenNumber(followersCount)
+#. placeholder {1}: shortenNumber(followersCount)
+#: src/components/account-block.jsx:294
+msgid "{followersCount, plural, one {<0>{0}</0> follower} other {<1>{1}</1> followers}}"
+msgstr ""
 
-#: src/components/account-block.jsx:216
-#: src/components/account-info.jsx:774
+#: src/components/account-block.jsx:320
+#: src/components/account-info.jsx:781
 msgid "Verified"
 msgstr "Ověřeno"
 
 #. placeholder {0}: niceDateTime(createdAt, { hideTime: true, })
 #. placeholder {0}: niceDateTime(createdAt, { hideTime: true, })
-#: src/components/account-block.jsx:231
-#: src/components/account-info.jsx:913
+#: src/components/account-block.jsx:336
+#: src/components/account-info.jsx:928
 msgid "Joined <0>{0}</0>"
 msgstr "Připojeno <0>{0}</0>"
 
@@ -86,104 +89,126 @@ msgstr "uživatelské jméno"
 msgid "server domain name"
 msgstr "jméno domény serveru"
 
-#: src/components/account-info-mini.jsx:57
-#: src/components/account-info.jsx:796
-#: src/components/compose.jsx:2048
-#: src/pages/settings.jsx:300
+#: src/components/account-info-mini.jsx:59
+#: src/components/account-info-mini.jsx:70
+#: src/components/account-info.jsx:803
+#: src/components/account-info.jsx:831
+#: src/components/compose.jsx:2086
+#: src/pages/settings.jsx:389
 #: src/utils/visibility-text.jsx:7
 msgid "Followers"
 msgstr "Sledující"
 
-#: src/components/account-info-mini.jsx:61
-#: src/components/account-info-mini.jsx:100
-#: src/components/account-info.jsx:803
-#: src/components/account-info.jsx:861
+#: src/components/account-info-mini.jsx:63
+#: src/components/account-info-mini.jsx:106
+#: src/components/account-info.jsx:810
+#: src/components/account-info.jsx:872
 msgid "This user has chosen to not make this information available."
 msgstr "Tento uživatel se rozhodl nezpřístupnit tyto informace."
 
 #. placeholder {0}: shortenNumber(followersCount)
 #. placeholder {1}: shortenNumber(followersCount)
-#: src/components/account-info-mini.jsx:67
-#: src/components/account-info.jsx:823
+#: src/components/account-info-mini.jsx:72
+#: src/components/account-info.jsx:833
 msgid "{followersCount, plural, one {<0>{0}</0> Follower} other {<1>{1}</1> Followers}}"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/components/account-info-mini.jsx:93
-#: src/components/account-info.jsx:851
-msgid "following.stats"
+#: src/components/account-info-mini.jsx:99
+#: src/components/account-info-mini.jsx:113
+#: src/components/account-info.jsx:862
+#: src/components/account-info.jsx:879
+msgctxt "followed accounts"
+msgid "Following"
 msgstr ""
 
 #. placeholder {0}: shortenNumber(followingCount)
-#: src/components/account-info-mini.jsx:106
-#: src/components/account-info.jsx:867
+#: src/components/account-info-mini.jsx:115
+#: src/components/account-info.jsx:881
 msgid "{followingCount, plural, other {<0>{0}</0> Following}}"
 msgstr ""
 
 #. placeholder {0}: shortenNumber(statusesCount)
 #. placeholder {1}: shortenNumber(statusesCount)
-#: src/components/account-info-mini.jsx:119
-#: src/components/account-info.jsx:891
+#: src/components/account-info-mini.jsx:129
+#: src/components/account-info.jsx:906
 msgid "{statusesCount, plural, one {<0>{0}</0> Post} other {<1>{1}</1> Posts}}"
 msgstr ""
 
-#: src/components/account-info.jsx:124
+#: src/components/account-info.jsx:120
+#: src/components/account-info.jsx:1134
 msgid "View profile"
 msgstr ""
 
-#: src/components/account-info.jsx:392
+#: src/components/account-info.jsx:390
 msgid "Unable to load account."
 msgstr "Účet nelze načíst."
 
-#: src/components/account-info.jsx:407
+#: src/components/account-info.jsx:405
 msgid "Go to account page"
 msgstr "Přejít na stránku účtu"
 
-#: src/components/account-info.jsx:462
+#. Infinitive form
+#. Infinitive form
+#. Infinitive form
+#. Infinitive form
+#. Infinitive form
+#. Infinitive form
+#. Infinitive form
+#: src/components/account-info.jsx:411
+#: src/components/timeline.jsx:680
+#: src/components/timeline2.jsx:741
+#: src/pages/home.jsx:240
+#: src/pages/notifications.jsx:1091
+#: src/pages/status.jsx:1312
+#: src/pages/status.jsx:1776
+msgid "Try again"
+msgstr "Zkuste to znovu"
+
+#: src/components/account-info.jsx:465
 msgid "<0>{displayName}</0> has indicated that their new account is now:"
 msgstr "<0>{displayName}</0> naznačil, že jejich nový účet je nyní:"
 
-#: src/components/account-info.jsx:617
-#: src/components/related-actions.jsx:530
+#: src/components/account-info.jsx:621
+#: src/components/related-actions.jsx:571
 msgid "Handle copied"
 msgstr "Uživatelské jméno X zkopírováno"
 
-#: src/components/account-info.jsx:620
-#: src/components/related-actions.jsx:533
+#: src/components/account-info.jsx:624
+#: src/components/related-actions.jsx:574
 msgid "Unable to copy handle"
 msgstr "Nepodařilo se zkopírovat uživatelské jméno"
 
-#: src/components/account-info.jsx:626
-#: src/components/related-actions.jsx:539
+#: src/components/account-info.jsx:630
+#: src/components/related-actions.jsx:580
 msgid "Copy handle"
 msgstr "Zkopírovat uživatelské jméno"
 
-#: src/components/account-info.jsx:644
-#: src/components/related-actions.jsx:255
-#: src/components/related-actions.jsx:604
-#: src/components/shortcuts-settings.jsx:1099
+#: src/components/account-info.jsx:648
+#: src/components/related-actions.jsx:648
+#: src/components/related-actions.jsx:923
+#: src/components/shortcuts-settings.jsx:1109
 msgid "QR code"
 msgstr ""
 
-#: src/components/account-info.jsx:650
+#: src/components/account-info.jsx:654
 msgid "Go to original profile page"
 msgstr "Přejít na původní stránku profilu"
 
-#: src/components/account-info.jsx:668
+#: src/components/account-info.jsx:673
 msgid "View profile image"
 msgstr "Zobrazit profilový obrázek"
 
-#: src/components/account-info.jsx:686
+#: src/components/account-info.jsx:692
 msgid "View profile header"
 msgstr "Zobrazit hlavičku profilu"
 
-#: src/components/account-info.jsx:702
-#: src/components/edit-profile-sheet.jsx:94
-#: src/components/related-actions.jsx:856
+#: src/components/account-info.jsx:708
+#: src/components/edit-profile-sheet.jsx:267
+#: src/components/related-actions.jsx:937
 msgid "Edit profile"
 msgstr "Upravit profil"
 
-#: src/components/account-info.jsx:721
+#: src/components/account-info.jsx:727
 msgid "In Memoriam"
 msgstr "In Memoriam"
 
@@ -191,14 +216,14 @@ msgstr "In Memoriam"
 #. placeholder {1}: ( postingStats.replies / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
 #. placeholder {2}: ( postingStats.quotes / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
 #. placeholder {3}: ( postingStats.boosts / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
-#: src/components/account-info.jsx:948
+#: src/components/account-info.jsx:963
 msgid "{0} original posts, {1} replies, {2} quotes, {3} boosts"
 msgstr ""
 
 #. placeholder {0}: ( postingStats.originals / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
 #. placeholder {1}: ( postingStats.replies / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
 #. placeholder {2}: ( postingStats.boosts / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
-#: src/components/account-info.jsx:965
+#: src/components/account-info.jsx:980
 msgid "{0} original posts, {1} replies, {2} boosts"
 msgstr "{0} původní příspěvky, {1} odpovědi, {2} zvyšuje"
 
@@ -209,106 +234,143 @@ msgstr "{0} původní příspěvky, {1} odpovědi, {2} zvyšuje"
 #. placeholder {4}: postingStats.total
 #. placeholder {5}: postingStats.total
 #. placeholder {6}: postingStats.daysSinceLastPost
-#: src/components/account-info.jsx:982
+#: src/components/account-info.jsx:997
 msgid "{0, plural, one {{1, plural, one {Last 1 post in the past 1 day} other {Last 1 post in the past {2} days}}} other {{3, plural, one {Last {4} posts in the past 1 day} other {Last {5} posts in the past {6} days}}}}"
 msgstr ""
 
 #. placeholder {0}: postingStats.total
 #. placeholder {1}: postingStats.total
-#: src/components/account-info.jsx:998
+#: src/components/account-info.jsx:1013
 msgid "{0, plural, one {Last 1 post in the past year(s)} other {Last {1} posts in the past year(s)}}"
 msgstr ""
 
-#: src/components/account-info.jsx:1056
-#: src/pages/catchup.jsx:73
-#: src/pages/year-in-posts.jsx:1390
+#: src/components/account-info.jsx:1071
+#: src/pages/catchup.jsx:75
+#: src/pages/year-in-posts.jsx:1392
 msgid "Original"
 msgstr "Originál"
 
-#: src/components/account-info.jsx:1060
-#: src/components/status.jsx:2903
-#: src/pages/catchup.jsx:74
-#: src/pages/catchup.jsx:1594
-#: src/pages/catchup.jsx:2249
-#: src/pages/status.jsx:1207
-#: src/pages/status.jsx:1932
-#: src/pages/year-in-posts.jsx:1394
+#: src/components/account-info.jsx:1075
+#: src/components/status.jsx:3011
+#: src/pages/account-statuses.jsx:428
+#: src/pages/catchup.jsx:76
+#: src/pages/catchup.jsx:1599
+#: src/pages/catchup.jsx:2254
+#: src/pages/status.jsx:1258
+#: src/pages/status.jsx:1989
+#: src/pages/year-in-posts.jsx:1396
 msgid "Replies"
 msgstr "Odpovědi"
 
-#: src/components/account-info.jsx:1065
+#: src/components/account-info.jsx:1080
 #: src/components/quotes-modal.jsx:81
-#: src/components/status.jsx:2908
-#: src/pages/catchup.jsx:75
-#: src/pages/catchup.jsx:1597
-#: src/pages/year-in-posts.jsx:1400
+#: src/components/status.jsx:3016
+#: src/pages/catchup.jsx:77
+#: src/pages/catchup.jsx:1602
+#: src/pages/settings.jsx:1508
+#: src/pages/year-in-posts.jsx:1402
 msgid "Quotes"
 msgstr ""
 
-#: src/components/account-info.jsx:1070
-#: src/pages/catchup.jsx:76
-#: src/pages/catchup.jsx:1596
-#: src/pages/catchup.jsx:2261
-#: src/pages/settings.jsx:1303
-#: src/pages/year-in-posts.jsx:1406
+#: src/components/account-info.jsx:1085
+#: src/pages/account-statuses.jsx:444
+#: src/pages/catchup.jsx:78
+#: src/pages/catchup.jsx:1601
+#: src/pages/catchup.jsx:2266
+#: src/pages/settings.jsx:1502
+#: src/pages/year-in-posts.jsx:1408
 msgid "Boosts"
 msgstr "Boosty"
 
-#: src/components/account-info.jsx:1076
+#: src/components/account-info.jsx:1091
 msgid "Post stats unavailable."
 msgstr "Statistiky příspěvku nejsou k dispozici."
 
-#: src/components/account-info.jsx:1103
+#: src/components/account-info.jsx:1118
 msgid "View post stats"
 msgstr "Zobrazit statistiky příspěvku"
 
 #: src/components/account-sheet.jsx:38
+#: src/components/add-remove-collections-sheet.jsx:49
 #: src/components/add-remove-lists-sheet.jsx:45
-#: src/components/compose.jsx:1127
-#: src/components/custom-emojis-modal.jsx:295
+#: src/components/boosts-carousel-info-sheet.jsx:19
+#: src/components/collection-add-account.jsx:137
+#: src/components/collection-add-edit.jsx:42
+#: src/components/collection-manage-accounts.jsx:114
+#: src/components/compose.jsx:1153
+#: src/components/custom-emojis-modal.jsx:323
 #: src/components/drafts.jsx:57
-#: src/components/edit-profile-sheet.jsx:89
+#: src/components/edit-profile-sheet.jsx:262
 #: src/components/embed-modal.jsx:13
 #: src/components/generic-accounts.jsx:154
 #: src/components/gif-picker-modal.jsx:71
 #: src/components/import-accounts-selection.jsx:81
 #: src/components/import-export-accounts.jsx:108
-#: src/components/keyboard-shortcuts-help.jsx:53
+#: src/components/keyboard-shortcuts-help.jsx:54
 #: src/components/list-add-edit.jsx:37
 #: src/components/media-alt-modal.jsx:43
-#: src/components/media-attachment.jsx:415
-#: src/components/media-modal.jsx:336
+#: src/components/media-attachment.jsx:420
+#: src/components/media-modal.jsx:362
 #: src/components/mention-modal.jsx:162
-#: src/components/notification-service.jsx:157
+#: src/components/notification-service.jsx:185
 #: src/components/open-link-sheet.jsx:51
-#: src/components/post-embed-modal.jsx:196
+#: src/components/post-embed-modal.jsx:197
 #: src/components/private-note-sheet.jsx:36
 #: src/components/qr-code-modal.jsx:33
 #: src/components/qr-scanner-modal.jsx:257
 #: src/components/quote-chain-modal.jsx:102
 #: src/components/quote-settings-sheet.jsx:61
 #: src/components/quotes-modal.jsx:76
+#: src/components/report-collection.jsx:33
 #: src/components/report-modal.jsx:118
-#: src/components/shortcuts-settings.jsx:247
-#: src/components/shortcuts-settings.jsx:600
-#: src/components/shortcuts-settings.jsx:801
-#: src/components/status.jsx:3624
-#: src/components/status.jsx:3836
+#: src/components/shortcuts-settings.jsx:257
+#: src/components/shortcuts-settings.jsx:610
+#: src/components/shortcuts-settings.jsx:811
+#: src/components/status.jsx:3787
+#: src/components/status.jsx:3996
 #: src/components/translated-bio-sheet.jsx:21
-#: src/pages/accounts.jsx:46
-#: src/pages/catchup.jsx:1731
+#: src/pages/accounts.jsx:74
+#: src/pages/catchup.jsx:1736
 #: src/pages/filters.jsx:225
 #: src/pages/list.jsx:302
-#: src/pages/notifications.jsx:1056
+#: src/pages/notifications.jsx:1135
 #: src/pages/scheduled-posts.jsx:288
-#: src/pages/settings.jsx:104
-#: src/pages/status.jsx:1671
+#: src/pages/settings.jsx:101
+#: src/pages/status.jsx:1714
 msgid "Close"
 msgstr "Zavřít"
 
+#: src/components/add-remove-collections-sheet.jsx:54
+#: src/components/related-actions.jsx:496
+msgid "Add/Remove from Collections"
+msgstr ""
+
+#: src/components/add-remove-collections-sheet.jsx:95
+msgid "Unable to remove from collection."
+msgstr ""
+
+#: src/components/add-remove-collections-sheet.jsx:96
+msgid "Unable to add to collection."
+msgstr ""
+
+#: src/components/add-remove-collections-sheet.jsx:115
+#: src/pages/account-collections.jsx:256
+msgid "Unable to load collections."
+msgstr ""
+
+#: src/components/add-remove-collections-sheet.jsx:119
+msgid "No collections."
+msgstr ""
+
+#: src/components/add-remove-collections-sheet.jsx:130
+#: src/components/collection-add-edit.jsx:47
+#: src/pages/account-collections.jsx:181
+msgid "New collection"
+msgstr ""
+
 #: src/components/add-remove-lists-sheet.jsx:50
-#: src/components/related-actions.jsx:480
-#: src/components/related-actions.jsx:490
+#: src/components/related-actions.jsx:511
+#: src/components/related-actions.jsx:521
 msgid "Add/Remove from Lists"
 msgstr "Přidat/odebrat ze seznamu"
 
@@ -335,47 +397,250 @@ msgstr "Žádné seznamy."
 msgid "New list"
 msgstr "Nový seznam"
 
-#: src/components/background-service.jsx:160
+#: src/components/background-service.jsx:211
 msgid "Cloak mode disabled"
 msgstr "Režim zavření zakázán"
 
-#: src/components/background-service.jsx:160
+#: src/components/background-service.jsx:211
 msgid "Cloak mode enabled"
 msgstr "Režim skrytí aktivován"
 
+#: src/components/boosts-carousel-info-sheet.jsx:24
+#: src/pages/settings.jsx:593
+msgid "Boosts carousel"
+msgstr ""
+
+#: src/components/boosts-carousel-info-sheet.jsx:29
+msgid "Groups boosts into a carousel when they crowd the timeline."
+msgstr ""
+
+#: src/components/boosts-carousel-info-sheet.jsx:38
+msgid "Diagram showing a timeline with boosts moved into a carousel in another timeline"
+msgstr ""
+
+#. Refers to the boosts carousel that can be turned off
+#: src/components/boosts-carousel-info-sheet.jsx:45
+msgid "Can be turned off in Settings."
+msgstr ""
+
 #. More from [Author]
-#: src/components/byline.jsx:17
+#: src/components/byline.jsx:20
 msgid "More from <0/>"
 msgstr "Více od <0/>"
 
+#: src/components/collection-account-actions.jsx:35
+#: src/pages/collection.jsx:426
+msgid "Remove me from this collection?"
+msgstr ""
+
+#: src/components/collection-account-actions.jsx:44
+#: src/pages/collection.jsx:435
+msgid "The curator won't be able to re-add you to this collection for 24 hours. Block them to prevent them from adding you to any collections."
+msgstr ""
+
+#: src/components/collection-account-actions.jsx:69
+#: src/pages/collection.jsx:446
+msgid "Remove me…"
+msgstr ""
+
+#: src/components/collection-account-actions.jsx:107
+#: src/components/related-actions.jsx:1028
+#: src/components/related-actions.jsx:1032
+#: src/pages/hashtag.jsx:294
+msgid "Follow"
+msgstr "Sledovat"
+
+#: src/components/collection-add-account.jsx:96
+msgid "@{username} added to collection"
+msgstr ""
+
+#: src/components/collection-add-account.jsx:100
+msgid "Unable to add account"
+msgstr ""
+
+#: src/components/collection-add-account.jsx:152
+#: src/components/mention-modal.jsx:179
+msgid "Search accounts"
+msgstr "Hledat účty"
+
+#: src/components/collection-add-account.jsx:202
+#: src/components/compose-poll.jsx:80
+#: src/components/compose.jsx:1809
+#: src/components/mention-modal.jsx:221
+#: src/components/shortcuts-settings.jsx:742
+#: src/pages/list.jsx:388
+msgid "Add"
+msgstr "Přidat"
+
+#: src/components/collection-add-account.jsx:225
+#: src/components/generic-accounts.jsx:254
+#: src/components/mention-modal.jsx:234
+msgid "Error loading accounts"
+msgstr "Chyba při načítání účtů"
+
+#: src/components/collection-add-account.jsx:236
+msgid "These accounts may have opted out of discovery or be on a server that doesn't support collections."
+msgstr ""
+
+#: src/components/collection-add-account.jsx:241
+msgid "These accounts review all follow requests. Followers can add them to collections."
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:47
+msgid "Edit collection"
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:100
+msgid "Unable to update collection."
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:101
+msgid "Unable to create collection."
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:109
+#: src/components/edit-profile-sheet.jsx:574
+#: src/components/list-add-edit.jsx:106
+msgctxt "label"
+msgid "Name"
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:127
+msgid "Description"
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:149
+msgid "Language"
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:172
+msgid "Mark as sensitive"
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:186
+#: src/components/compose.jsx:2074
+#: src/pages/collection.jsx:690
+#: src/pages/settings.jsx:383
+#: src/utils/visibility-text.jsx:4
+msgid "Public"
+msgstr "Veřejný"
+
+#: src/components/collection-add-edit.jsx:189
+#: src/components/collection-card.jsx:201
+#: src/pages/collection.jsx:684
+msgid "Unlisted"
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:195
+#: src/components/edit-profile-sheet.jsx:695
+#: src/components/list-add-edit.jsx:152
+#: src/components/quote-settings-sheet.jsx:92
+#: src/components/shortcuts-settings.jsx:742
+#: src/pages/filters.jsx:572
+#: src/pages/notifications.jsx:1207
+msgid "Save"
+msgstr "Uložit"
+
+#: src/components/collection-add-edit.jsx:195
+#: src/components/list-add-edit.jsx:152
+#: src/pages/filters.jsx:572
+msgid "Create"
+msgstr "Vytvořit"
+
+#: src/components/collection-add-edit.jsx:202
+msgid "Delete this collection?"
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:218
+msgid "Unable to delete collection."
+msgstr ""
+
+#: src/components/collection-add-edit.jsx:228
+#: src/components/drafts.jsx:126
+#: src/components/edit-profile-sheet.jsx:108
+#: src/components/edit-profile-sheet.jsx:120
+#: src/components/list-add-edit.jsx:188
+#: src/components/status.jsx:1842
+#: src/pages/filters.jsx:605
+#: src/pages/scheduled-posts.jsx:398
+msgid "Delete…"
+msgstr "Smazat…"
+
+#: src/components/collection-card.jsx:178
+msgid "Collection by <0>@{username}</0>"
+msgstr ""
+
+#: src/components/collection-card.jsx:189
+#: src/pages/collection.jsx:672
+msgid "Last updated: <relativeTime/>"
+msgstr ""
+
+#: src/components/collection-manage-accounts.jsx:91
+msgid "@{username} removed from collection"
+msgstr ""
+
+#: src/components/collection-manage-accounts.jsx:95
+msgid "Unable to remove account"
+msgstr ""
+
+#: src/components/collection-manage-accounts.jsx:118
+#: src/pages/collection.jsx:409
+msgid "Manage accounts"
+msgstr ""
+
+#: src/components/collection-manage-accounts.jsx:137
+msgid "Pending"
+msgstr ""
+
+#: src/components/collection-manage-accounts.jsx:144
+msgid "Remove <0>{username}</0> from this collection?"
+msgstr ""
+
+#: src/components/collection-manage-accounts.jsx:164
+#: src/components/edit-profile-sheet.jsx:473
+#: src/components/edit-profile-sheet.jsx:565
+#: src/pages/list.jsx:388
+msgid "Remove…"
+msgstr ""
+
+#: src/components/collection-manage-accounts.jsx:180
+#: src/pages/collection.jsx:650
+msgid "Add account"
+msgstr ""
+
+#: src/components/collection-manage-accounts.jsx:184
+msgid "Max {maxItems} accounts"
+msgstr ""
+
 #: src/components/columns.jsx:29
-#: src/components/nav-menu.jsx:187
-#: src/components/shortcuts-settings.jsx:142
-#: src/components/timeline.jsx:539
-#: src/components/timeline2.jsx:564
-#: src/pages/catchup.jsx:1027
+#: src/components/nav-menu.jsx:189
+#: src/components/shortcuts-settings.jsx:145
+#: src/components/timeline.jsx:563
+#: src/components/timeline2.jsx:620
+#: src/pages/account-collections.jsx:142
+#: src/pages/catchup.jsx:1032
 #: src/pages/filters.jsx:90
 #: src/pages/followed-hashtags.jsx:41
-#: src/pages/home.jsx:61
-#: src/pages/home.jsx:69
-#: src/pages/notifications.jsx:689
+#: src/pages/home.jsx:55
+#: src/pages/home.jsx:63
+#: src/pages/notifications.jsx:764
 #: src/pages/scheduled-posts.jsx:74
 msgid "Home"
 msgstr "Domovská stránka"
 
-#: src/components/compose-button.jsx:154
+#: src/components/compose-button.jsx:161
 #: src/compose.jsx:43
 msgid "Compose"
 msgstr "Vytvořit"
 
-#: src/components/compose-button.jsx:181
-#: src/components/nav-menu.jsx:271
+#: src/components/compose-button.jsx:188
+#: src/components/nav-menu.jsx:285
 #: src/pages/scheduled-posts.jsx:31
 #: src/pages/scheduled-posts.jsx:78
 msgid "Scheduled Posts"
 msgstr ""
 
-#: src/components/compose-button.jsx:194
+#: src/components/compose-button.jsx:201
 msgid "Add to thread"
 msgstr ""
 
@@ -385,20 +650,12 @@ msgid "Choice {0}"
 msgstr "Volba {0}"
 
 #: src/components/compose-poll.jsx:64
-#: src/components/media-attachment.jsx:379
-#: src/components/shortcuts-settings.jsx:743
-#: src/pages/catchup.jsx:1228
+#: src/components/media-attachment.jsx:384
+#: src/components/shortcuts-settings.jsx:753
+#: src/pages/catchup.jsx:1233
 #: src/pages/filters.jsx:415
 msgid "Remove"
 msgstr "Odstranit"
-
-#: src/components/compose-poll.jsx:80
-#: src/components/compose.jsx:1756
-#: src/components/mention-modal.jsx:221
-#: src/components/shortcuts-settings.jsx:732
-#: src/pages/list.jsx:388
-msgid "Add"
-msgstr "Přidat"
 
 #: src/components/compose-poll.jsx:96
 msgid "Multiple choice"
@@ -412,116 +669,117 @@ msgstr "Trvání"
 msgid "Remove poll"
 msgstr "Odstranit anketu"
 
-#: src/components/compose.jsx:123
+#: src/components/compose.jsx:124
 msgid "Take photo or video"
 msgstr ""
 
-#: src/components/compose.jsx:124
+#: src/components/compose.jsx:125
+#: src/components/compose.jsx:1902
 msgid "Add media"
 msgstr "Přidat média"
 
-#: src/components/compose.jsx:125
-#: src/components/status.jsx:2978
+#: src/components/compose.jsx:126
+#: src/components/status.jsx:3093
 msgid "Add custom emoji"
 msgstr "Přidat vlastní emoji"
 
-#: src/components/compose.jsx:126
+#: src/components/compose.jsx:127
 msgid "Add GIF"
 msgstr "Přidat GIF"
 
-#: src/components/compose.jsx:127
+#: src/components/compose.jsx:128
 msgid "Add poll"
 msgstr "Přidat anketu"
 
-#: src/components/compose.jsx:128
+#: src/components/compose.jsx:129
 msgid "Add content warning"
 msgstr ""
 
-#: src/components/compose.jsx:129
+#: src/components/compose.jsx:130
 msgid "Schedule post"
 msgstr ""
 
 #. placeholder {0}: unsupportedFiles.length
 #. placeholder {1}: unsupportedFiles[0].name
 #. placeholder {2}: lf.format( unsupportedFiles.map((f) => f.name), )
-#: src/components/compose.jsx:277
+#: src/components/compose.jsx:280
 msgid "{0, plural, one {File {1} is not supported.} other {Files {2} are not supported.}}"
 msgstr ""
 
-#: src/components/compose.jsx:293
-#: src/components/compose.jsx:2183
-#: src/components/file-picker-input.jsx:47
+#: src/components/compose.jsx:296
+#: src/components/compose.jsx:2220
+#: src/components/file-picker-input.jsx:56
 msgid "{maxMediaAttachments, plural, one {You can only attach up to 1 file.} other {You can only attach up to # files.}}"
 msgstr "{maxMediaAttachments, plural, one {Můžete připojit pouze 1 soubor.} few {Můžete připojit pouze # souborů.} many {Můžete připojit pouze # souborů.} other {Můžete připojit pouze # souborů.}}"
 
-#: src/components/compose.jsx:651
+#: src/components/compose.jsx:653
 msgid "You have unsaved changes. Discard this post?"
 msgstr "Máte neuložené změny. Zrušit tento příspěvek?"
 
-#: src/components/compose.jsx:1107
+#: src/components/compose.jsx:1129
 msgid "Pop out"
 msgstr "Vyskakovací okno"
 
-#: src/components/compose.jsx:1115
+#: src/components/compose.jsx:1140
 msgid "Minimize"
 msgstr "Minimalizovat"
 
-#: src/components/compose.jsx:1151
+#: src/components/compose.jsx:1178
 msgid "Looks like you closed the parent window."
 msgstr "Zdá se, že jste zavřeli nadřazené okno."
 
-#: src/components/compose.jsx:1158
+#: src/components/compose.jsx:1185
 msgid "Looks like you already have a compose field open in the parent window and currently publishing. Please wait for it to be done and try again later."
 msgstr "Vypadá to, že již máte složené pole otevřené v nadřazeném okně a aktuálně publikované. Počkejte prosím, než se to udělá a zkuste to znovu později."
 
-#: src/components/compose.jsx:1163
+#: src/components/compose.jsx:1190
 msgid "Looks like you already have a compose field open in the parent window. Popping in this window will discard the changes you made in the parent window. Continue?"
 msgstr "Vypadá to, že již máte v nadřazeném okně otevřené políčko. Vyskakování v tomto okně zruší změny, které jste provedli v nadřazeném okně. Pokračovat?"
 
-#: src/components/compose.jsx:1209
+#: src/components/compose.jsx:1238
 msgid "Pop in"
 msgstr "Ukázat v"
 
-#. placeholder {0}: replyToStatus.account.acct || replyToStatus.account.username
+#. placeholder {0}: replyToStatus.account.acct ? punycode.toUnicode(replyToStatus.account.acct) : replyToStatus.account.username
 #. placeholder {1}: rtf.format(-replyToStatusMonthsAgo, 'month')
-#: src/components/compose.jsx:1219
+#: src/components/compose.jsx:1250
 msgid "Replying to @{0}’s post (<0>{1}</0>)"
 msgstr "Odpovědět na příspěvek od @{0} (<0>{1}</0>)"
 
-#. placeholder {0}: replyToStatus.account.acct || replyToStatus.account.username
-#: src/components/compose.jsx:1229
+#. placeholder {0}: replyToStatus.account.acct ? punycode.toUnicode(replyToStatus.account.acct) : replyToStatus.account.username
+#: src/components/compose.jsx:1262
 msgid "Replying to @{0}’s post"
 msgstr "Odpovídám na příspěvek uživatele @{0}"
 
-#: src/components/compose.jsx:1242
+#: src/components/compose.jsx:1277
 msgid "Editing source post"
 msgstr "Editace zdrojového příspěvku"
 
-#: src/components/compose.jsx:1311
+#: src/components/compose.jsx:1346
 msgid "Poll must have at least 2 options"
 msgstr "Anketa musí mít alespoň dvě možnosti"
 
-#: src/components/compose.jsx:1315
+#: src/components/compose.jsx:1350
 msgid "Some poll choices are empty"
 msgstr "Některé volby anket jsou prázdné"
 
-#: src/components/compose.jsx:1328
+#: src/components/compose.jsx:1363
 msgid "Some media have no descriptions. Continue?"
 msgstr "Některá média jsou bez popisu. Pokračovat?"
 
-#: src/components/compose.jsx:1385
+#: src/components/compose.jsx:1420
 msgid "Attachment #{i} failed"
 msgstr "Příloha #{i} selhala"
 
-#: src/components/compose.jsx:1512
-#: src/components/status.jsx:2665
-#: src/components/timeline.jsx:1065
+#: src/components/compose.jsx:1549
+#: src/components/status.jsx:2741
+#: src/components/timeline.jsx:1177
 msgid "Content warning"
 msgstr "Varování o obsahu"
 
-#: src/components/compose.jsx:1544
-#: src/components/compose.jsx:1690
-#: src/components/edit-profile-sheet.jsx:326
+#: src/components/compose.jsx:1581
+#: src/components/compose.jsx:1727
+#: src/components/edit-profile-sheet.jsx:692
 #: src/components/import-accounts-selection.jsx:175
 #: src/components/open-link-sheet.jsx:74
 #: src/components/private-note-sheet.jsx:92
@@ -529,191 +787,191 @@ msgstr "Varování o obsahu"
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: src/components/compose.jsx:1552
+#: src/components/compose.jsx:1589
 msgid "Post your reply"
 msgstr "Poslat odpověď"
 
-#: src/components/compose.jsx:1554
+#: src/components/compose.jsx:1591
 msgid "Edit your post"
 msgstr "Upravit příspěvek"
 
-#: src/components/compose.jsx:1556
+#: src/components/compose.jsx:1593
 msgid "Ask a question"
 msgstr ""
 
-#: src/components/compose.jsx:1557
+#: src/components/compose.jsx:1594
 msgid "What are you doing?"
 msgstr "Co děláte??"
 
-#: src/components/compose.jsx:1630
+#: src/components/compose.jsx:1667
 msgid "Mark media as sensitive"
 msgstr "Označit média jako citlivá"
 
-#: src/components/compose.jsx:1670
+#: src/components/compose.jsx:1707
 msgid "Posting on <0/>"
 msgstr ""
 
-#: src/components/compose.jsx:1968
+#: src/components/compose.jsx:1989
+#: src/components/status.jsx:1783
+#: src/pages/settings.jsx:396
+msgid "Quote settings"
+msgstr ""
+
+#: src/components/compose.jsx:2006
 #: src/components/quote-settings-sheet.jsx:82
-#: src/components/status.jsx:299
-#: src/pages/settings.jsx:342
+#: src/components/status.jsx:305
+#: src/pages/settings.jsx:431
 msgid "Anyone can quote"
 msgstr ""
 
-#: src/components/compose.jsx:1971
+#: src/components/compose.jsx:2009
 #: src/components/quote-settings-sheet.jsx:85
-#: src/components/status.jsx:300
-#: src/pages/settings.jsx:345
+#: src/components/status.jsx:306
+#: src/pages/settings.jsx:434
 msgid "Your followers can quote"
 msgstr ""
 
-#: src/components/compose.jsx:1974
+#: src/components/compose.jsx:2012
 #: src/components/quote-settings-sheet.jsx:88
-#: src/components/status.jsx:301
-#: src/pages/settings.jsx:348
+#: src/components/status.jsx:307
+#: src/pages/settings.jsx:437
 msgid "Only you can quote"
 msgstr ""
 
-#: src/components/compose.jsx:2014
+#: src/components/compose.jsx:2052
 msgid "Quotes can't be embedded in private mentions."
 msgstr ""
 
-#: src/components/compose.jsx:2036
-#: src/pages/settings.jsx:294
-#: src/utils/visibility-text.jsx:4
-msgid "Public"
-msgstr "Veřejný"
-
-#: src/components/compose.jsx:2041
-#: src/components/nav-menu.jsx:355
-#: src/components/shortcuts-settings.jsx:168
+#: src/components/compose.jsx:2079
+#: src/components/nav-menu.jsx:372
+#: src/components/shortcuts-settings.jsx:171
 #: src/utils/visibility-text.jsx:5
 msgid "Local"
 msgstr "Místní"
 
-#: src/components/compose.jsx:2045
-#: src/pages/settings.jsx:297
+#: src/components/compose.jsx:2083
+#: src/pages/settings.jsx:386
 #: src/utils/visibility-text.jsx:6
 msgid "Quiet public"
 msgstr ""
 
-#: src/components/compose.jsx:2051
-#: src/components/status.jsx:2543
+#: src/components/compose.jsx:2089
+#: src/components/status.jsx:2620
 #: src/utils/visibility-text.jsx:8
 msgid "Private mention"
 msgstr "Soukromá zmínka"
 
-#: src/components/compose.jsx:2107
+#: src/components/compose.jsx:2145
 msgid "Schedule"
 msgstr ""
 
-#: src/components/compose.jsx:2109
-#: src/components/keyboard-shortcuts-help.jsx:165
-#: src/components/status.jsx:1205
-#: src/components/status.jsx:1254
-#: src/components/status.jsx:2294
-#: src/components/status.jsx:2295
-#: src/components/status.jsx:3058
-#: src/components/status.jsx:3070
+#: src/components/compose.jsx:2147
+#: src/components/keyboard-shortcuts-help.jsx:166
+#: src/components/status.jsx:1235
+#: src/components/status.jsx:1284
+#: src/components/status.jsx:2360
+#: src/components/status.jsx:2361
+#: src/components/status.jsx:3173
+#: src/components/status.jsx:3185
 msgid "Reply"
 msgstr "Odpovědět"
 
-#: src/components/compose.jsx:2111
+#: src/components/compose.jsx:2149
 msgid "Update"
 msgstr "Aktualizovat"
 
-#: src/components/compose.jsx:2112
+#: src/components/compose.jsx:2150
 msgctxt "Submit button in composer"
 msgid "Post"
 msgstr "Příspěvek"
 
-#: src/components/compose.jsx:2195
+#: src/components/compose.jsx:2232
 msgid "Downloading GIF…"
 msgstr "Stahování GIFu…"
 
-#: src/components/compose.jsx:2219
+#: src/components/compose.jsx:2256
 msgid "Failed to download GIF"
 msgstr "Nepodařilo se stáhnout GIF"
 
-#. placeholder {0}: i18n.number(emojis.length - max)
-#: src/components/custom-emojis-modal.jsx:106
+#. placeholder {0}: NF(i18n.locale).format(emojis.length - max)
+#: src/components/custom-emojis-modal.jsx:109
 msgid "{0} more…"
 msgstr "{0} další…"
 
-#: src/components/custom-emojis-modal.jsx:271
+#: src/components/custom-emojis-modal.jsx:299
 msgid "Recently used"
 msgstr "Nedávno použité"
 
-#: src/components/custom-emojis-modal.jsx:272
+#: src/components/custom-emojis-modal.jsx:300
 msgid "Others"
 msgstr "Ostatní"
 
-#: src/components/custom-emojis-modal.jsx:273
+#: src/components/custom-emojis-modal.jsx:301
 msgid "Smileys"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:274
+#: src/components/custom-emojis-modal.jsx:302
 msgid "People & Body"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:275
+#: src/components/custom-emojis-modal.jsx:303
 msgid "Components"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:276
+#: src/components/custom-emojis-modal.jsx:304
 msgid "Animals & Nature"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:277
+#: src/components/custom-emojis-modal.jsx:305
 msgid "Food & Drink"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:278
+#: src/components/custom-emojis-modal.jsx:306
 msgid "Travel & Places"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:279
+#: src/components/custom-emojis-modal.jsx:307
 msgid "Activities"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:280
+#: src/components/custom-emojis-modal.jsx:308
 msgid "Objects"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:281
+#: src/components/custom-emojis-modal.jsx:309
 msgid "Symbols"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:282
+#: src/components/custom-emojis-modal.jsx:310
 msgid "Flags"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:301
+#: src/components/custom-emojis-modal.jsx:329
 msgid "Custom emojis"
 msgstr "Vlastní emoji"
 
-#: src/components/custom-emojis-modal.jsx:322
+#: src/components/custom-emojis-modal.jsx:374
 msgid "Search emoji"
 msgstr "Hledat emoji"
 
-#: src/components/custom-emojis-modal.jsx:357
+#: src/components/custom-emojis-modal.jsx:407
 msgid "Error loading custom emojis"
 msgstr "Chyba při načítání vlastních emoji"
 
-#: src/components/custom-emojis-modal.jsx:389
+#: src/components/custom-emojis-modal.jsx:439
 msgid "Zoom out"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:397
+#: src/components/custom-emojis-modal.jsx:447
 msgid "Zoom in"
 msgstr ""
 
-#: src/components/custom-emojis-modal.jsx:404
+#: src/components/custom-emojis-modal.jsx:454
 msgid "Custom emojis are not available on this server."
 msgstr ""
 
 #: src/components/drafts.jsx:62
-#: src/pages/settings.jsx:732
+#: src/pages/settings.jsx:945
 msgid "Unsent drafts"
 msgstr "Neodeslané koncepty"
 
@@ -728,14 +986,6 @@ msgstr "Smazat koncept?"
 #: src/components/drafts.jsx:116
 msgid "Error deleting draft! Please try again."
 msgstr "Chyba při mazání konceptu. Zkuste to prosím znovu."
-
-#: src/components/drafts.jsx:126
-#: src/components/list-add-edit.jsx:188
-#: src/components/status.jsx:1795
-#: src/pages/filters.jsx:605
-#: src/pages/scheduled-posts.jsx:398
-msgid "Delete…"
-msgstr "Smazat…"
 
 #: src/components/drafts.jsx:147
 msgid "Error fetching reply-to status!"
@@ -762,18 +1012,18 @@ msgid "No drafts found."
 msgstr "Nebyly nalezeny žádné koncepty."
 
 #: src/components/drafts.jsx:276
-#: src/pages/catchup.jsx:2108
+#: src/pages/catchup.jsx:2113
 msgid "Poll"
 msgstr "Anketa"
 
 #: src/components/drafts.jsx:279
-#: src/pages/account-statuses.jsx:440
+#: src/pages/account-statuses.jsx:462
 msgid "Media"
 msgstr "Média"
 
 #: src/components/drafts.jsx:283
-#: src/components/keyboard-shortcuts-help.jsx:194
-#: src/components/status.jsx:766
+#: src/components/keyboard-shortcuts-help.jsx:195
+#: src/components/status.jsx:782
 msgid "Quote"
 msgstr "Citace"
 
@@ -783,15 +1033,15 @@ msgstr ""
 
 #: src/components/edit-history-controls.jsx:35
 #: src/components/gif-picker-modal.jsx:208
-#: src/components/media-modal.jsx:478
-#: src/components/timeline.jsx:978
+#: src/components/media-modal.jsx:504
+#: src/components/timeline.jsx:1090
 msgid "Previous"
 msgstr "Zpět"
 
 #: src/components/edit-history-controls.jsx:47
 #: src/components/gif-picker-modal.jsx:226
-#: src/components/media-modal.jsx:497
-#: src/components/timeline.jsx:995
+#: src/components/media-modal.jsx:523
+#: src/components/timeline.jsx:1107
 msgid "Next"
 msgstr "Další"
 
@@ -799,47 +1049,112 @@ msgstr "Další"
 msgid "Exit"
 msgstr ""
 
-#: src/components/edit-profile-sheet.jsx:149
+#: src/components/edit-profile-sheet.jsx:87
+#: src/components/media-alt-modal.jsx:55
+#: src/components/media-attachment.jsx:465
+#: src/components/media-modal.jsx:398
+#: src/components/notification.jsx:912
+#: src/components/notification.jsx:931
+#: src/components/notification.jsx:982
+#: src/components/related-actions.jsx:280
+#: src/components/status.jsx:2385
+#: src/components/status.jsx:2402
+#: src/components/status.jsx:2546
+#: src/components/status.jsx:3396
+#: src/components/status.jsx:3399
+#: src/pages/account-statuses.jsx:676
+#: src/pages/accounts.jsx:180
+#: src/pages/collection.jsx:288
+#: src/pages/hashtag.jsx:232
+#: src/pages/list.jsx:171
+#: src/pages/public.jsx:147
+#: src/pages/scheduled-posts.jsx:89
+#: src/pages/status.jsx:1627
+#: src/pages/trending.jsx:474
+msgid "More"
+msgstr "Více"
+
+#: src/components/edit-profile-sheet.jsx:94
+#: src/components/shortcuts-settings.jsx:378
+#: src/pages/accounts.jsx:247
+msgid "Move up"
+msgstr "Posunout nahoru"
+
+#: src/components/edit-profile-sheet.jsx:100
+#: src/components/shortcuts-settings.jsx:394
+#: src/pages/accounts.jsx:262
+msgid "Move down"
+msgstr "Dolů"
+
+#: src/components/edit-profile-sheet.jsx:115
+msgid "Delete this field?"
+msgstr ""
+
+#: src/components/edit-profile-sheet.jsx:225
+msgid "Unable to remove profile picture."
+msgstr ""
+
+#: src/components/edit-profile-sheet.jsx:245
+msgid "Unable to remove header picture."
+msgstr ""
+
+#: src/components/edit-profile-sheet.jsx:296
+msgid "Profile and header pictures have no descriptions. Continue?"
+msgstr ""
+
+#: src/components/edit-profile-sheet.jsx:303
+msgid "Profile picture has no description. Continue?"
+msgstr ""
+
+#: src/components/edit-profile-sheet.jsx:309
+msgid "Header picture has no description. Continue?"
+msgstr ""
+
+#: src/components/edit-profile-sheet.jsx:371
 msgid "Unable to update profile."
 msgstr "Nelze aktualizovat profil."
 
-#: src/components/edit-profile-sheet.jsx:156
+#: src/components/edit-profile-sheet.jsx:389
 msgid "Header picture"
 msgstr ""
 
-#: src/components/edit-profile-sheet.jsx:208
+#: src/components/edit-profile-sheet.jsx:444
+#: src/components/edit-profile-sheet.jsx:536
+#: src/components/media-attachment.jsx:242
+msgid "Image description"
+msgstr "Popis obrázku"
+
+#: src/components/edit-profile-sheet.jsx:462
+msgid "Remove header picture?"
+msgstr ""
+
+#: src/components/edit-profile-sheet.jsx:481
 msgid "Profile picture"
 msgstr ""
 
-#: src/components/edit-profile-sheet.jsx:260
-#: src/components/list-add-edit.jsx:106
-msgid "Name"
-msgstr "Název"
+#: src/components/edit-profile-sheet.jsx:554
+msgid "Remove profile picture?"
+msgstr ""
 
-#: src/components/edit-profile-sheet.jsx:274
+#: src/components/edit-profile-sheet.jsx:590
 msgid "Bio"
 msgstr "O mně"
 
-#: src/components/edit-profile-sheet.jsx:287
-msgid "Extra fields"
-msgstr "Extra pole"
+#: src/components/edit-profile-sheet.jsx:607
+msgid "Custom fields"
+msgstr ""
 
-#: src/components/edit-profile-sheet.jsx:293
+#: src/components/edit-profile-sheet.jsx:613
 msgid "Label"
 msgstr "Štítek"
 
-#: src/components/edit-profile-sheet.jsx:296
+#: src/components/edit-profile-sheet.jsx:616
 msgid "Content"
 msgstr "Obsah"
 
-#: src/components/edit-profile-sheet.jsx:329
-#: src/components/list-add-edit.jsx:152
-#: src/components/quote-settings-sheet.jsx:92
-#: src/components/shortcuts-settings.jsx:732
-#: src/pages/filters.jsx:572
-#: src/pages/notifications.jsx:1122
-msgid "Save"
-msgstr "Uložit"
+#: src/components/edit-profile-sheet.jsx:678
+msgid "Add field"
+msgstr ""
 
 #: src/components/embed-modal.jsx:18
 msgid "Open in new window"
@@ -855,7 +1170,7 @@ msgid "No featured profiles."
 msgstr ""
 
 #: src/components/follow-request-buttons.jsx:45
-#: src/pages/notifications.jsx:1106
+#: src/pages/notifications.jsx:1191
 msgid "Accept"
 msgstr "Přijmout"
 
@@ -864,7 +1179,7 @@ msgid "Reject"
 msgstr "Odmítnout"
 
 #: src/components/follow-request-buttons.jsx:79
-#: src/pages/notifications.jsx:1392
+#: src/pages/notifications.jsx:1477
 msgid "Accepted"
 msgstr "Přijato"
 
@@ -873,36 +1188,32 @@ msgid "Rejected"
 msgstr "Odmítnuto"
 
 #: src/components/generic-accounts.jsx:157
-#: src/components/notification.jsx:508
-#: src/pages/accounts.jsx:51
-#: src/pages/search.jsx:349
-#: src/pages/search.jsx:382
+#: src/components/notification.jsx:665
+#: src/pages/accounts.jsx:79
+#: src/pages/search.jsx:125
+#: src/pages/search.jsx:465
 msgid "Accounts"
 msgstr "Účty"
 
 #: src/components/generic-accounts.jsx:232
 #: src/components/quotes-modal.jsx:129
-#: src/components/timeline.jsx:621
+#: src/components/timeline.jsx:645
+#: src/pages/account-collections.jsx:234
 #: src/pages/list.jsx:321
-#: src/pages/notifications.jsx:1036
-#: src/pages/search.jsx:576
-#: src/pages/status.jsx:1705
+#: src/pages/notifications.jsx:1115
+#: src/pages/search.jsx:553
+#: src/pages/status.jsx:1747
 msgid "Show more…"
 msgstr "Zobrazit více…"
 
 #: src/components/generic-accounts.jsx:237
 #: src/components/quote-chain-modal.jsx:169
 #: src/components/quotes-modal.jsx:133
-#: src/components/timeline.jsx:626
-#: src/components/timeline2.jsx:663
-#: src/pages/search.jsx:581
+#: src/components/timeline.jsx:650
+#: src/components/timeline2.jsx:719
+#: src/pages/search.jsx:558
 msgid "The end."
 msgstr "Konec."
-
-#: src/components/generic-accounts.jsx:254
-#: src/components/mention-modal.jsx:234
-msgid "Error loading accounts"
-msgstr "Chyba při načítání účtů"
 
 #: src/components/generic-accounts.jsx:258
 msgid "Nothing to show"
@@ -953,7 +1264,7 @@ msgid "Import/Export <0>Accounts</0>"
 msgstr ""
 
 #: src/components/import-export-accounts.jsx:128
-#: src/components/shortcuts-settings.jsx:816
+#: src/components/shortcuts-settings.jsx:826
 msgid "Import"
 msgstr "Importovat"
 
@@ -962,12 +1273,14 @@ msgid "Select file…"
 msgstr ""
 
 #: src/components/import-export-accounts.jsx:151
-#: src/components/shortcuts-settings.jsx:1066
+#: src/components/shortcuts-settings.jsx:1076
 msgid "Export"
 msgstr "Exportovat"
 
 #. placeholder {0}: accounts.length
+#. placeholder {0}: sortedItems.length
 #: src/components/import-export-accounts.jsx:155
+#: src/pages/collection.jsx:663
 msgid "{0, plural, one {# account} other {# accounts}}"
 msgstr ""
 
@@ -975,176 +1288,188 @@ msgstr ""
 msgid "No login information or account access details are stored in the exported files. You will need to log in again for each account after importing."
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:16
+#: src/components/keyboard-shortcuts-help.jsx:17
 msgid "<0>{key1}</0> then <1>{key2}</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:57
-#: src/components/nav-menu.jsx:374
-#: src/pages/catchup.jsx:1769
+#: src/components/keyboard-shortcuts-help.jsx:58
+#: src/components/nav-menu.jsx:394
+#: src/pages/catchup.jsx:1774
 msgid "Keyboard shortcuts"
 msgstr "Klávesové zkratky"
 
-#: src/components/keyboard-shortcuts-help.jsx:65
+#: src/components/keyboard-shortcuts-help.jsx:66
 msgid "Keyboard shortcuts help"
 msgstr "Nápověda pro klávesové zkratky"
 
-#: src/components/keyboard-shortcuts-help.jsx:69
-#: src/pages/catchup.jsx:1794
+#: src/components/keyboard-shortcuts-help.jsx:70
+#: src/pages/catchup.jsx:1799
 msgid "Next post"
 msgstr "Následující příspěvek"
 
-#: src/components/keyboard-shortcuts-help.jsx:73
-#: src/pages/catchup.jsx:1802
+#: src/components/keyboard-shortcuts-help.jsx:74
+#: src/pages/catchup.jsx:1807
 msgid "Previous post"
 msgstr "Předchozí příspěvek"
 
-#: src/components/keyboard-shortcuts-help.jsx:77
+#: src/components/keyboard-shortcuts-help.jsx:78
 msgid "Skip carousel to next post"
 msgstr "Přeskočit carousel na další příspěvek"
 
-#: src/components/keyboard-shortcuts-help.jsx:79
+#: src/components/keyboard-shortcuts-help.jsx:80
 msgid "<0>Shift</0> + <1>j</1>"
 msgstr "<0>Shift</0>+ <1>j</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:85
+#: src/components/keyboard-shortcuts-help.jsx:86
 msgid "Skip carousel to previous post"
 msgstr "Přeskočit na předchozí příspěvek v karuselu"
 
-#: src/components/keyboard-shortcuts-help.jsx:87
+#: src/components/keyboard-shortcuts-help.jsx:88
 msgid "<0>Shift</0> + <1>k</1>"
 msgstr "<0>Shift</0>+ <1>j</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:93
+#: src/components/keyboard-shortcuts-help.jsx:94
 msgid "Load new posts"
 msgstr "Načíst nové příspěvky"
 
-#: src/components/keyboard-shortcuts-help.jsx:97
-#: src/pages/catchup.jsx:1826
+#: src/components/keyboard-shortcuts-help.jsx:98
+#: src/pages/catchup.jsx:1831
 msgid "Open post details"
 msgstr "Otevře detaily příspěvku"
 
-#: src/components/keyboard-shortcuts-help.jsx:101
+#: src/components/keyboard-shortcuts-help.jsx:102
 msgid "Open media or post details"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:106
+#: src/components/keyboard-shortcuts-help.jsx:107
 msgid "Expand content warning or<0/>toggle expanded/collapsed thread"
 msgstr "Rozbalit varování obsahu nebo<0/>přepínat rozšířené nebo sbalené vlákno"
 
-#: src/components/keyboard-shortcuts-help.jsx:115
+#: src/components/keyboard-shortcuts-help.jsx:116
 msgid "Close post or dialogs"
 msgstr "Zavřít příspěvek nebo dialogové okno"
 
-#: src/components/keyboard-shortcuts-help.jsx:117
+#: src/components/keyboard-shortcuts-help.jsx:118
 msgid "<0>Esc</0> or <1>Backspace</1>"
 msgstr "<0>Esc</0> nebo <1>Backspace</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:123
+#: src/components/keyboard-shortcuts-help.jsx:124
 msgid "Focus column in multi-column mode"
 msgstr "Zaměřit se na sloupec v režimu více sloupců"
 
-#: src/components/keyboard-shortcuts-help.jsx:125
+#: src/components/keyboard-shortcuts-help.jsx:126
 msgid "<0>1</0> to <1>9</1>"
 msgstr "<0>1</0> do <1>9</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:131
+#: src/components/keyboard-shortcuts-help.jsx:132
 msgid "Focus next column in multi-column mode"
 msgstr "Zaměřit se na další sloupec v režimu více sloupců"
 
-#: src/components/keyboard-shortcuts-help.jsx:135
+#: src/components/keyboard-shortcuts-help.jsx:136
 msgid "Focus previous column in multi-column mode"
 msgstr "Zaměřit se na předchozí sloupec v režimu více sloupců"
 
-#: src/components/keyboard-shortcuts-help.jsx:139
+#: src/components/keyboard-shortcuts-help.jsx:140
 msgid "Compose new post"
 msgstr "Napsat nový příspěvek"
 
-#: src/components/keyboard-shortcuts-help.jsx:143
+#: src/components/keyboard-shortcuts-help.jsx:144
 msgid "Compose new post (new window)"
 msgstr "Napsat nový příspěvek (nové okno)"
 
-#: src/components/keyboard-shortcuts-help.jsx:146
+#: src/components/keyboard-shortcuts-help.jsx:147
 msgid "<0>Shift</0> + <1>c</1>"
 msgstr "<0>Shift</0> + <1>c</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:152
+#: src/components/keyboard-shortcuts-help.jsx:153
 msgid "Send post"
 msgstr "Odeslat příspěvek"
 
-#: src/components/keyboard-shortcuts-help.jsx:154
+#: src/components/keyboard-shortcuts-help.jsx:155
 msgid "<0>Ctrl</0> + <1>Enter</1> or <2>⌘</2> + <3>Enter</3>"
 msgstr "<0>Ctrl</0> + <1>Enter</1> or <2>⌘</2> + <3>Enter</3>"
 
-#: src/components/keyboard-shortcuts-help.jsx:161
-#: src/components/nav-menu.jsx:343
-#: src/components/search-form.jsx:208
-#: src/components/shortcuts-settings.jsx:54
-#: src/components/shortcuts-settings.jsx:182
-#: src/pages/search.jsx:47
-#: src/pages/search.jsx:331
+#: src/components/keyboard-shortcuts-help.jsx:162
+#: src/components/nav-menu.jsx:357
+#: src/components/search-form.jsx:211
+#: src/components/shortcuts-settings.jsx:56
+#: src/components/shortcuts-settings.jsx:185
+#: src/pages/search.jsx:56
+#: src/pages/search.jsx:447
 msgid "Search"
 msgstr "Hledat"
 
-#: src/components/keyboard-shortcuts-help.jsx:169
+#: src/components/keyboard-shortcuts-help.jsx:170
 msgid "Reply (new window)"
 msgstr "Odpovědět (nové okno)"
 
-#: src/components/keyboard-shortcuts-help.jsx:172
+#: src/components/keyboard-shortcuts-help.jsx:173
 msgid "<0>Shift</0> + <1>r</1>"
 msgstr "<0>Shift</0> + <1>r</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:178
+#: src/components/keyboard-shortcuts-help.jsx:179
 msgid "Like (favourite)"
 msgstr "Líbí se mi (oblíbené)"
 
-#: src/components/keyboard-shortcuts-help.jsx:180
+#: src/components/keyboard-shortcuts-help.jsx:181
 msgid "<0>l</0> or <1>f</1>"
 msgstr "<0>l</0> nebo <1>f</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:186
-#: src/components/status.jsx:1297
-#: src/components/status.jsx:3107
-#: src/components/status.jsx:3183
+#: src/components/keyboard-shortcuts-help.jsx:187
+#: src/components/status.jsx:1327
+#: src/components/status.jsx:3222
+#: src/components/status.jsx:3313
 msgid "Boost"
 msgstr "Boost"
 
-#: src/components/keyboard-shortcuts-help.jsx:188
+#: src/components/keyboard-shortcuts-help.jsx:189
 msgid "<0>Shift</0> + <1>b</1>"
 msgstr "<0>Shift</0> + <1>b</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:198
-#: src/components/status.jsx:1411
-#: src/components/status.jsx:3215
-#: src/components/status.jsx:3216
+#: src/components/keyboard-shortcuts-help.jsx:200
+#: src/components/status.jsx:1451
+#: src/components/status.jsx:3349
+#: src/components/status.jsx:3363
+msgctxt "saved post"
+msgid "Save"
+msgstr ""
+
+#: src/components/keyboard-shortcuts-help.jsx:204
+#: src/components/status.jsx:1455
+#: src/components/status.jsx:3358
+#: src/components/status.jsx:3372
 msgid "Bookmark"
 msgstr "Oblíbené položky"
 
-#: src/components/keyboard-shortcuts-help.jsx:202
+#: src/components/keyboard-shortcuts-help.jsx:208
 msgid "Toggle Cloak mode"
 msgstr "Přepnout režim maskování"
 
-#: src/components/keyboard-shortcuts-help.jsx:204
+#: src/components/keyboard-shortcuts-help.jsx:210
 msgid "<0>Shift</0> + <1>Alt</1> + <2>k</2>"
 msgstr "<0>Shift</0> + <1>Alt</1> + <2>k</2>"
 
-#: src/components/keyboard-shortcuts-help.jsx:210
+#: src/components/keyboard-shortcuts-help.jsx:216
 msgid "Go to Home"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:214
+#: src/components/keyboard-shortcuts-help.jsx:220
 msgid "Go to Notifications"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:218
+#: src/components/keyboard-shortcuts-help.jsx:224
 msgid "Go to Settings"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:222
+#: src/components/keyboard-shortcuts-help.jsx:228
 msgid "Go to Profile"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:226
+#: src/components/keyboard-shortcuts-help.jsx:233
+msgid "Go to Saved Posts"
+msgstr ""
+
+#: src/components/keyboard-shortcuts-help.jsx:234
 msgid "Go to Bookmarks"
 msgstr ""
 
@@ -1176,11 +1501,6 @@ msgstr "Nezobrazovat odpovědi"
 msgid "Hide posts on this list from Home/Following"
 msgstr "Skrýt příspěvky z tohoto seznamu na Domovské stránce/Sledované"
 
-#: src/components/list-add-edit.jsx:152
-#: src/pages/filters.jsx:572
-msgid "Create"
-msgstr "Vytvořit"
-
 #: src/components/list-add-edit.jsx:159
 msgid "Delete this list?"
 msgstr "Smazat tento seznam?"
@@ -1195,75 +1515,51 @@ msgstr "Seznam nelze smazat."
 msgid "Posts on this list are hidden from Home/Following"
 msgstr ""
 
-#: src/components/math-block.jsx:132
+#: src/components/math-block.jsx:141
 msgid "Unable to format math"
 msgstr ""
 
-#: src/components/math-block.jsx:146
+#: src/components/math-block.jsx:155
 msgid "Math expressions found."
 msgstr ""
 
 #. Action to switch from rendered math back to raw (LaTeX) markup
-#: src/components/math-block.jsx:149
+#: src/components/math-block.jsx:158
 msgid "Show markup"
 msgstr ""
 
 #. Action to render math expressions from raw (LaTeX) markup
-#: src/components/math-block.jsx:154
+#: src/components/math-block.jsx:163
 msgid "Format math"
 msgstr ""
 
 #: src/components/media-alt-modal.jsx:48
-#: src/components/media.jsx:51
+#: src/components/media.jsx:52
 msgid "Media description"
 msgstr "Popis médií"
 
-#: src/components/media-alt-modal.jsx:55
-#: src/components/media-attachment.jsx:460
-#: src/components/media-modal.jsx:372
-#: src/components/related-actions.jsx:273
-#: src/components/status.jsx:2319
-#: src/components/status.jsx:2336
-#: src/components/status.jsx:2468
-#: src/components/status.jsx:3239
-#: src/components/status.jsx:3242
-#: src/pages/account-statuses.jsx:641
-#: src/pages/accounts.jsx:149
-#: src/pages/hashtag.jsx:232
-#: src/pages/list.jsx:171
-#: src/pages/public.jsx:147
-#: src/pages/scheduled-posts.jsx:89
-#: src/pages/status.jsx:1572
-#: src/pages/trending.jsx:474
-msgid "More"
-msgstr "Více"
-
 #: src/components/media-alt-modal.jsx:67
-#: src/components/status.jsx:1478
-#: src/components/status.jsx:1487
+#: src/components/status.jsx:1528
+#: src/components/status.jsx:1537
 #: src/components/translation-block.jsx:270
 msgid "Translate"
 msgstr "Přeložit"
 
 #: src/components/media-alt-modal.jsx:78
-#: src/components/status.jsx:1508
+#: src/components/status.jsx:1558
 msgid "Speak"
 msgstr "Přečíst"
 
-#: src/components/media-attachment.jsx:228
+#: src/components/media-attachment.jsx:229
 msgid "Uploaded"
 msgstr "Odesláno"
 
-#: src/components/media-attachment.jsx:241
-msgid "Image description"
-msgstr "Popis obrázku"
-
-#: src/components/media-attachment.jsx:242
 #: src/components/media-attachment.jsx:243
+#: src/components/media-attachment.jsx:244
 msgid "Video description"
 msgstr "Popis videa"
 
-#: src/components/media-attachment.jsx:244
+#: src/components/media-attachment.jsx:245
 msgid "Audio description"
 msgstr "Popis audia"
 
@@ -1271,97 +1567,97 @@ msgstr "Popis audia"
 #. placeholder {0}: prettyBytes( videoSize, )
 #. placeholder {1}: prettyBytes(imageSizeLimit)
 #. placeholder {1}: prettyBytes(videoSizeLimit)
-#: src/components/media-attachment.jsx:279
-#: src/components/media-attachment.jsx:299
+#: src/components/media-attachment.jsx:280
+#: src/components/media-attachment.jsx:302
 msgid "File size too large. Uploading might encounter issues. Try reduce the file size from {0} to {1} or lower."
 msgstr "Velikost souboru je příliš velká. Při nahrávání mohou vzniknout problémy. Zkuste zmenšit velikost souboru z {0} na {1} nebo nižší."
 
-#. placeholder {0}: i18n.number( width, )
-#. placeholder {1}: i18n.number(height)
-#. placeholder {2}: i18n.number(newWidth)
-#. placeholder {3}: i18n.number( newHeight, )
-#: src/components/media-attachment.jsx:291
-#: src/components/media-attachment.jsx:311
+#. placeholder {0}: NF( i18n.locale, ).format( width, )
+#. placeholder {1}: NF(i18n.locale).format(height)
+#. placeholder {2}: NF(i18n.locale).format(newWidth)
+#. placeholder {3}: NF( i18n.locale, ).format(newHeight)
+#: src/components/media-attachment.jsx:292
+#: src/components/media-attachment.jsx:314
 msgid "Dimension too large. Uploading might encounter issues. Try reduce dimension from {0}×{1}px to {2}×{3}px."
 msgstr ""
 
-#: src/components/media-attachment.jsx:319
+#: src/components/media-attachment.jsx:324
 msgid "Frame rate too high. Uploading might encounter issues."
 msgstr "Snímková frekvence je příliš vysoká. Při nahrávání mohou vzniknout problémy."
 
-#: src/components/media-attachment.jsx:396
+#: src/components/media-attachment.jsx:401
 #: src/compose.jsx:89
 msgid "Error"
 msgstr "Chyba"
 
-#: src/components/media-attachment.jsx:421
+#: src/components/media-attachment.jsx:426
 msgid "Edit image description"
 msgstr "Upravit popis obrázku"
 
-#: src/components/media-attachment.jsx:422
-#: src/components/media-attachment.jsx:423
+#: src/components/media-attachment.jsx:427
+#: src/components/media-attachment.jsx:428
 msgid "Edit video description"
 msgstr "Upravit popis videa"
 
-#: src/components/media-attachment.jsx:424
+#: src/components/media-attachment.jsx:429
 msgid "Edit audio description"
 msgstr "Upravit popis audia"
 
-#: src/components/media-attachment.jsx:469
-#: src/components/media-attachment.jsx:518
+#: src/components/media-attachment.jsx:474
+#: src/components/media-attachment.jsx:528
 msgid "Generating description. Please wait…"
 msgstr "Generování popisu. Počkejte prosím…"
 
 #. placeholder {0}: e.message
-#: src/components/media-attachment.jsx:489
+#: src/components/media-attachment.jsx:499
 msgid "Failed to generate description: {0}"
 msgstr ""
 
-#: src/components/media-attachment.jsx:490
+#: src/components/media-attachment.jsx:500
 msgid "Failed to generate description"
 msgstr "Nepodařilo se vytvořit popis"
 
-#: src/components/media-attachment.jsx:502
-#: src/components/media-attachment.jsx:508
-#: src/components/media-attachment.jsx:554
+#: src/components/media-attachment.jsx:512
+#: src/components/media-attachment.jsx:518
+#: src/components/media-attachment.jsx:571
 msgid "Generate description…"
 msgstr "Vytvořit popis…"
 
 #. placeholder {0}: e?.message ? `: ${e.message}` : ''
-#: src/components/media-attachment.jsx:541
+#: src/components/media-attachment.jsx:558
 msgid "Failed to generate description{0}"
 msgstr ""
 
 #. placeholder {0}: localeCode2Text(lang)
-#: src/components/media-attachment.jsx:556
+#: src/components/media-attachment.jsx:573
 msgid "({0}) <0>— experimental</0>"
 msgstr "({0}) <0>– experimentální</0>"
 
-#: src/components/media-attachment.jsx:575
+#: src/components/media-attachment.jsx:592
 msgid "Done"
 msgstr "Hotovo"
 
-#: src/components/media-modal.jsx:383
+#: src/components/media-modal.jsx:409
 msgid "Open original media in new window"
 msgstr "Otevřít originální média v novém okně"
 
-#: src/components/media-modal.jsx:387
+#: src/components/media-modal.jsx:413
 msgid "Open original media"
 msgstr "Otevřít původní média"
 
-#: src/components/media-modal.jsx:403
+#: src/components/media-modal.jsx:429
 msgid "Attempting to describe image. Please wait…"
 msgstr "Pokus o popis obrázku. Počkejte prosím,…"
 
-#: src/components/media-modal.jsx:418
+#: src/components/media-modal.jsx:444
 msgid "Failed to describe image"
 msgstr "Nepodařilo se popsat obrázek"
 
-#: src/components/media-modal.jsx:428
+#: src/components/media-modal.jsx:454
 msgid "Describe image…"
 msgstr "Popište obrázek…"
 
-#: src/components/media-modal.jsx:452
+#: src/components/media-modal.jsx:478
 msgid "View post"
 msgstr "Zobrazit příspěvek"
 
@@ -1374,394 +1670,435 @@ msgid "Filtered: {filterTitleStr}"
 msgstr "Filtrováno: {filterTitleStr}"
 
 #: src/components/media-post.jsx:133
-#: src/components/status-compact.jsx:73
-#: src/components/status.jsx:3762
-#: src/components/status.jsx:3840
-#: src/components/timeline.jsx:1054
-#: src/pages/catchup.jsx:79
-#: src/pages/catchup.jsx:2052
+#: src/components/status-compact.jsx:74
+#: src/components/status.jsx:3925
+#: src/components/status.jsx:4000
+#: src/components/timeline.jsx:1166
+#: src/pages/catchup.jsx:81
+#: src/pages/catchup.jsx:2057
 msgid "Filtered"
 msgstr "Filtrovaný"
 
-#: src/components/media.jsx:511
+#: src/components/media.jsx:567
 msgid "Open file"
 msgstr ""
 
-#: src/components/mention-modal.jsx:179
-msgid "Search accounts"
-msgstr "Hledat účty"
-
-#: src/components/modals.jsx:93
+#: src/components/modals.jsx:94
 msgid "Post scheduled"
 msgstr ""
 
-#: src/components/modals.jsx:94
+#: src/components/modals.jsx:95
 msgid "Post published. Check it out."
 msgstr "Příspěvek zveřejněn. Podívejte se na něj."
 
-#: src/components/modals.jsx:96
+#: src/components/modals.jsx:97
 msgid "Reply scheduled"
 msgstr ""
 
-#: src/components/modals.jsx:97
+#: src/components/modals.jsx:98
 msgid "Reply posted. Check it out."
 msgstr "Odpověď odeslána. Podívejte se na ni."
 
-#: src/components/modals.jsx:98
+#: src/components/modals.jsx:99
 msgid "Post updated. Check it out."
 msgstr "Příspěvek aktualizován. Podívejte se na něj."
 
-#: src/components/nav-menu.jsx:129
+#: src/components/nav-menu.jsx:131
 msgid "Menu"
 msgstr "Menu"
 
-#: src/components/nav-menu.jsx:165
+#: src/components/nav-menu.jsx:167
 msgid "Reload page now to update?"
 msgstr "Znovu načíst stránku a aktualizovat?"
 
-#: src/components/nav-menu.jsx:177
+#: src/components/nav-menu.jsx:179
 msgid "New update available…"
 msgstr "Nová aktualizace k dispozici…"
 
-#. js-lingui-explicit-id
-#: src/components/nav-menu.jsx:196
-#: src/components/shortcuts-settings.jsx:143
+#: src/components/nav-menu.jsx:198
+#: src/components/shortcuts-settings.jsx:146
 #: src/pages/following.jsx:23
 #: src/pages/following.jsx:156
 #: src/pages/following2.jsx:18
 #: src/pages/following2.jsx:133
-msgid "following.title"
+msgctxt "section title"
+msgid "Following"
 msgstr ""
 
-#: src/components/nav-menu.jsx:203
-#: src/pages/catchup.jsx:1022
+#: src/components/nav-menu.jsx:205
+#: src/components/shortcuts-settings.jsx:63
+#: src/components/shortcuts-settings.jsx:227
+#: src/pages/catchup.jsx:1027
 #: src/pages/welcome.jsx:154
 msgid "Catch-up"
 msgstr "Rekapitulace"
 
-#: src/components/nav-menu.jsx:210
-#: src/components/shortcuts-settings.jsx:60
-#: src/components/shortcuts-settings.jsx:149
-#: src/pages/home.jsx:255
+#: src/components/nav-menu.jsx:212
+#: src/components/shortcuts-settings.jsx:62
+#: src/components/shortcuts-settings.jsx:152
+#: src/pages/home.jsx:252
 #: src/pages/mentions.jsx:25
 #: src/pages/mentions.jsx:256
-#: src/pages/notifications.jsx:913
-#: src/pages/settings.jsx:1295
+#: src/pages/notifications.jsx:988
+#: src/pages/settings.jsx:1494
 #: src/pages/trending.jsx:384
 msgid "Mentions"
 msgstr "Zmínky"
 
-#: src/components/nav-menu.jsx:217
-#: src/components/shortcuts-settings.jsx:51
-#: src/components/shortcuts-settings.jsx:155
+#: src/components/nav-menu.jsx:219
+#: src/components/shortcuts-settings.jsx:53
+#: src/components/shortcuts-settings.jsx:158
 #: src/pages/filters.jsx:24
-#: src/pages/home.jsx:101
-#: src/pages/home.jsx:213
-#: src/pages/notifications.jsx:112
-#: src/pages/notifications.jsx:693
+#: src/pages/home.jsx:95
+#: src/pages/home.jsx:207
+#: src/pages/notifications.jsx:146
+#: src/pages/notifications.jsx:768
 msgid "Notifications"
 msgstr "Oznámení"
 
-#: src/components/nav-menu.jsx:220
+#: src/components/nav-menu.jsx:222
 msgid "New"
 msgstr "Nový"
 
-#: src/components/nav-menu.jsx:231
-#: src/components/shortcuts-settings.jsx:61
-#: src/components/shortcuts-settings.jsx:192
+#: src/components/nav-menu.jsx:233
+#: src/components/shortcuts-settings.jsx:64
+#: src/components/shortcuts-settings.jsx:195
 msgid "Profile"
 msgstr "Profil"
 
-#: src/components/nav-menu.jsx:239
-#: src/components/shortcuts-settings.jsx:56
-#: src/components/shortcuts-settings.jsx:212
-#: src/pages/bookmarks.jsx:12
-#: src/pages/bookmarks.jsx:26
+#: src/components/nav-menu.jsx:242
+#: src/components/shortcuts-settings.jsx:58
+#: src/components/shortcuts-settings.jsx:215
+#: src/pages/bookmarks.jsx:14
+#: src/pages/bookmarks.jsx:32
+msgid "Saved Posts"
+msgstr ""
+
+#: src/components/nav-menu.jsx:244
+#: src/components/shortcuts-settings.jsx:58
+#: src/components/shortcuts-settings.jsx:215
+#: src/pages/bookmarks.jsx:14
+#: src/pages/bookmarks.jsx:32
 msgid "Bookmarks"
 msgstr "Záložky"
 
-#: src/components/nav-menu.jsx:250
+#: src/components/nav-menu.jsx:256
 #: src/components/text-expander.jsx:215
 msgid "More…"
 msgstr "Více…"
 
-#: src/components/nav-menu.jsx:259
-#: src/components/shortcuts-settings.jsx:57
-#: src/components/shortcuts-settings.jsx:218
-#: src/pages/catchup.jsx:1595
-#: src/pages/catchup.jsx:2255
-#: src/pages/favourites.jsx:12
-#: src/pages/favourites.jsx:26
-#: src/pages/settings.jsx:1299
+#: src/components/nav-menu.jsx:265
+#: src/components/shortcuts-settings.jsx:59
+#: src/components/shortcuts-settings.jsx:221
+#: src/pages/catchup.jsx:1600
+#: src/pages/catchup.jsx:2260
+#: src/pages/favourites.jsx:13
+#: src/pages/favourites.jsx:31
+#: src/pages/settings.jsx:1498
 msgid "Likes"
 msgstr "Líbí se mi"
 
-#: src/components/nav-menu.jsx:265
+#: src/components/nav-menu.jsx:272
+#: src/pages/account-collections.jsx:70
+#: src/pages/account-collections.jsx:149
+#: src/pages/account-collections.jsx:171
+#: src/pages/collection.jsx:269
+#: src/pages/search.jsx:164
+msgid "Collections"
+msgstr ""
+
+#: src/components/nav-menu.jsx:279
 #: src/pages/followed-hashtags.jsx:15
 #: src/pages/followed-hashtags.jsx:45
 msgid "Followed Hashtags"
 msgstr "Sledované hashtagy"
 
-#: src/components/nav-menu.jsx:279
-#: src/pages/account-statuses.jsx:382
+#: src/components/nav-menu.jsx:293
+#: src/pages/account-statuses.jsx:410
 #: src/pages/filters.jsx:55
 #: src/pages/filters.jsx:94
 #: src/pages/hashtag.jsx:373
 msgid "Filters"
 msgstr "Filtry"
 
-#: src/components/nav-menu.jsx:287
+#: src/components/nav-menu.jsx:301
 msgid "Muted users"
 msgstr "Ztlumení uživatelé"
 
-#: src/components/nav-menu.jsx:295
+#: src/components/nav-menu.jsx:309
 msgid "Muted users…"
 msgstr "Ztlumeni uživatelé…"
 
-#: src/components/nav-menu.jsx:302
+#: src/components/nav-menu.jsx:316
 msgid "Blocked users"
 msgstr "Blokovaní uživatelé"
 
-#: src/components/nav-menu.jsx:310
+#: src/components/nav-menu.jsx:324
 msgid "Blocked users…"
 msgstr "Blokovaní uživatelé…"
 
-#: src/components/nav-menu.jsx:322
+#: src/components/nav-menu.jsx:336
 msgid "Accounts…"
 msgstr "Účty…"
 
-#: src/components/nav-menu.jsx:332
+#: src/components/nav-menu.jsx:346
 #: src/pages/login.jsx:33
 #: src/pages/login.jsx:227
-#: src/pages/status.jsx:1101
+#: src/pages/status.jsx:1150
 #: src/pages/welcome.jsx:63
 msgid "Log in"
 msgstr "Přihlásit se"
 
-#: src/components/nav-menu.jsx:349
-#: src/components/shortcuts-settings.jsx:59
-#: src/components/shortcuts-settings.jsx:175
+#: src/components/nav-menu.jsx:364
+#: src/components/shortcuts-settings.jsx:61
+#: src/components/shortcuts-settings.jsx:178
 #: src/pages/trending.jsx:444
 msgid "Trending"
 msgstr "Trendy"
 
-#: src/components/nav-menu.jsx:361
-#: src/components/shortcuts-settings.jsx:168
+#: src/components/nav-menu.jsx:380
+#: src/components/shortcuts-settings.jsx:171
 msgid "Federated"
 msgstr "Federovaná"
 
-#: src/components/nav-menu.jsx:384
+#: src/components/nav-menu.jsx:404
 msgid "Shortcuts / Columns…"
 msgstr "Zkratky / Sloupce…"
 
-#: src/components/nav-menu.jsx:394
-#: src/components/nav-menu.jsx:408
+#: src/components/nav-menu.jsx:414
+#: src/components/nav-menu.jsx:428
 msgid "Settings…"
 msgstr "Nastavení…"
 
-#: src/components/nav-menu.jsx:438
-#: src/components/nav-menu.jsx:473
-#: src/components/shortcuts-settings.jsx:52
-#: src/components/shortcuts-settings.jsx:161
+#: src/components/nav-menu.jsx:458
+#: src/components/nav-menu.jsx:493
+#: src/components/shortcuts-settings.jsx:54
+#: src/components/shortcuts-settings.jsx:164
 #: src/pages/list.jsx:127
 #: src/pages/lists.jsx:18
 #: src/pages/lists.jsx:54
 msgid "Lists"
 msgstr "Seznam"
 
-#: src/components/nav-menu.jsx:446
+#: src/components/nav-menu.jsx:466
 #: src/components/shortcuts.jsx:32
 #: src/pages/list.jsx:139
 msgid "All Lists"
 msgstr "Všechny seznamy"
 
-#: src/components/notification-service.jsx:161
+#: src/components/notification-service.jsx:189
 msgid "Notification"
 msgstr "Oznámení"
 
-#: src/components/notification-service.jsx:167
+#: src/components/notification-service.jsx:195
 msgid "This notification is from your other account."
 msgstr "Toto oznámení pochází z vašeho dalšího účtu."
 
-#: src/components/notification-service.jsx:196
+#: src/components/notification-service.jsx:224
 msgid "View all notifications"
 msgstr "Zobrazit všechna oznámení"
 
 #. placeholder {0}: shortenNumber(count)
-#: src/components/notification.jsx:74
+#: src/components/notification.jsx:79
 msgid "<0><1>{0}</1> people</0> reacted to your post."
 msgstr ""
 
-#: src/components/notification.jsx:86
+#: src/components/notification.jsx:91
 msgid "{account} reacted to your post with {emojiObject}"
 msgstr "{account} reagoval na váš příspěvek s {emojiObject}"
 
-#: src/components/notification.jsx:88
+#: src/components/notification.jsx:93
 msgid "{account} reacted to your post."
 msgstr ""
 
-#: src/components/notification.jsx:94
+#: src/components/notification.jsx:99
 msgid "{account} published a post."
 msgstr "{account} publikoval příspěvek."
 
+#: src/components/notification.jsx:110
+msgid "{count, plural, =1 {{postsCount, plural, =1 {{postType, select, reply {{account} boosted your reply.} other {{account} boosted your post.}}} other {{account} boosted your posts.}}} other {{postType, select, reply {{account} & others boosted your reply.} other {{account} & others boosted your post.}}}}"
+msgstr ""
+
 #. placeholder {0}: shortenNumber(count)
 #. placeholder {1}: shortenNumber(count)
-#: src/components/notification.jsx:102
+#: src/components/notification.jsx:136
 msgid "{count, plural, =1 {{postsCount, plural, =1 {{postType, select, reply {{account} boosted your reply.} other {{account} boosted your post.}}} other {{account} boosted {postsCount} of your posts.}}} other {{postType, select, reply {<0><1>{0}</1> people</0> boosted your reply.} other {<2><3>{1}</3> people</2> boosted your post.}}}}"
 msgstr ""
 
+#: src/components/notification.jsx:182
+msgid "{count, plural, =1 {{account} followed you.} other {{account} & others followed you.}}"
+msgstr ""
+
 #. placeholder {0}: shortenNumber(count)
-#: src/components/notification.jsx:145
+#: src/components/notification.jsx:190
 msgid "{count, plural, =1 {{account} followed you.} other {<0><1>{0}</1> people</0> followed you.}}"
 msgstr "{count, plural, =1 {{account} vás začal sledovat.} few {<0><1>{0}</1> lidé</0> vás začali sledovat.} other {<0><1>{0}</1> lidí</0> vás začalo sledovat.}}"
 
-#: src/components/notification.jsx:159
+#: src/components/notification.jsx:205
 msgid "{account} requested to follow you."
 msgstr "{account} vás požádal o sledování."
 
+#: src/components/notification.jsx:217
+msgid "{count, plural, =1 {{postsCount, plural, =1 {{postType, select, reply {{account} liked your reply.} other {{account} liked your post.}}} other {{account} liked your posts.}}} other {{postType, select, reply {{account} & others liked your reply.} other {{account} & others liked your post.}}}}"
+msgstr ""
+
 #. placeholder {0}: shortenNumber(count)
 #. placeholder {1}: shortenNumber(count)
-#: src/components/notification.jsx:168
+#: src/components/notification.jsx:243
 msgid "{count, plural, =1 {{postsCount, plural, =1 {{postType, select, reply {{account} liked your reply.} other {{account} liked your post.}}} other {{account} liked {postsCount} of your posts.}}} other {{postType, select, reply {<0><1>{0}</1> people</0> liked your reply.} other {<2><3>{1}</3> people</2> liked your post.}}}}"
 msgstr ""
 
-#: src/components/notification.jsx:210
+#: src/components/notification.jsx:286
 msgid "A poll you have voted in or created has ended."
 msgstr "Anketa, v níž jste hlasovali nebo byla vytvořena, skončila."
 
-#: src/components/notification.jsx:211
+#: src/components/notification.jsx:287
 msgid "A poll you have created has ended."
 msgstr "Anketa, kterou jste vytvořili, skončila."
 
-#: src/components/notification.jsx:212
+#: src/components/notification.jsx:288
 msgid "A poll you have voted in has ended."
 msgstr "Anketa, ve které jste hlasovali, skončila."
 
-#: src/components/notification.jsx:215
+#: src/components/notification.jsx:291
 msgid "{account} edited a post."
 msgstr ""
 
-#: src/components/notification.jsx:217
+#: src/components/notification.jsx:293
 msgid "A post you interacted with has been edited."
 msgstr "Příspěvek, na který jste reagovali, byl upraven."
 
+#: src/components/notification.jsx:305
+msgid "{count, plural, =1 {{postsCount, plural, =1 {{postType, select, reply {{account} boosted & liked your reply.} other {{account} boosted & liked your post.}}} other {{account} boosted & liked your posts.}}} other {{postType, select, reply {{account} & others boosted & liked your reply.} other {{account} & others boosted & liked your post.}}}}"
+msgstr ""
+
 #. placeholder {0}: shortenNumber(count)
 #. placeholder {1}: shortenNumber(count)
-#: src/components/notification.jsx:226
+#: src/components/notification.jsx:335
 msgid "{count, plural, =1 {{postsCount, plural, =1 {{postType, select, reply {{account} boosted & liked your reply.} other {{account} boosted & liked your post.}}} other {{account} boosted & liked {postsCount} of your posts.}}} other {{postType, select, reply {<0><1>{0}</1> people</0> boosted & liked your reply.} other {<2><3>{1}</3> people</2> boosted & liked your post.}}}}"
 msgstr ""
 
-#: src/components/notification.jsx:269
+#: src/components/notification.jsx:379
 msgid "{account} edited a post you have quoted."
 msgstr ""
 
 #. placeholder {0}: shortenNumber(count)
-#: src/components/notification.jsx:272
+#: src/components/notification.jsx:382
 msgid "{count, plural, =1 {{account} signed up.} other {<0><1>{0}</1> people</0> signed up.}}"
 msgstr ""
 
-#: src/components/notification.jsx:286
+#: src/components/notification.jsx:396
 msgid "{account} reported {targetAccount}"
 msgstr "{account} nahlásil {targetAccount}"
 
-#: src/components/notification.jsx:291
+#: src/components/notification.jsx:401
 msgid "Lost connections with <0>{name}</0>."
 msgstr "Ztraceno spojení s <0>{name}</0>."
 
-#: src/components/notification.jsx:297
+#: src/components/notification.jsx:407
 msgid "Moderation warning"
 msgstr "Upozornění na moderování"
 
-#: src/components/notification.jsx:305
+#: src/components/notification.jsx:415
 msgid "Your {year} #Wrapstodon is here!"
 msgstr "Tvůj {year} #Wrapstodon je tady!"
 
-#: src/components/notification.jsx:311
+#: src/components/notification.jsx:417
+msgid "{account} added you to a collection."
+msgstr ""
+
+#: src/components/notification.jsx:420
+msgid "{account} edited a collection you're in."
+msgstr ""
+
+#: src/components/notification.jsx:427
 msgid "An admin from <0>{from}</0> has suspended <1>{targetName}</1>, which means you can no longer receive updates from them or interact with them."
 msgstr "Admin z <0>{from}</0> pozastavil účet <1>{targetName}</1>, což znamená, že už nemůžete přijímat jejich aktualizace ani s nimi komunikovat."
 
-#: src/components/notification.jsx:317
+#: src/components/notification.jsx:433
 msgid "An admin from <0>{from}</0> has blocked <1>{targetName}</1>. Affected followers: {followersCount}, followings: {followingCount}."
 msgstr "Admin z <0>{from}</0> zablokoval <1>{targetName}</1>. Počet ovlivněných sledujících: {followersCount}, sledovaných: {followingCount}."
 
-#: src/components/notification.jsx:323
+#: src/components/notification.jsx:439
 msgid "You have blocked <0>{targetName}</0>. Removed followers: {followersCount}, followings: {followingCount}."
 msgstr "Zablokovali jste <0>{targetName}</0>. Odstranění sledujících: {followersCount}, následující: {followingCount}."
 
-#: src/components/notification.jsx:331
+#: src/components/notification.jsx:447
 msgid "Your account has received a moderation warning."
 msgstr "Váš účet obdržel upozornění na moderování."
 
-#: src/components/notification.jsx:332
+#: src/components/notification.jsx:448
 msgid "Your account has been disabled."
 msgstr "Váš účet je zablokován."
 
-#: src/components/notification.jsx:333
+#: src/components/notification.jsx:449
 msgid "Some of your posts have been marked as sensitive."
 msgstr "Některé z vašich příspěvků byly označeny jako citlivé."
 
-#: src/components/notification.jsx:334
+#: src/components/notification.jsx:450
 msgid "Some of your posts have been deleted."
 msgstr "Některé z vašich příspěvků byly odstraněny."
 
-#: src/components/notification.jsx:335
+#: src/components/notification.jsx:451
 msgid "Your posts will be marked as sensitive from now on."
 msgstr "Vaše příspěvky budou od nynějška označeny jako citlivé."
 
-#: src/components/notification.jsx:336
+#: src/components/notification.jsx:452
 msgid "Your account has been limited."
 msgstr "Váš účet byl omezen."
 
-#: src/components/notification.jsx:337
+#: src/components/notification.jsx:453
 msgid "Your account has been suspended."
 msgstr "Váš účet byl pozastaven."
 
-#: src/components/notification.jsx:414
+#: src/components/notification.jsx:551
 msgid "[Unknown notification type: {type}]"
 msgstr "[Neznámý typ oznámení: {type}]"
 
-#: src/components/notification.jsx:504
-#: src/components/status.jsx:1425
-#: src/components/status.jsx:1435
+#: src/components/notification.jsx:661
+#: src/components/status.jsx:1470
+#: src/components/status.jsx:1480
 msgid "Boosted/Liked by…"
 msgstr "Boost/Líbilo se mi…"
 
-#: src/components/notification.jsx:505
+#: src/components/notification.jsx:662
 msgid "Liked by…"
 msgstr "Líbí se…"
 
-#: src/components/notification.jsx:506
+#: src/components/notification.jsx:663
 msgid "Boosted by…"
 msgstr "Boostováno…"
 
-#: src/components/notification.jsx:507
+#: src/components/notification.jsx:664
 msgid "Followed by…"
 msgstr "Sleduje…"
 
-#: src/components/notification.jsx:651
-#: src/components/notification.jsx:667
+#: src/components/notification.jsx:808
+#: src/components/notification.jsx:824
 msgid "Learn more <0/>"
 msgstr "Další informace <0/>"
 
-#: src/components/notification.jsx:676
+#: src/components/notification.jsx:833
 msgid "View #Wrapstodon"
 msgstr "Zobrazit #Wrapstodon"
 
-#: src/components/notification.jsx:875
+#: src/components/notification.jsx:1067
 #: src/components/quote-chain-modal.jsx:18
-#: src/components/status.jsx:262
+#: src/components/status.jsx:268
 msgid "Read more →"
 msgstr "Přečti si více →"
 
 #: src/components/open-link-sheet.jsx:30
-#: src/components/related-actions.jsx:556
-#: src/components/status.jsx:1599
+#: src/components/related-actions.jsx:600
+#: src/components/status.jsx:1647
+#: src/pages/collection.jsx:329
 msgid "Link copied"
 msgstr "Odkaz zkopírován"
 
 #: src/components/open-link-sheet.jsx:33
-#: src/components/related-actions.jsx:559
-#: src/components/status.jsx:1602
+#: src/components/related-actions.jsx:603
+#: src/components/status.jsx:1650
+#: src/pages/collection.jsx:332
 msgid "Unable to copy link"
 msgstr "Nebylo možné zkopírovat soubor"
 
@@ -1770,16 +2107,18 @@ msgid "Open link?"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:78
-#: src/components/post-embed-modal.jsx:232
-#: src/components/related-actions.jsx:565
-#: src/components/shortcuts-settings.jsx:1175
-#: src/components/status.jsx:1608
+#: src/components/post-embed-modal.jsx:233
+#: src/components/related-actions.jsx:609
+#: src/components/shortcuts-settings.jsx:1185
+#: src/components/status.jsx:1656
+#: src/pages/collection.jsx:338
 msgid "Copy"
 msgstr "Kopírovat"
 
 #: src/components/open-link-sheet.jsx:82
-#: src/components/related-actions.jsx:586
-#: src/components/status.jsx:1630
+#: src/components/related-actions.jsx:630
+#: src/components/status.jsx:1678
+#: src/pages/collection.jsx:355
 msgid "Share…"
 msgstr "Sdílet…"
 
@@ -1793,7 +2132,7 @@ msgstr ""
 
 #: src/components/poll.jsx:167
 msgid "Voted"
-msgstr ""
+msgstr "Hlasoval/a"
 
 #: src/components/poll.jsx:191
 #: src/components/poll.jsx:389
@@ -1852,81 +2191,77 @@ msgstr "Zobrazit výsledky"
 #: src/components/poll.jsx:411
 #: src/components/poll.jsx:413
 #: src/pages/scheduled-posts.jsx:100
-#: src/pages/status.jsx:1561
-#: src/pages/status.jsx:1584
+#: src/pages/status.jsx:1616
+#: src/pages/status.jsx:1639
 msgid "Refresh"
 msgstr "Obnovit"
 
-#: src/components/post-embed-modal.jsx:201
-#: src/components/status.jsx:1643
+#: src/components/post-embed-modal.jsx:202
+#: src/components/status.jsx:1691
 msgid "Embed post"
 msgstr "Vložit příspěvek"
 
-#: src/components/post-embed-modal.jsx:206
+#: src/components/post-embed-modal.jsx:207
 msgid "HTML Code"
 msgstr "HTML kód"
 
-#: src/components/post-embed-modal.jsx:223
+#: src/components/post-embed-modal.jsx:224
 msgid "HTML code copied"
 msgstr "HTML kód zkopírován"
 
-#: src/components/post-embed-modal.jsx:226
+#: src/components/post-embed-modal.jsx:227
 msgid "Unable to copy HTML code"
 msgstr "Nelze kopírovat HTML kód"
 
-#: src/components/post-embed-modal.jsx:238
+#: src/components/post-embed-modal.jsx:239
 msgid "Media attachments:"
 msgstr "Přílohy médií:"
 
-#: src/components/post-embed-modal.jsx:260
+#: src/components/post-embed-modal.jsx:261
 msgid "Account Emojis:"
 msgstr "Emoji účtu:"
 
-#: src/components/post-embed-modal.jsx:291
-#: src/components/post-embed-modal.jsx:336
+#: src/components/post-embed-modal.jsx:292
+#: src/components/post-embed-modal.jsx:337
 msgid "static URL"
 msgstr "statická URL"
 
-#: src/components/post-embed-modal.jsx:305
+#: src/components/post-embed-modal.jsx:306
 msgid "Emojis:"
 msgstr "Emoji:"
 
-#: src/components/post-embed-modal.jsx:350
+#: src/components/post-embed-modal.jsx:351
 msgid "Notes:"
 msgstr "Poznámky:"
 
-#: src/components/post-embed-modal.jsx:354
+#: src/components/post-embed-modal.jsx:355
 msgid "This is static, unstyled and scriptless. You may need to apply your own styles and edit as needed."
 msgstr "Toto je statické, nestylizované a bez skriptů. Možná budete muset použít vlastní styly a podle potřeby upravovat."
 
-#: src/components/post-embed-modal.jsx:360
+#: src/components/post-embed-modal.jsx:361
 msgid "Polls are not interactive, becomes a list with vote counts."
 msgstr "Hlasování v anketách není interaktivní, místo toho se zobrazí seznam s počty hlasů."
 
-#: src/components/post-embed-modal.jsx:365
+#: src/components/post-embed-modal.jsx:366
 msgid "Media attachments can be images, videos, audios or any file types."
 msgstr "Mediální přílohy mohou být obrázky, videa, audio nebo jakékoli typy souborů."
 
-#: src/components/post-embed-modal.jsx:371
+#: src/components/post-embed-modal.jsx:372
 msgid "Post could be edited or deleted later."
 msgstr "Příspěvek může být později upraven nebo odstraněn."
 
-#: src/components/post-embed-modal.jsx:377
+#: src/components/post-embed-modal.jsx:378
 msgid "Preview"
 msgstr "Náhled"
 
-#: src/components/post-embed-modal.jsx:386
+#: src/components/post-embed-modal.jsx:387
 msgid "Note: This preview is lightly styled."
 msgstr "Poznámka: Tento náhled je lehce stylizovaný."
 
 #: src/components/private-note-sheet.jsx:41
-#: src/components/related-actions.jsx:232
+#: src/components/related-actions.jsx:256
 msgid "Notes"
 msgstr ""
-
-#: src/components/private-note-sheet.jsx:41
-#~ msgid "Private note about <0>@{0}</0>"
-#~ msgstr "Soukromá poznámka o <0> @{0}</0>"
 
 #: src/components/private-note-sheet.jsx:44
 msgid "Only visible to you"
@@ -1941,7 +2276,7 @@ msgid "Save & close"
 msgstr "Uložit a zavřít"
 
 #: src/components/qr-code-modal.jsx:26
-#: src/components/shortcuts-settings.jsx:849
+#: src/components/shortcuts-settings.jsx:859
 msgid "Scan QR code"
 msgstr ""
 
@@ -1962,12 +2297,12 @@ msgid "Continue unwrapping…"
 msgstr ""
 
 #: src/components/quote-settings-sheet.jsx:37
-#: src/pages/settings.jsx:333
+#: src/pages/settings.jsx:422
 msgid "Quote settings updated"
 msgstr ""
 
 #: src/components/quote-settings-sheet.jsx:47
-#: src/pages/settings.jsx:335
+#: src/pages/settings.jsx:424
 msgid "Failed to update quote settings"
 msgstr ""
 
@@ -2004,7 +2339,7 @@ msgid "Cleared recent searches"
 msgstr ""
 
 #: src/components/recent-searches.jsx:49
-#: src/components/search-form.jsx:333
+#: src/components/search-form.jsx:336
 msgid "Recent searches"
 msgstr ""
 
@@ -2013,219 +2348,237 @@ msgid "Clear all"
 msgstr ""
 
 #: src/components/recent-searches.jsx:94
-#: src/pages/account-statuses.jsx:375
 msgid "Clear"
 msgstr "Vyčistit"
 
-#: src/components/related-actions.jsx:40
+#: src/components/related-actions.jsx:48
 msgid "Forever"
 msgstr "Navždy"
 
 #. placeholder {0}: niceDateTime(lastStatusAt, { hideTime: true, })
-#: src/components/related-actions.jsx:204
+#: src/components/related-actions.jsx:228
 msgid "Last post: <0>{0}</0>"
 msgstr "Poslední příspěvek: <0>{0}</0>"
 
-#: src/components/related-actions.jsx:214
-#~ msgid "Private note"
-#~ msgstr "Soukromá poznámka"
-
-#: src/components/related-actions.jsx:218
+#: src/components/related-actions.jsx:242
 msgid "Muted"
 msgstr "Ztlumeno"
 
-#: src/components/related-actions.jsx:223
+#: src/components/related-actions.jsx:247
 msgid "Blocked"
 msgstr "Blokováno"
 
-#: src/components/related-actions.jsx:294
-#~ msgid "Edit private note"
-#~ msgstr "Upravit soukromou poznámku"
-
-#: src/components/related-actions.jsx:294
-#~ msgid "Add private note"
-#~ msgstr "Přidat soukromou poznámku"
-
-#: src/components/related-actions.jsx:306
+#: src/components/related-actions.jsx:313
 msgid "Mention <0>@{username}</0>"
 msgstr "Zmínit <0>@{username}</0>"
 
-#: src/components/related-actions.jsx:319
+#: src/components/related-actions.jsx:326
 msgid "Search <0>@{username}</0>'s posts"
 msgstr ""
 
-#: src/components/related-actions.jsx:333
+#: src/components/related-actions.jsx:340
 msgid "Translate bio"
 msgstr "Přeložit bio"
 
-#: src/components/related-actions.jsx:343
+#: src/components/related-actions.jsx:350
 msgid "Edit notes"
 msgstr ""
 
-#: src/components/related-actions.jsx:343
+#: src/components/related-actions.jsx:350
 msgid "Add notes"
 msgstr ""
 
-#: src/components/related-actions.jsx:362
-msgid "Notifications enabled for @{username}'s posts."
-msgstr "Upozornění pro příspěvky od @{username} povolena."
+#: src/components/related-actions.jsx:356
+#~ msgid "Notifications enabled for @{username}'s posts."
+#~ msgstr "Upozornění pro příspěvky od @{username} povolena."
 
-#: src/components/related-actions.jsx:363
-msgid " Notifications disabled for @{username}'s posts."
-msgstr " Upozornění pro příspěvky od @{username} zakázána."
+#: src/components/related-actions.jsx:357
+#~ msgid " Notifications disabled for @{username}'s posts."
+#~ msgstr " Upozornění pro příspěvky od @{username} zakázána."
 
-#: src/components/related-actions.jsx:375
-msgid "Disable notifications"
-msgstr "Vypnout upozornění"
+#: src/components/related-actions.jsx:369
+msgid "Notifications turned on for @{username}'s posts."
+msgstr ""
 
-#: src/components/related-actions.jsx:376
-msgid "Enable notifications"
-msgstr "Zapnout upozornění"
+#: src/components/related-actions.jsx:369
+#~ msgid "Disable notifications"
+#~ msgstr "Vypnout upozornění"
 
-#: src/components/related-actions.jsx:393
-msgid "Boosts from @{username} enabled."
-msgstr "Boosty od @{username} povoleny."
+#: src/components/related-actions.jsx:370
+msgid "Notifications turned off for @{username}'s posts."
+msgstr ""
 
-#: src/components/related-actions.jsx:394
-msgid "Boosts from @{username} disabled."
-msgstr "Boosty od @{username} zakázány."
+#: src/components/related-actions.jsx:370
+#~ msgid "Enable notifications"
+#~ msgstr "Zapnout upozornění"
 
-#: src/components/related-actions.jsx:405
-msgid "Disable boosts"
-msgstr "Zakázat boosty"
+#: src/components/related-actions.jsx:382
+msgid "Stop notifying me about new posts"
+msgstr ""
 
-#: src/components/related-actions.jsx:405
-msgid "Enable boosts"
-msgstr "Povolit boosty"
+#: src/components/related-actions.jsx:383
+msgid "Notify me about new posts"
+msgstr ""
 
-#: src/components/related-actions.jsx:424
+#: src/components/related-actions.jsx:387
+#~ msgid "Boosts from @{username} enabled."
+#~ msgstr "Boosty od @{username} povoleny."
+
+#: src/components/related-actions.jsx:388
+#~ msgid "Boosts from @{username} disabled."
+#~ msgstr "Boosty od @{username} zakázány."
+
+#: src/components/related-actions.jsx:399
+#~ msgid "Disable boosts"
+#~ msgstr "Zakázat boosty"
+
+#: src/components/related-actions.jsx:399
+#~ msgid "Enable boosts"
+#~ msgstr "Povolit boosty"
+
+#: src/components/related-actions.jsx:400
+msgid "Boosts from @{username} will be shown."
+msgstr ""
+
+#: src/components/related-actions.jsx:401
+msgid "Boosts from @{username} will be hidden."
+msgstr ""
+
+#: src/components/related-actions.jsx:413
+msgid "Hide boosts in timeline"
+msgstr ""
+
+#: src/components/related-actions.jsx:414
+msgid "Show boosts in timeline"
+msgstr ""
+
+#: src/components/related-actions.jsx:433
 msgid "@{username} is no longer featured on your profile."
 msgstr ""
 
-#: src/components/related-actions.jsx:434
+#: src/components/related-actions.jsx:443
 msgid "@{username} is now featured on your profile."
 msgstr ""
 
-#: src/components/related-actions.jsx:442
+#: src/components/related-actions.jsx:451
 msgid "Unable to unfeature @{username} on your profile."
 msgstr ""
 
-#: src/components/related-actions.jsx:446
+#: src/components/related-actions.jsx:455
 msgid "Unable to feature @{username} on your profile."
 msgstr ""
 
-#: src/components/related-actions.jsx:455
+#: src/components/related-actions.jsx:464
 msgid "Don't feature on profile"
 msgstr ""
 
-#: src/components/related-actions.jsx:456
+#: src/components/related-actions.jsx:465
 #: src/pages/hashtag.jsx:362
 msgid "Feature on profile"
 msgstr "Zmínit v profilu"
 
-#: src/components/related-actions.jsx:465
-#: src/components/related-actions.jsx:515
+#: src/components/related-actions.jsx:474
+#: src/components/related-actions.jsx:546
 msgid "Show featured profiles"
 msgstr ""
 
-#: src/components/related-actions.jsx:507
-#: src/pages/account-statuses.jsx:546
+#: src/components/related-actions.jsx:485
+#: src/components/related-actions.jsx:557
+msgid "Show collections"
+msgstr ""
+
+#: src/components/related-actions.jsx:538
+#: src/pages/account-statuses.jsx:578
 msgid "Search my posts"
 msgstr ""
 
-#: src/components/related-actions.jsx:580
-#: src/components/shortcuts-settings.jsx:1193
-#: src/components/status.jsx:1624
+#: src/components/related-actions.jsx:624
+#: src/components/shortcuts-settings.jsx:1203
+#: src/components/status.jsx:1672
 msgid "Sharing doesn't seem to work."
 msgstr "Sdílení zřejmě nefunguje."
 
-#: src/components/related-actions.jsx:622
+#: src/components/related-actions.jsx:666
 msgid "Unmuted @{username}"
 msgstr ""
 
-#: src/components/related-actions.jsx:634
+#: src/components/related-actions.jsx:678
 msgid "Unmute <0>@{username}</0>"
 msgstr ""
 
-#: src/components/related-actions.jsx:650
+#: src/components/related-actions.jsx:694
 msgid "Mute <0>@{username}</0>…"
 msgstr "Ztišit <0>@{username}</0>…"
 
 #. placeholder {0}: typeof MUTE_DURATIONS_LABELS[duration] === 'function' ? MUTE_DURATIONS_LABELS[duration]() : _(MUTE_DURATIONS_LABELS[duration])
-#: src/components/related-actions.jsx:682
+#: src/components/related-actions.jsx:726
 msgid "Muted @{username} for {0}"
 msgstr "Ztlumený @{username} na {0}"
 
-#: src/components/related-actions.jsx:694
+#: src/components/related-actions.jsx:738
 msgid "Unable to mute @{username}"
 msgstr "Nelze ztlumit @{username}"
 
-#: src/components/related-actions.jsx:715
+#: src/components/related-actions.jsx:759
 msgid "Remove <0>@{username}</0> from followers?"
 msgstr "Odstranit <0>@{username}</0> ze sledujících?"
 
-#: src/components/related-actions.jsx:735
+#: src/components/related-actions.jsx:779
 msgid "@{username} removed from followers"
 msgstr "@{username} odebrán/a ze sledujících"
 
-#: src/components/related-actions.jsx:747
+#: src/components/related-actions.jsx:791
 msgid "Remove follower…"
 msgstr "Odstranit sledujícího…"
 
-#: src/components/related-actions.jsx:758
+#: src/components/related-actions.jsx:802
 msgid "Block <0>@{username}</0>?"
 msgstr "Blokovat <0>@{username}</0>?"
 
-#: src/components/related-actions.jsx:782
+#: src/components/related-actions.jsx:826
 msgid "Unblocked @{username}"
 msgstr "Odblokován @{username}"
 
-#: src/components/related-actions.jsx:790
+#: src/components/related-actions.jsx:834
 msgid "Blocked @{username}"
 msgstr "Zablokován @{username}"
 
-#: src/components/related-actions.jsx:798
+#: src/components/related-actions.jsx:842
 msgid "Unable to unblock @{username}"
 msgstr "Nelze odblokovat uživatele @{username}"
 
-#: src/components/related-actions.jsx:800
+#: src/components/related-actions.jsx:844
 msgid "Unable to block @{username}"
 msgstr "Nelze zablokovat uživatele @{username}"
 
-#: src/components/related-actions.jsx:810
+#: src/components/related-actions.jsx:854
 msgid "Unblock <0>@{username}</0>"
 msgstr "Odblokovat <0>@{username}</0>"
 
-#: src/components/related-actions.jsx:819
+#: src/components/related-actions.jsx:863
 msgid "Block <0>@{username}</0>…"
 msgstr "Blok <0>@{username}</0>…"
 
-#: src/components/related-actions.jsx:836
+#: src/components/related-actions.jsx:880
 msgid "Report <0>@{username}</0>…"
 msgstr "Nahlásit <0>@{username}</0>…"
 
-#: src/components/related-actions.jsx:892
+#: src/components/related-actions.jsx:948
 msgid "Withdraw follow request?"
 msgstr "Zrušit žádost o sledování?"
 
-#. placeholder {0}: info.acct || info.username
-#: src/components/related-actions.jsx:893
+#. placeholder {0}: info.acct ? punycode.toUnicode(info.acct) : info.username
+#: src/components/related-actions.jsx:949
 msgid "Unfollow @{0}?"
 msgstr ""
 
-#: src/components/related-actions.jsx:956
+#: src/components/related-actions.jsx:1012
 msgid "Unfollow…"
 msgstr "Přestat sledovat…"
 
-#: src/components/related-actions.jsx:965
+#: src/components/related-actions.jsx:1021
 msgid "Withdraw…"
 msgstr "Vybrat…"
-
-#: src/components/related-actions.jsx:972
-#: src/components/related-actions.jsx:976
-#: src/pages/hashtag.jsx:294
-msgid "Follow"
-msgstr "Sledovat"
 
 #. Relative time in seconds, as short as possible
 #. placeholder {0}: seconds < 1 ? 1 : Math.floor(seconds)
@@ -2244,6 +2597,32 @@ msgstr "{0}m"
 #: src/components/relative-time.jsx:55
 msgid "{0}h"
 msgstr "{0}h"
+
+#: src/components/report-collection.jsx:25
+msgid "Report Collection"
+msgstr ""
+
+#: src/components/report-collection.jsx:60
+msgid "Collection reported"
+msgstr ""
+
+#: src/components/report-collection.jsx:65
+msgid "Unable to report collection"
+msgstr ""
+
+#: src/components/report-collection.jsx:73
+msgid "Additional comments"
+msgstr ""
+
+#: src/components/report-collection.jsx:94
+#: src/components/report-modal.jsx:299
+msgid "Forward to <0>{domain}</0>"
+msgstr "Přeposlat na <0>{domain}</0>"
+
+#: src/components/report-collection.jsx:103
+#: src/components/report-modal.jsx:309
+msgid "Send Report"
+msgstr "Odeslat hlášení"
 
 #: src/components/report-modal.jsx:30
 msgid "Spam"
@@ -2321,14 +2700,6 @@ msgstr "Jaký je s tímto účtem problém?"
 msgid "Additional info"
 msgstr "Další informace"
 
-#: src/components/report-modal.jsx:299
-msgid "Forward to <0>{domain}</0>"
-msgstr "Přeposlat na <0>{domain}</0>"
-
-#: src/components/report-modal.jsx:309
-msgid "Send Report"
-msgstr "Odeslat hlášení"
-
 #: src/components/report-modal.jsx:318
 msgid "Muted {username}"
 msgstr "Ztlumit {username}"
@@ -2361,10 +2732,6 @@ msgstr "Příspěvky obsahující <0>{query}</0>"
 msgid "Accounts with <0>{query}</0>"
 msgstr "Účty s <0>{query}</0>"
 
-#: src/components/search-form.jsx:34
-#~ msgid "Posts tagged with <0>#{0}</0>"
-#~ msgstr "Příspěvky označené <0>#{0}</0>"
-
 #: src/components/search-form.jsx:37
 msgid "Posts tagged with <0>{hashtag}</0>"
 msgstr ""
@@ -2373,725 +2740,707 @@ msgstr ""
 msgid "{query} <0>‒ accounts, hashtags & posts</0>"
 msgstr "{query} <0>‒ účty, hashtagy & příspěvky</0>"
 
-#: src/components/search-form.jsx:139
+#: src/components/search-form.jsx:142
 msgid "Look up <0>{query}</0>"
 msgstr "Vyhledat <0>{query}</0>"
 
-#: src/components/search-form.jsx:366
-#: src/pages/home.jsx:266
+#: src/components/search-form.jsx:369
+#: src/pages/home.jsx:263
 msgid "See all"
 msgstr "Zobrazit vše"
 
-#: src/components/shortcuts-settings.jsx:50
+#: src/components/shortcuts-settings.jsx:52
 msgid "Home / Following"
 msgstr "Domů / Sledování"
 
-#: src/components/shortcuts-settings.jsx:53
+#: src/components/shortcuts-settings.jsx:55
 msgid "Public (Local / Federated)"
 msgstr "Veřejná (Lokální/Federovaná)"
 
-#: src/components/shortcuts-settings.jsx:55
+#: src/components/shortcuts-settings.jsx:57
 msgid "Account"
 msgstr "Účet"
 
-#: src/components/shortcuts-settings.jsx:58
+#: src/components/shortcuts-settings.jsx:60
 msgid "Hashtag"
 msgstr "Hashtag"
 
-#: src/components/shortcuts-settings.jsx:66
+#: src/components/shortcuts-settings.jsx:69
 msgid "List ID"
 msgstr "ID seznamu"
 
-#: src/components/shortcuts-settings.jsx:73
+#: src/components/shortcuts-settings.jsx:76
 msgid "Local only"
 msgstr "Pouze místní"
-
-#: src/components/shortcuts-settings.jsx:75
-#: src/components/shortcuts-settings.jsx:84
-#: src/components/shortcuts-settings.jsx:122
-#: src/pages/login.jsx:203
-#~ msgid "Instance"
-#~ msgstr "Instance"
-
-#: src/components/shortcuts-settings.jsx:78
-#: src/components/shortcuts-settings.jsx:87
-#: src/components/shortcuts-settings.jsx:125
-#: src/pages/login.jsx:231
-msgid "Server"
-msgstr ""
 
 #: src/components/shortcuts-settings.jsx:81
 #: src/components/shortcuts-settings.jsx:90
 #: src/components/shortcuts-settings.jsx:128
+#: src/pages/login.jsx:231
+msgid "Server"
+msgstr ""
+
+#: src/components/shortcuts-settings.jsx:84
+#: src/components/shortcuts-settings.jsx:93
+#: src/components/shortcuts-settings.jsx:131
 msgid "Optional, e.g. mastodon.social"
 msgstr "Nepovinné, např. mastodon.social"
 
-#: src/components/shortcuts-settings.jsx:96
+#: src/components/shortcuts-settings.jsx:99
 msgid "Search term"
 msgstr "Hledaný výraz"
 
-#: src/components/shortcuts-settings.jsx:99
+#: src/components/shortcuts-settings.jsx:102
 msgid "Optional, unless for multi-column mode"
 msgstr "Volitelné, pokud není pro více sloupců"
 
-#: src/components/shortcuts-settings.jsx:116
+#: src/components/shortcuts-settings.jsx:119
 msgid "e.g. PixelArt (Max 5, space-separated)"
 msgstr "např. PixelArt (Max 5, oddělený mezerami)"
 
-#: src/components/shortcuts-settings.jsx:120
+#: src/components/shortcuts-settings.jsx:123
 #: src/pages/hashtag.jsx:389
 msgid "Media only"
 msgstr "Pouze média"
 
-#: src/components/shortcuts-settings.jsx:252
-#: src/components/shortcuts.jsx:345
+#: src/components/shortcuts-settings.jsx:262
+#: src/components/shortcuts.jsx:347
 msgid "Shortcuts"
 msgstr "Zkratky"
 
-#: src/components/shortcuts-settings.jsx:260
+#: src/components/shortcuts-settings.jsx:270
 msgid "beta"
 msgstr "beta"
 
-#: src/components/shortcuts-settings.jsx:266
+#: src/components/shortcuts-settings.jsx:276
 msgid "Specify a list of shortcuts that'll appear as:"
 msgstr "Zadejte seznam zkratek, které se zobrazí jako:"
 
-#: src/components/shortcuts-settings.jsx:272
+#: src/components/shortcuts-settings.jsx:282
 msgid "Floating button"
 msgstr "Plovoucí tlačítko"
 
-#: src/components/shortcuts-settings.jsx:277
+#: src/components/shortcuts-settings.jsx:287
 msgid "Tab/Menu bar"
 msgstr "Záložka/Panel nabídek"
 
-#: src/components/shortcuts-settings.jsx:282
+#: src/components/shortcuts-settings.jsx:292
 msgid "Multi-column"
 msgstr "Více sloupců"
 
-#: src/components/shortcuts-settings.jsx:349
+#: src/components/shortcuts-settings.jsx:359
 msgid "Not available in current view mode"
 msgstr "Není k dispozici v aktuálním režimu zobrazení"
 
-#: src/components/shortcuts-settings.jsx:368
-#: src/pages/accounts.jsx:219
-msgid "Move up"
-msgstr "Posunout nahoru"
-
-#: src/components/shortcuts-settings.jsx:384
-#: src/pages/accounts.jsx:234
-msgid "Move down"
-msgstr "Dolů"
-
-#: src/components/shortcuts-settings.jsx:396
-#: src/components/status.jsx:1757
+#: src/components/shortcuts-settings.jsx:406
+#: src/components/status.jsx:1805
+#: src/pages/collection.jsx:400
 #: src/pages/list.jsx:195
 msgid "Edit"
 msgstr "Upravit"
 
-#: src/components/shortcuts-settings.jsx:417
+#: src/components/shortcuts-settings.jsx:427
 msgid "Add more than one shortcut/column to make this work."
 msgstr "Přidejte více než jednu zkratku/sloupec, aby to fungovalo."
 
-#: src/components/shortcuts-settings.jsx:428
+#: src/components/shortcuts-settings.jsx:438
 msgid "No columns yet. Tap on the Add column button."
 msgstr "Zatím žádné sloupce. Klikněte na tlačítko Přidat sloupec."
 
-#: src/components/shortcuts-settings.jsx:429
+#: src/components/shortcuts-settings.jsx:439
 msgid "No shortcuts yet. Tap on the Add shortcut button."
 msgstr "Zatím žádné zkratky. Klepněte na tlačítko Přidat zkratku."
 
-#: src/components/shortcuts-settings.jsx:432
+#: src/components/shortcuts-settings.jsx:442
 msgid "Not sure what to add?<0/>Try adding <1>Home / Following and Notifications</1> first."
 msgstr "Nejste si jisti, co přidat?<0/>Zkuste nejdříve přidat <1>Domů / Sledování a oznámení</1>."
 
-#: src/components/shortcuts-settings.jsx:460
+#: src/components/shortcuts-settings.jsx:470
 msgid "Max {SHORTCUTS_LIMIT} columns"
 msgstr "Max {SHORTCUTS_LIMIT} sloupců"
 
-#: src/components/shortcuts-settings.jsx:461
+#: src/components/shortcuts-settings.jsx:471
 msgid "Max {SHORTCUTS_LIMIT} shortcuts"
 msgstr "Maximálně {SHORTCUTS_LIMIT} zkratek"
 
-#: src/components/shortcuts-settings.jsx:475
-#: src/pages/accounts.jsx:360
+#: src/components/shortcuts-settings.jsx:485
+#: src/pages/accounts.jsx:389
 msgid "Import/export"
 msgstr "Import/export"
 
-#: src/components/shortcuts-settings.jsx:485
+#: src/components/shortcuts-settings.jsx:495
 msgid "Add column…"
 msgstr "Přidat sloupec…"
 
-#: src/components/shortcuts-settings.jsx:486
+#: src/components/shortcuts-settings.jsx:496
 msgid "Add shortcut…"
 msgstr "Přidat zkratku…"
 
-#: src/components/shortcuts-settings.jsx:533
+#: src/components/shortcuts-settings.jsx:543
 msgid "Specific list is optional. For multi-column mode, list is required, else the column will not be shown."
 msgstr "Specifický seznam je volitelný. Pro režim více sloupců je seznam povinný, jinak se sloupec nezobrazí."
 
-#: src/components/shortcuts-settings.jsx:534
+#: src/components/shortcuts-settings.jsx:544
 msgid "For multi-column mode, search term is required, else the column will not be shown."
 msgstr "Pro režim více sloupců je vyžadován hledaný výraz, jinak nebude sloupec zobrazen."
 
-#: src/components/shortcuts-settings.jsx:535
+#: src/components/shortcuts-settings.jsx:545
 msgid "Multiple hashtags are supported. Space-separated."
 msgstr "Podporováno je více hashtagů. Oddělené mezerami."
 
-#: src/components/shortcuts-settings.jsx:604
+#: src/components/shortcuts-settings.jsx:614
 msgid "Edit shortcut"
 msgstr "Upravit zkratky"
 
-#: src/components/shortcuts-settings.jsx:604
+#: src/components/shortcuts-settings.jsx:614
 msgid "Add shortcut"
 msgstr "Přidat zkratku"
 
-#: src/components/shortcuts-settings.jsx:640
+#: src/components/shortcuts-settings.jsx:650
 msgid "Timeline"
 msgstr "Časová osa"
 
-#: src/components/shortcuts-settings.jsx:666
+#: src/components/shortcuts-settings.jsx:676
 msgid "List"
 msgstr "Seznam"
 
-#: src/components/shortcuts-settings.jsx:806
+#: src/components/shortcuts-settings.jsx:816
 msgid "Import/Export <0>Shortcuts</0>"
 msgstr "Importovat/Exportovat <0>Zástupce</0>"
 
-#: src/components/shortcuts-settings.jsx:822
-#~ msgid "Downloading saved shortcuts from instance server…"
-#~ msgstr "Stahuji uložené zkratky z instance serveru…"
-
-#: src/components/shortcuts-settings.jsx:824
+#: src/components/shortcuts-settings.jsx:834
 msgid "Paste shortcuts here"
 msgstr "Zde vložte zkratky"
 
-#: src/components/shortcuts-settings.jsx:854
-#~ msgid "Download shortcuts from instance server"
-#~ msgstr "Stáhnout zkratky z instance serveru"
-
-#: src/components/shortcuts-settings.jsx:860
+#: src/components/shortcuts-settings.jsx:870
 msgid "Downloading saved shortcuts from server…"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:888
+#: src/components/shortcuts-settings.jsx:898
 msgid "Unable to download shortcuts"
 msgstr "Zkratky nelze stáhnout"
 
-#: src/components/shortcuts-settings.jsx:891
+#: src/components/shortcuts-settings.jsx:901
 msgid "Download shortcuts from server"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:960
+#: src/components/shortcuts-settings.jsx:970
 msgid "* Exists in current shortcuts"
 msgstr "* Existuje v aktuálních zkratkách"
 
-#: src/components/shortcuts-settings.jsx:965
+#: src/components/shortcuts-settings.jsx:975
 msgid "List may not work if it's from a different account."
 msgstr "Seznam nemusí fungovat, pokud je z jiného účtu."
 
-#: src/components/shortcuts-settings.jsx:975
+#: src/components/shortcuts-settings.jsx:985
 msgid "Invalid settings format"
 msgstr "Neplatný formát nastavení"
 
-#: src/components/shortcuts-settings.jsx:983
+#: src/components/shortcuts-settings.jsx:993
 msgid "Append to current shortcuts?"
 msgstr "Existuje v aktuálních zkratkách?"
 
-#: src/components/shortcuts-settings.jsx:986
+#: src/components/shortcuts-settings.jsx:996
 msgid "Only shortcuts that don’t exist in current shortcuts will be appended."
 msgstr "Budou připojeny pouze zkratky, které v současných zkratkách neexistují."
 
-#: src/components/shortcuts-settings.jsx:1008
+#: src/components/shortcuts-settings.jsx:1018
 msgid "No new shortcuts to import"
 msgstr "Žádné nové zkratky k importu"
 
-#: src/components/shortcuts-settings.jsx:1023
+#: src/components/shortcuts-settings.jsx:1033
 msgid "Shortcuts imported. Exceeded max {SHORTCUTS_LIMIT}, so the rest are not imported."
 msgstr "Zkratky importovány. Překročeno max. {SHORTCUTS_LIMIT}, zbytek tedy není importován."
 
-#: src/components/shortcuts-settings.jsx:1024
-#: src/components/shortcuts-settings.jsx:1048
+#: src/components/shortcuts-settings.jsx:1034
+#: src/components/shortcuts-settings.jsx:1058
 msgid "Shortcuts imported"
 msgstr "Zkratky importovány"
 
-#: src/components/shortcuts-settings.jsx:1034
+#: src/components/shortcuts-settings.jsx:1044
 msgid "Import & append…"
 msgstr "Importovat & připojit…"
 
-#: src/components/shortcuts-settings.jsx:1042
+#: src/components/shortcuts-settings.jsx:1052
 msgid "Override current shortcuts?"
 msgstr "Přepsat aktuální zkratky?"
 
-#: src/components/shortcuts-settings.jsx:1043
+#: src/components/shortcuts-settings.jsx:1053
 msgid "Import shortcuts?"
 msgstr "Importovat zkratky?"
 
-#: src/components/shortcuts-settings.jsx:1057
+#: src/components/shortcuts-settings.jsx:1067
 msgid "or override…"
 msgstr "nebo přepsat…"
 
-#: src/components/shortcuts-settings.jsx:1057
+#: src/components/shortcuts-settings.jsx:1067
 msgid "Import…"
 msgstr "Importovat…"
 
-#: src/components/shortcuts-settings.jsx:1081
+#: src/components/shortcuts-settings.jsx:1091
 msgid "Shortcuts copied"
 msgstr "Zkratky zkopírovány"
 
-#: src/components/shortcuts-settings.jsx:1084
+#: src/components/shortcuts-settings.jsx:1094
 msgid "Unable to copy shortcuts"
 msgstr "Nelze kopírovat zkratky"
 
-#: src/components/shortcuts-settings.jsx:1122
-#~ msgid "Saving shortcuts to instance server…"
-#~ msgstr "Ukládání zkratek na instanci serveru…"
-
-#: src/components/shortcuts-settings.jsx:1136
+#: src/components/shortcuts-settings.jsx:1146
 msgid "Saving shortcuts to server…"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1137
-#~ msgid "Sync to instance server"
-#~ msgstr "Synchronizujte se serverem instance"
-
-#: src/components/shortcuts-settings.jsx:1143
+#: src/components/shortcuts-settings.jsx:1153
 msgid "Shortcuts saved"
 msgstr "Zkratky uloženy"
 
-#: src/components/shortcuts-settings.jsx:1148
+#: src/components/shortcuts-settings.jsx:1158
 msgid "Unable to save shortcuts"
 msgstr "Zkratky nelze uložit"
 
-#: src/components/shortcuts-settings.jsx:1151
+#: src/components/shortcuts-settings.jsx:1161
 msgid "Sync to server"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1166
+#: src/components/shortcuts-settings.jsx:1176
 msgid "Shortcut settings copied"
 msgstr "Nastavení zkratky zkopírováno"
 
-#: src/components/shortcuts-settings.jsx:1169
+#: src/components/shortcuts-settings.jsx:1179
 msgid "Unable to copy shortcut settings"
 msgstr "Nelze kopírovat nastavení zástupce"
 
-#: src/components/shortcuts-settings.jsx:1170
-#~ msgid "Import/export settings from/to instance server (Very experimental)"
-#~ msgstr "Importovat/exportovat nastavení z/do instance serveru (experimentální)"
-
-#: src/components/shortcuts-settings.jsx:1199
+#: src/components/shortcuts-settings.jsx:1209
 msgid "Share"
 msgstr "Sdílet"
 
 #. placeholder {0}: shortcutsStr.length
-#: src/components/shortcuts-settings.jsx:1205
+#: src/components/shortcuts-settings.jsx:1215
 msgid "{0, plural, one {# character} other {# characters}}"
 msgstr "{0,plural, one{# znak} few {# znaky} many {# znaků} other{# znaků}}"
 
-#: src/components/shortcuts-settings.jsx:1217
+#: src/components/shortcuts-settings.jsx:1227
 msgid "Raw Shortcuts JSON"
 msgstr "Nezpracované zkratky JSON"
 
-#: src/components/shortcuts-settings.jsx:1230
+#: src/components/shortcuts-settings.jsx:1240
 msgid "Import/export settings from/to server (Very experimental)"
 msgstr ""
 
-#: src/components/status.jsx:291
+#: src/components/status.jsx:297
 msgid "Private posts cannot be quoted"
 msgstr ""
 
-#: src/components/status.jsx:292
+#: src/components/status.jsx:298
 msgid "Request to quote"
 msgstr ""
 
-#: src/components/status.jsx:293
+#: src/components/status.jsx:299
 msgid "Author will manually review"
 msgstr ""
 
-#: src/components/status.jsx:294
+#: src/components/status.jsx:300
 msgid "Only followers can quote this post"
 msgstr ""
 
-#: src/components/status.jsx:295
+#: src/components/status.jsx:301
 msgid "You are not allowed to quote this post"
 msgstr ""
 
-#: src/components/status.jsx:371
-#: src/components/status.jsx:3402
-#: src/components/status.jsx:3403
-#: src/components/status.jsx:3404
+#: src/components/status.jsx:377
+#: src/components/status.jsx:3565
+#: src/components/status.jsx:3566
+#: src/components/status.jsx:3567
 msgid "Post unavailable"
 msgstr ""
 
-#: src/components/status.jsx:633
+#: src/components/status.jsx:644
+#: src/components/status.jsx:3933
 msgid "<0/> <1>boosted</1>"
 msgstr "<0/> <1>boostnul</1>"
 
-#: src/components/status.jsx:693
-#~ msgid "Sorry, your current logged-in instance can't interact with this post from another instance."
-#~ msgstr "Omlouváme se, vaše aktuální přihlášená instance nemůže komunikovat s tímto příspěvkem z jiné instance."
-
-#: src/components/status.jsx:740
+#: src/components/status.jsx:756
 msgid "Sorry, your current logged-in server can't interact with this post from another server."
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:937
+#: src/components/status.jsx:960
 msgid "Unreacted @{0}'s post"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:938
+#: src/components/status.jsx:961
 msgid "Reacted @{0}'s post"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1007
+#: src/components/status.jsx:1030
 msgid "Unliked @{0}'s post"
 msgstr "Nelíbí se @{0}"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1008
+#: src/components/status.jsx:1031
 msgid "Liked @{0}'s post"
 msgstr ""
 
+#. "Saved" is Saved Posts.
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1048
+#: src/components/status.jsx:1072
+msgid "Removed @{0}'s post from Saved"
+msgstr ""
+
+#. placeholder {0}: username || acct
+#: src/components/status.jsx:1076
 msgid "Unbookmarked @{0}'s post"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1049
+#: src/components/status.jsx:1078
+msgid "Saved @{0}'s post"
+msgstr ""
+
+#. placeholder {0}: username || acct
+#: src/components/status.jsx:1079
 msgid "Bookmarked @{0}'s post"
 msgstr ""
 
-#: src/components/status.jsx:1176
+#: src/components/status.jsx:1206
 msgid "Some media have no descriptions."
 msgstr "Některá média jsou bez popisu."
 
 #. placeholder {0}: rtf.format(-statusMonthsAgo, 'month')
-#: src/components/status.jsx:1183
+#: src/components/status.jsx:1213
 msgid "Old post (<0>{0}</0>)"
 msgstr "Starý příspěvek (<0>{0}</0>)"
 
-#: src/components/status.jsx:1204
+#: src/components/status.jsx:1234
 msgid "Reply…"
 msgstr ""
 
-#: src/components/status.jsx:1218
-#: src/components/status.jsx:1232
+#: src/components/status.jsx:1248
+#: src/components/status.jsx:1262
 msgid "Reply all"
 msgstr ""
 
-#: src/components/status.jsx:1221
+#: src/components/status.jsx:1251
 msgid "{mentionsCount, plural, other {# mentions}}"
 msgstr ""
 
 #. placeholder {0}: mentionsCount - 1
 #. placeholder {1}: username || acct
-#: src/components/status.jsx:1235
+#: src/components/status.jsx:1265
 msgid "{0, plural, other {<0>@{1}</0> first, # others below}}"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1257
+#: src/components/status.jsx:1287
 msgid "Only <0>@{0}</0>"
 msgstr ""
 
-#: src/components/status.jsx:1297
-#: src/components/status.jsx:1386
-#: src/components/status.jsx:3107
-#: src/components/status.jsx:3181
+#: src/components/status.jsx:1327
+#: src/components/status.jsx:1416
+#: src/components/status.jsx:3222
+#: src/components/status.jsx:3311
 msgid "Unboost"
 msgstr "Zrušit boostnutí"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1307
-#: src/components/status.jsx:3121
+#: src/components/status.jsx:1337
+#: src/components/status.jsx:3236
 msgid "Enqueued a boost for @{0}'s post"
 msgstr ""
 
-#: src/components/status.jsx:1311
-#: src/components/status.jsx:3125
+#: src/components/status.jsx:1341
+#: src/components/status.jsx:3240
 msgid "Queue"
 msgstr ""
 
-#: src/components/status.jsx:1347
-#: src/components/status.jsx:3166
+#: src/components/status.jsx:1377
+#: src/components/status.jsx:3276
 msgid "Quote with link"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1365
-#: src/components/status.jsx:1961
+#: src/components/status.jsx:1395
+#: src/components/status.jsx:2007
 msgid "Unboosted @{0}'s post"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1366
-#: src/components/status.jsx:1962
+#: src/components/status.jsx:1396
+#: src/components/status.jsx:2008
 msgid "Boosted @{0}'s post"
 msgstr ""
 
-#: src/components/status.jsx:1388
-#: src/components/status.jsx:3180
+#: src/components/status.jsx:1418
+#: src/components/status.jsx:3310
 msgid "Boost/Quote…"
 msgstr ""
 
-#: src/components/status.jsx:1389
-#: src/components/status.jsx:3180
+#: src/components/status.jsx:1419
+#: src/components/status.jsx:3310
 msgid "Boost…"
 msgstr "Boostnout…"
 
-#: src/components/status.jsx:1401
-#: src/components/status.jsx:2309
-#: src/components/status.jsx:3200
+#: src/components/status.jsx:1431
+#: src/components/status.jsx:2375
+#: src/components/status.jsx:3330
 msgid "Unlike"
 msgstr "Nelíbí se mi"
 
-#: src/components/status.jsx:1402
-#: src/components/status.jsx:2309
-#: src/components/status.jsx:2310
-#: src/components/status.jsx:3200
-#: src/components/status.jsx:3201
+#: src/components/status.jsx:1432
+#: src/components/status.jsx:2375
+#: src/components/status.jsx:2376
+#: src/components/status.jsx:3330
+#: src/components/status.jsx:3331
 msgid "Like"
 msgstr "Líbí se mi"
 
-#: src/components/status.jsx:1411
-#: src/components/status.jsx:3215
+#. Short for "Remove from Saved".
+#: src/components/status.jsx:1444
+msgctxt "saved post"
+msgid "Unsave"
+msgstr ""
+
+#: src/components/status.jsx:1449
+#: src/components/status.jsx:3358
 msgid "Unbookmark"
 msgstr "Odebrat záložku"
 
-#: src/components/status.jsx:1446
+#: src/components/status.jsx:1491
+#: src/components/status.jsx:3293
 msgid "View Quotes"
 msgstr ""
 
-#: src/components/status.jsx:1458
+#: src/components/status.jsx:1508
 msgid "Unwrap quote chain"
 msgstr ""
 
-#: src/components/status.jsx:1525
+#: src/components/status.jsx:1575
 msgid "Post text copied"
 msgstr ""
 
-#: src/components/status.jsx:1528
+#: src/components/status.jsx:1578
 msgid "Unable to copy post text"
 msgstr ""
 
-#: src/components/status.jsx:1534
+#: src/components/status.jsx:1584
 msgid "Copy post text"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1552
+#: src/components/status.jsx:1602
 msgid "View post by <0>@{0}</0>"
 msgstr "Zobrazit příspěvek od <0>@{0}</0>"
 
-#: src/components/status.jsx:1573
+#: src/components/status.jsx:1621
 msgid "Show Edit History"
 msgstr "Ukázat historii úprav"
 
-#: src/components/status.jsx:1576
+#: src/components/status.jsx:1624
 msgid "Edited: {editedDateText}"
 msgstr "Upraveno: {editedDateText}"
 
-#: src/components/status.jsx:1660
+#: src/components/status.jsx:1708
 msgid "Conversation unmuted"
 msgstr "Ztlumení konverzace zrušeno"
 
-#: src/components/status.jsx:1660
+#: src/components/status.jsx:1708
 msgid "Conversation muted"
 msgstr "Konverzace ztlumena"
 
-#: src/components/status.jsx:1666
+#: src/components/status.jsx:1714
 msgid "Unable to unmute conversation"
 msgstr "Nelze zrušit ztlumení konverzace"
 
-#: src/components/status.jsx:1667
+#: src/components/status.jsx:1715
 msgid "Unable to mute conversation"
 msgstr "Nelze ztlumit konverzaci"
 
-#: src/components/status.jsx:1676
+#: src/components/status.jsx:1724
 msgid "Unmute conversation"
 msgstr "Zrušit ztlumení konverzace"
 
-#: src/components/status.jsx:1683
+#: src/components/status.jsx:1731
 msgid "Mute conversation"
 msgstr "Ztlumit konverzaci"
 
-#: src/components/status.jsx:1700
+#: src/components/status.jsx:1748
 msgid "Post unpinned from profile"
 msgstr "Příspěvek odepnut z profilu"
 
-#: src/components/status.jsx:1701
+#: src/components/status.jsx:1749
 msgid "Post pinned to profile"
 msgstr "Příspěvek připnut na profil"
 
-#: src/components/status.jsx:1706
+#: src/components/status.jsx:1754
 msgid "Unable to unpin post"
 msgstr "Nelze odepnout příspěvek"
 
-#: src/components/status.jsx:1706
+#: src/components/status.jsx:1754
 msgid "Unable to pin post"
 msgstr "Příspěvek nelze připnout"
 
-#: src/components/status.jsx:1715
+#: src/components/status.jsx:1763
 msgid "Unpin from profile"
 msgstr "Odepnout z profilu"
 
-#: src/components/status.jsx:1722
+#: src/components/status.jsx:1770
 msgid "Pin to profile"
 msgstr "Připnout na profil"
 
-#: src/components/status.jsx:1735
-#: src/pages/settings.jsx:307
-msgid "Quote settings"
-msgstr ""
-
-#: src/components/status.jsx:1768
+#: src/components/status.jsx:1815
 msgid "Delete this post?"
 msgstr "Smazat tento příspěvek?"
 
-#: src/components/status.jsx:1784
+#: src/components/status.jsx:1831
 msgid "Post deleted"
 msgstr "Příspěvek odstraněn"
 
-#: src/components/status.jsx:1787
+#: src/components/status.jsx:1834
 msgid "Unable to delete post"
 msgstr "Příspěvek nelze odstranit"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1812
+#: src/components/status.jsx:1858
 msgid "Remove my post from <0>@{0}</0>'s post?"
 msgstr ""
 
-#: src/components/status.jsx:1834
+#: src/components/status.jsx:1880
 msgid "Quote removed"
 msgstr ""
 
-#: src/components/status.jsx:1838
+#: src/components/status.jsx:1884
 msgid "Unable to remove quote"
 msgstr ""
 
-#: src/components/status.jsx:1844
+#: src/components/status.jsx:1890
 msgid "Remove quote…"
 msgstr ""
 
-#: src/components/status.jsx:1858
+#: src/components/status.jsx:1904
 msgid "Report post…"
 msgstr "Nahlásit příspěvek…"
 
-#: src/components/status.jsx:2310
-#: src/components/status.jsx:2346
-#: src/components/status.jsx:3201
+#: src/components/status.jsx:2376
+#: src/components/status.jsx:2412
+#: src/components/status.jsx:3331
 msgid "Liked"
 msgstr "Líbí se"
 
-#: src/components/status.jsx:2343
-#: src/components/status.jsx:3183
+#: src/components/status.jsx:2409
+#: src/components/status.jsx:3313
 msgid "Boosted"
 msgstr "Boosty"
 
-#: src/components/status.jsx:2353
-#: src/components/status.jsx:3216
+#. Post is saved to Saved Posts.
+#. Post is saved to Saved Posts.
+#: src/components/status.jsx:2421
+#: src/components/status.jsx:3367
+msgid "Saved"
+msgstr ""
+
+#: src/components/status.jsx:2425
+#: src/components/status.jsx:3372
 msgid "Bookmarked"
 msgstr "Záložky"
 
-#: src/components/status.jsx:2357
+#: src/components/status.jsx:2430
 msgid "Pinned"
 msgstr "Připnuto"
 
-#: src/components/status.jsx:2414
-#: src/components/status.jsx:2918
+#: src/components/status.jsx:2498
+#: src/components/status.jsx:3026
 msgid "Deleted"
 msgstr "Smazat"
 
-#: src/components/status.jsx:2452
-#: src/components/status.jsx:2519
+#: src/components/status.jsx:2536
+#: src/components/status.jsx:2597
 msgid "{repliesCount, plural, one {# reply} other {# replies}}"
 msgstr "{repliesCount, plural, one {# odpověď} few {# odpovědi} many {# odpovědi} other {# odpovědi}}"
 
-#: src/components/status.jsx:2464
-#: src/components/status.jsx:2531
-#: src/components/status.jsx:2950
+#: src/components/status.jsx:2542
+#: src/components/status.jsx:2609
+#: src/components/status.jsx:3056
 msgid "Edited"
 msgstr "Upraveno"
 
-#: src/components/status.jsx:2628
-#: src/components/status.jsx:2690
-#: src/components/status.jsx:2797
-msgid "Show less"
-msgstr "Zobrazit méně"
-
-#: src/components/status.jsx:2628
-#: src/components/status.jsx:2690
+#: src/components/status.jsx:2704
+#: src/components/status.jsx:2766
+#: src/pages/collection.jsx:590
 msgid "Show content"
 msgstr "Zobrazit obsah"
 
+#: src/components/status.jsx:2704
+#: src/components/status.jsx:2766
+#: src/components/status.jsx:2873
+msgid "Show less"
+msgstr "Zobrazit méně"
+
 #. placeholder {0}: filterInfo.titlesStr
 #. placeholder {0}: filterInfo?.titlesStr
-#: src/components/status.jsx:2793
-#: src/pages/catchup.jsx:2051
+#: src/components/status.jsx:2869
+#: src/pages/catchup.jsx:2056
 msgid "Filtered: {0}"
 msgstr "Filtrováno: {0}"
 
-#: src/components/status.jsx:2797
+#: src/components/status.jsx:2873
 msgid "Show media"
 msgstr "Zobrazit média"
 
-#: src/components/status.jsx:3059
-#: src/components/status.jsx:3071
+#: src/components/status.jsx:3174
+#: src/components/status.jsx:3186
 msgid "Comments"
 msgstr "Komentáře"
 
-#: src/components/status.jsx:3400
+#. "Saved" is Saved Posts.
+#: src/components/status.jsx:3353
+msgid "Remove from Saved"
+msgstr ""
+
+#: src/components/status.jsx:3563
 msgid "Post hidden by your filters"
 msgstr ""
 
-#: src/components/status.jsx:3401
+#: src/components/status.jsx:3564
 msgid "Post pending"
 msgstr ""
 
-#: src/components/status.jsx:3405
+#: src/components/status.jsx:3568
 msgid "Post removed by author"
 msgstr ""
 
-#: src/components/status.jsx:3406
+#: src/components/status.jsx:3569
 msgid "Post hidden because you've blocked @{name}."
 msgstr ""
 
-#: src/components/status.jsx:3408
+#: src/components/status.jsx:3571
 msgid "Post hidden because you've blocked {domain}."
 msgstr ""
 
-#: src/components/status.jsx:3409
+#: src/components/status.jsx:3572
 msgid "Post hidden because you've muted @{name}."
 msgstr ""
 
-#: src/components/status.jsx:3484
+#: src/components/status.jsx:3647
 msgid "Show anyway"
 msgstr ""
 
-#: src/components/status.jsx:3629
+#: src/components/status.jsx:3792
 msgid "Edit History"
 msgstr "Historie úprav"
 
-#: src/components/status.jsx:3633
+#: src/components/status.jsx:3796
 msgid "Failed to load history"
 msgstr "Nepodařilo se načíst historii"
 
-#: src/components/status.jsx:3638
+#: src/components/status.jsx:3801
 msgid "Loading…"
 msgstr "Načítání…"
-
-#. [Name] [Visibility icon] boosted
-#: src/components/status.jsx:3770
-msgid "<0/> <1/> boosted"
-msgstr "<0/><1/> boostnuto"
 
 #: src/components/thread-badge.jsx:22
 #: src/components/thread-badge.jsx:37
 #: src/components/thread-badge.jsx:52
-#: src/pages/catchup.jsx:2069
+#: src/pages/catchup.jsx:2074
 msgid "Thread"
 msgstr "Vlákno"
 
@@ -3114,31 +3463,27 @@ msgstr ""
 msgid "{index}/X"
 msgstr ""
 
-#: src/components/timeline.jsx:555
-#: src/pages/settings.jsx:1323
+#: src/components/timeline.jsx:579
+#: src/pages/settings.jsx:1530
 msgid "New posts"
 msgstr "Nové příspěvky"
 
-#: src/components/timeline.jsx:656
-#: src/components/timeline2.jsx:685
-#: src/pages/home.jsx:243
-#: src/pages/notifications.jsx:1012
-#: src/pages/status.jsx:1260
-#: src/pages/status.jsx:1734
-msgid "Try again"
-msgstr "Zkuste to znovu"
-
 #. placeholder {0}: fItems.length
-#: src/components/timeline.jsx:691
+#: src/components/timeline.jsx:715
 msgid "{0, plural, one {# Boost} other {# Boosts}}"
 msgstr "{0, plural, one {# Boostnutí} other {# Boostnutí}}"
 
-#: src/components/timeline.jsx:696
+#: src/components/timeline.jsx:720
 msgid "Pinned posts"
 msgstr "Připnuté příspěvky"
 
+#: src/components/timeline.jsx:776
+#: src/pages/settings.jsx:602
+msgid "About boosts carousel"
+msgstr ""
+
 #. placeholder {0}: filterInfo.titlesStr
-#: src/components/timeline.jsx:1049
+#: src/components/timeline.jsx:1161
 msgid "<0>Filtered</0>: <1>{0}</1>"
 msgstr "<0>Filtrované</0>: <1>{0}</1>"
 
@@ -3194,449 +3539,537 @@ msgstr "Vyžadováno přihlášení."
 
 #: src/compose.jsx:96
 #: src/pages/annual-report.jsx:186
-#: src/pages/http-route.jsx:91
+#: src/pages/http-route.jsx:94
 #: src/pages/login.jsx:309
 msgid "Go home"
 msgstr "Domů"
 
-#: src/pages/account-statuses.jsx:272
+#: src/pages/account-collections.jsx:73
+msgid "Collections featuring you"
+msgstr ""
+
+#: src/pages/account-collections.jsx:76
+msgid "Collections by {username}"
+msgstr ""
+
+#: src/pages/account-collections.jsx:192
+msgid "Created by you"
+msgstr ""
+
+#: src/pages/account-collections.jsx:198
+msgid "Featuring you"
+msgstr ""
+
+#. placeholder {0}: collections.length
+#: src/pages/account-collections.jsx:241
+msgid "{0, plural, one {# collection} other {# collections}}"
+msgstr ""
+
+#: src/pages/account-collections.jsx:265
+msgid "No collections featuring you yet."
+msgstr ""
+
+#: src/pages/account-collections.jsx:266
+msgid "No collections yet."
+msgstr ""
+
+#: src/pages/account-statuses.jsx:287
 msgid "Account posts"
 msgstr "Příspěvky účtu"
 
-#: src/pages/account-statuses.jsx:279
-msgid "{accountDisplay} (+ Replies)"
-msgstr "{accountDisplay} (+ Odpovědi)"
-
-#: src/pages/account-statuses.jsx:281
-msgid "{accountDisplay} (- Boosts)"
+#: src/pages/account-statuses.jsx:294
+msgid "Media posts tagged #{tagged} by {accountDisplay}"
 msgstr ""
 
-#: src/pages/account-statuses.jsx:283
-msgid "{accountDisplay} (#{tagged})"
-msgstr "{accountDisplay} (#{tagged})"
-
-#: src/pages/account-statuses.jsx:285
-msgid "{accountDisplay} (Media)"
-msgstr "{accountDisplay} (Média)"
-
-#: src/pages/account-statuses.jsx:291
-msgid "{accountDisplay} ({monthYear})"
-msgstr "{accountDisplay} ({monthYear})"
-
-#: src/pages/account-statuses.jsx:366
-msgid "Clear filters"
-msgstr "Vymazat filtry"
-
-#: src/pages/account-statuses.jsx:397
-msgid "Showing post with replies"
-msgstr "Zobrazení příspěvku s odpovědmi"
-
-#: src/pages/account-statuses.jsx:402
-msgid "+ Replies"
-msgstr "+ Odpovědi"
-
-#: src/pages/account-statuses.jsx:416
-msgid "Showing posts without boosts"
-msgstr "Zobrazení příspěvků bez boostů"
-
-#: src/pages/account-statuses.jsx:421
-msgid "- Boosts"
+#: src/pages/account-statuses.jsx:296
+msgid "Posts tagged #{tagged} by {accountDisplay}"
 msgstr ""
 
-#: src/pages/account-statuses.jsx:435
+#: src/pages/account-statuses.jsx:303
+msgid "Posts in {monthYear} by {accountDisplay}"
+msgstr ""
+
+#: src/pages/account-statuses.jsx:305
+msgid "Media posts by {accountDisplay}"
+msgstr ""
+
+#: src/pages/account-statuses.jsx:394
+#: src/pages/account-statuses.jsx:403
+#: src/pages/catchup.jsx:1295
+msgid "Reset filters"
+msgstr "Obnovit filtry"
+
+#: src/pages/account-statuses.jsx:422
+msgid "Showing replies"
+msgstr ""
+
+#: src/pages/account-statuses.jsx:424
+msgid "Hiding replies"
+msgstr ""
+
+#: src/pages/account-statuses.jsx:438
+msgid "Showing boosts"
+msgstr ""
+
+#: src/pages/account-statuses.jsx:440
+msgid "Hiding boosts"
+msgstr ""
+
+#: src/pages/account-statuses.jsx:457
 msgid "Showing posts with media"
 msgstr "Zobrazování příspěvků s médii"
 
 #. placeholder {0}: tag.name
-#: src/pages/account-statuses.jsx:460
+#: src/pages/account-statuses.jsx:492
 msgid "Showing posts tagged with #{0}"
 msgstr "Zobrazuji příspěvky označené štítkem #{0}"
 
 #. placeholder {0}: date.toLocaleString( i18n.locale, { month: 'long', year: 'numeric', }, )
-#: src/pages/account-statuses.jsx:500
+#: src/pages/account-statuses.jsx:532
 msgid "Showing posts in {0}"
 msgstr ""
 
 #. placeholder {0}: account?.username
-#: src/pages/account-statuses.jsx:547
+#: src/pages/account-statuses.jsx:579
 msgid "Search @{0}'s posts"
 msgstr ""
 
-#: src/pages/account-statuses.jsx:570
-#~ msgid "Switch to account's instance {0}"
-#~ msgstr "Přepnout na instance účtu {0}"
-
-#: src/pages/account-statuses.jsx:593
-#: src/pages/search.jsx:359
-#: src/pages/search.jsx:506
+#: src/pages/account-statuses.jsx:628
+#: src/pages/search.jsx:176
+#: src/pages/search.jsx:475
 msgid "Posts"
 msgstr "Příspěvky"
 
-#: src/pages/account-statuses.jsx:600
-#~ msgid "Switch to my instance (<0>{currentInstance}</0>)"
-#~ msgstr "Přepněte na mou instanci (<0>{currentInstance}</0>)"
-
-#: src/pages/account-statuses.jsx:618
+#: src/pages/account-statuses.jsx:653
 msgid "Nothing to see here yet."
 msgstr "Zatím zde není co vidět."
 
-#: src/pages/account-statuses.jsx:619
+#: src/pages/account-statuses.jsx:654
 #: src/pages/public.jsx:130
 #: src/pages/trending.jsx:452
 msgid "Unable to load posts"
 msgstr "Nelze načíst příspěvky"
 
-#: src/pages/account-statuses.jsx:660
-#: src/pages/account-statuses.jsx:690
+#: src/pages/account-statuses.jsx:695
+#: src/pages/account-statuses.jsx:725
 msgid "Unable to fetch account info"
 msgstr "Nelze získat informace o účtu"
 
 #. placeholder {0}: accountInstance ? ( <> {' '} (<b>{punycode.toUnicode(accountInstance)}</b>) </> ) : null
-#: src/pages/account-statuses.jsx:667
+#: src/pages/account-statuses.jsx:702
 msgid "Switch to account's server {0}"
 msgstr ""
 
-#: src/pages/account-statuses.jsx:697
+#: src/pages/account-statuses.jsx:732
+#: src/pages/collection.jsx:504
 msgid "Switch to my server (<0>{currentInstance}</0>)"
 msgstr ""
 
-#: src/pages/account-statuses.jsx:770
+#: src/pages/account-statuses.jsx:805
 msgid "Month"
 msgstr "Měsíc"
 
-#: src/pages/accounts.jsx:86
+#: src/pages/accounts.jsx:118
 msgid "Current"
 msgstr "Současný"
 
-#: src/pages/accounts.jsx:135
+#: src/pages/accounts.jsx:166
 msgid "Logged out"
 msgstr ""
 
-#: src/pages/accounts.jsx:141
+#: src/pages/accounts.jsx:172
 msgid "Default"
 msgstr "Výchozí"
 
-#: src/pages/accounts.jsx:163
+#: src/pages/accounts.jsx:191
 msgid "Switch to this account"
 msgstr "Přepněte na tento účet"
 
-#: src/pages/accounts.jsx:172
+#: src/pages/accounts.jsx:200
 msgid "Switch in new tab/window"
 msgstr "Přepnout v novém panelu/okně"
 
-#: src/pages/accounts.jsx:186
+#: src/pages/accounts.jsx:214
 msgid "View profile…"
 msgstr "Zobrazit profil…"
 
-#: src/pages/accounts.jsx:204
+#: src/pages/accounts.jsx:232
 msgid "Set as default"
 msgstr "Nastavit jako výchozí"
 
-#. placeholder {0}: account.info.acct
-#: src/pages/accounts.jsx:247
-msgid "Log out <0>@{0}</0>?"
-msgstr "Odhlásit se <0>@{0}</0>?"
-
-#. placeholder {0}: account.info.acct
 #: src/pages/accounts.jsx:275
-msgid "Log out and remove <0>@{0}</0>"
+msgid "Log out <0>@{unicodeAcct}</0>?"
 msgstr ""
 
-#: src/pages/accounts.jsx:287
+#: src/pages/accounts.jsx:304
+msgid "Log out and remove <0>@{unicodeAcct}</0>"
+msgstr ""
+
+#: src/pages/accounts.jsx:316
 msgid "Log out…"
 msgstr "Odhlásit se…"
 
-#. placeholder {0}: account.info.acct
-#: src/pages/accounts.jsx:297
-msgid "Remove <0>@{0}</0>?"
+#: src/pages/accounts.jsx:326
+msgid "Remove <0>@{unicodeAcct}</0>?"
 msgstr ""
 
-#: src/pages/accounts.jsx:315
+#: src/pages/accounts.jsx:344
 msgid "Remove account…"
 msgstr ""
 
 #. placeholder {0}: niceDateTime(account.createdAt)
-#: src/pages/accounts.jsx:323
+#: src/pages/accounts.jsx:352
 msgid "Connected on {0} (<0/>)"
 msgstr ""
 
-#: src/pages/accounts.jsx:340
+#: src/pages/accounts.jsx:369
 msgid "Add an existing account"
 msgstr "Přidejte existující účet"
 
-#: src/pages/accounts.jsx:347
+#: src/pages/accounts.jsx:376
 msgid "Note: <0>Default</0> account will always be used for first load. Switched accounts will persist during the session."
 msgstr "Poznámka: <0>Výchozí</0> účet bude vždy použit pro první načtení. Přepnuté účty budou přetrvávat i během relace."
 
-#: src/pages/bookmarks.jsx:28
+#: src/pages/bookmarks.jsx:36
+msgid "No saved posts yet. Go save something!"
+msgstr ""
+
+#: src/pages/bookmarks.jsx:37
 msgid "No bookmarks yet. Go bookmark something!"
 msgstr "Zatím nemáte žádné záložky. Přidejte nějakou!"
 
-#: src/pages/bookmarks.jsx:29
+#: src/pages/bookmarks.jsx:41
+msgid "Unable to load saved posts."
+msgstr ""
+
+#: src/pages/bookmarks.jsx:42
 msgid "Unable to load bookmarks."
 msgstr "Nelze načíst záložky."
 
-#: src/pages/catchup.jsx:57
+#: src/pages/catchup.jsx:59
 msgid "last 1 hour"
 msgstr "poslední hodina"
 
-#: src/pages/catchup.jsx:58
+#: src/pages/catchup.jsx:60
 msgid "last 2 hours"
 msgstr "poslední 2 hodiny"
 
-#: src/pages/catchup.jsx:59
+#: src/pages/catchup.jsx:61
 msgid "last 3 hours"
 msgstr "poslední 3 hodiny"
 
-#: src/pages/catchup.jsx:60
+#: src/pages/catchup.jsx:62
 msgid "last 4 hours"
 msgstr "poslední 4 hodiny"
 
-#: src/pages/catchup.jsx:61
+#: src/pages/catchup.jsx:63
 msgid "last 5 hours"
 msgstr "posledních 5 hodin"
 
-#: src/pages/catchup.jsx:62
+#: src/pages/catchup.jsx:64
 msgid "last 6 hours"
 msgstr "posledních 6 hodin"
 
-#: src/pages/catchup.jsx:63
+#: src/pages/catchup.jsx:65
 msgid "last 7 hours"
 msgstr "posledních 7 hodin"
 
-#: src/pages/catchup.jsx:64
+#: src/pages/catchup.jsx:66
 msgid "last 8 hours"
 msgstr "posledních 8 hodin"
 
-#: src/pages/catchup.jsx:65
+#: src/pages/catchup.jsx:67
 msgid "last 9 hours"
 msgstr "posledních 9 hodin"
 
-#: src/pages/catchup.jsx:66
+#: src/pages/catchup.jsx:68
 msgid "last 10 hours"
 msgstr "posledních 10 hodin"
 
-#: src/pages/catchup.jsx:67
+#: src/pages/catchup.jsx:69
 msgid "last 11 hours"
 msgstr "posledních 11 hodin"
 
-#: src/pages/catchup.jsx:68
+#: src/pages/catchup.jsx:70
 msgid "last 12 hours"
 msgstr "posledních 12 hodin"
 
-#: src/pages/catchup.jsx:69
+#: src/pages/catchup.jsx:71
 msgid "beyond 12 hours"
 msgstr "starší než 12 hodin"
 
-#: src/pages/catchup.jsx:77
+#: src/pages/catchup.jsx:79
 msgid "Followed tags"
 msgstr "Sledované štítky"
 
-#: src/pages/catchup.jsx:78
+#: src/pages/catchup.jsx:80
 msgid "Groups"
 msgstr "Skupiny"
 
-#: src/pages/catchup.jsx:721
+#: src/pages/catchup.jsx:724
 msgid "Showing {selectedFilterCategory, select, all {all posts} original {original posts} replies {replies} boosts {boosts} quotes {quotes} followedTags {followed tags} groups {groups} filtered {filtered posts}}, {sortBy, select, createdAt {{sortOrder, select, asc {oldest} desc {latest}}} reblogsCount {{sortOrder, select, asc {fewest boosts} desc {most boosts}}} favouritesCount {{sortOrder, select, asc {fewest likes} desc {most likes}}} repliesCount {{sortOrder, select, asc {fewest replies} desc {most replies}}} density {{sortOrder, select, asc {least dense} desc {most dense}}}} first{groupBy, select, account {, grouped by authors} other {}}"
 msgstr ""
 
-#: src/pages/catchup.jsx:1033
-#: src/pages/catchup.jsx:1057
+#: src/pages/catchup.jsx:1038
+#: src/pages/catchup.jsx:1062
 msgid "Catch-up <0>beta</0>"
 msgstr "Catch-up <0>beta</0>"
 
-#: src/pages/catchup.jsx:1047
-#: src/pages/catchup.jsx:1735
+#: src/pages/catchup.jsx:1052
+#: src/pages/catchup.jsx:1740
 msgid "Help"
 msgstr "Nápověda"
 
-#: src/pages/catchup.jsx:1047
-#~ msgid "Note: your instance might only show a maximum of 800 posts in the Home timeline regardless of the time range. Could be less or more."
-#~ msgstr "Poznámka: Vaše instance může zobrazit maximálně 800 příspěvků na domovské časové ose, bez ohledu na časové rozmezí. Může to být méně nebo více."
-
-#: src/pages/catchup.jsx:1063
+#: src/pages/catchup.jsx:1068
 msgid "What is this?"
 msgstr "Co je tohle?"
 
-#: src/pages/catchup.jsx:1066
+#: src/pages/catchup.jsx:1071
 msgid "Catch-up is a separate timeline for your followings, offering a high-level view at a glance, with a simple, email-inspired interface to effortlessly sort and filter through posts."
 msgstr "Catch-up je samostatná časová osa pro sledované uživatele, která nabízí přehledný pohled na příspěvky s jednoduchým rozhraním inspirovaným e-mailem, což umožňuje snadné třídění a filtrování obsahu."
 
-#: src/pages/catchup.jsx:1077
+#: src/pages/catchup.jsx:1082
 msgid "Preview of Catch-up UI"
 msgstr "Náhled rozhraní Catch-up"
 
-#: src/pages/catchup.jsx:1086
+#: src/pages/catchup.jsx:1091
 msgid "Let's catch up"
 msgstr "Rychlá rekapitulace"
 
-#: src/pages/catchup.jsx:1091
+#: src/pages/catchup.jsx:1096
 msgid "Let's catch up on the posts from your followings."
 msgstr "Rekapitulace příspěvků od těch, které sledujete."
 
-#: src/pages/catchup.jsx:1095
+#: src/pages/catchup.jsx:1100
 msgid "Show me all posts from…"
 msgstr "Zobrazit všechny příspěvky od…"
 
-#: src/pages/catchup.jsx:1118
+#: src/pages/catchup.jsx:1123
 msgid "until the max"
 msgstr "až do maxima"
 
-#: src/pages/catchup.jsx:1151
+#: src/pages/catchup.jsx:1156
 msgid "Catch up"
 msgstr "Catch up"
 
-#: src/pages/catchup.jsx:1157
+#: src/pages/catchup.jsx:1162
 msgid "Overlaps with your last catch-up"
 msgstr "Překrývá se s vaší poslední rekapitulací"
 
 #. placeholder {0}: dtf.format(new Date(lastCatchupEndAt))
-#: src/pages/catchup.jsx:1169
+#: src/pages/catchup.jsx:1174
 msgid "Until the last catch-up ({0})"
 msgstr ""
 
-#: src/pages/catchup.jsx:1178
+#: src/pages/catchup.jsx:1183
 msgid "Note: your server might only show a maximum of 800 posts in the Home timeline regardless of the time range. Could be less or more."
 msgstr ""
 
-#: src/pages/catchup.jsx:1188
+#: src/pages/catchup.jsx:1193
 msgid "Previously…"
 msgstr "Předchozí…"
 
 #. placeholder {0}: pc.count
-#: src/pages/catchup.jsx:1206
+#: src/pages/catchup.jsx:1211
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# příspěvek} few {# příspěvky} many {# příspěvků} other {# příspěvků}}"
 
-#: src/pages/catchup.jsx:1216
+#: src/pages/catchup.jsx:1221
 msgid "Remove this catch-up?"
 msgstr "Odstranit tuto rekapitulaci?"
 
 #. placeholder {0}: pc.id
-#: src/pages/catchup.jsx:1219
+#: src/pages/catchup.jsx:1224
 msgid "Removing Catch-up {0}"
 msgstr ""
 
 #. placeholder {0}: pc.id
-#: src/pages/catchup.jsx:1223
+#: src/pages/catchup.jsx:1228
 msgid "Catch-up {0} removed"
 msgstr ""
 
-#: src/pages/catchup.jsx:1237
+#: src/pages/catchup.jsx:1242
 msgid "Note: Only max 3 will be stored. The rest will be automatically removed."
 msgstr "Poznámka: Budou uloženy pouze maximálně 3. Zbytek bude automaticky odstraněn."
 
-#: src/pages/catchup.jsx:1252
+#: src/pages/catchup.jsx:1257
 msgid "Fetching posts…"
 msgstr "Načítání příspěvků…"
 
-#: src/pages/catchup.jsx:1255
+#: src/pages/catchup.jsx:1260
 msgid "This might take a while."
 msgstr "To může chvíli trvat."
 
-#: src/pages/catchup.jsx:1290
-msgid "Reset filters"
-msgstr "Obnovit filtry"
-
-#: src/pages/catchup.jsx:1298
-#: src/pages/catchup.jsx:1741
+#: src/pages/catchup.jsx:1303
+#: src/pages/catchup.jsx:1746
 msgid "Top links"
 msgstr "Nejlepší odkazy"
 
 #. placeholder {0}: sharers.map((s) => { const { avatarStatic, displayName } = s; return ( <button type="button" class="plain" style={{ padding: 0, }} onClick={(e) => { e.preventDefault(); e.stopPropagation(); // Reset and filter to author const { id } = s; setSelectedAuthor(id); setSelectedFilterCategory('all'); }} > <Avatar url={avatarStatic} size="s" alt={displayName} /> </button> ); })
-#: src/pages/catchup.jsx:1411
+#: src/pages/catchup.jsx:1416
 msgid "Shared by {0}"
 msgstr "Sdílel/a {0}"
 
-#: src/pages/catchup.jsx:1466
+#: src/pages/catchup.jsx:1471
 #: src/pages/mentions.jsx:235
-#: src/pages/search.jsx:344
+#: src/pages/search.jsx:460
 msgid "All"
 msgstr "Vše"
 
 #. placeholder {0}: authorCountsList.length
-#: src/pages/catchup.jsx:1551
+#: src/pages/catchup.jsx:1556
 msgid "{0, plural, one {# author} other {# authors}}"
 msgstr "{0, plural, one {# autor} few {# autoři} many {# autorů} other {# autorů}}"
 
-#: src/pages/catchup.jsx:1563
+#: src/pages/catchup.jsx:1568
+#: src/pages/collection.jsx:362
 msgid "Sort"
 msgstr "Seřadit"
 
-#: src/pages/catchup.jsx:1593
+#: src/pages/catchup.jsx:1598
 msgid "Date"
 msgstr "Datum"
 
-#: src/pages/catchup.jsx:1598
+#: src/pages/catchup.jsx:1603
 msgid "Density"
 msgstr "Hustota"
 
-#. js-lingui-explicit-id
-#: src/pages/catchup.jsx:1621
-msgid "group.filter"
+#: src/pages/catchup.jsx:1626
+msgctxt "grouping"
+msgid "Group"
 msgstr ""
 
-#: src/pages/catchup.jsx:1636
+#: src/pages/catchup.jsx:1641
 msgid "Authors"
 msgstr "Autoři"
 
-#: src/pages/catchup.jsx:1637
+#: src/pages/catchup.jsx:1642
 msgid "None"
 msgstr "Žádný"
 
-#: src/pages/catchup.jsx:1653
+#: src/pages/catchup.jsx:1658
 msgid "Show all authors"
 msgstr "Zobrazit všechny autory"
 
-#: src/pages/catchup.jsx:1704
+#: src/pages/catchup.jsx:1709
 msgid "You don't have to read everything."
 msgstr "Není třeba číst všechno."
 
-#: src/pages/catchup.jsx:1705
+#: src/pages/catchup.jsx:1710
 msgid "That's all."
 msgstr "To je vše."
 
-#: src/pages/catchup.jsx:1713
+#: src/pages/catchup.jsx:1718
 msgid "Back to top"
 msgstr "Zpět na začátek"
 
-#: src/pages/catchup.jsx:1744
+#: src/pages/catchup.jsx:1749
 msgid "Links shared by followings, sorted by shared counts, boosts and likes."
 msgstr "Odkazy sdílené lidmi, které sledujete, seřazené podle počtu sdílení, boostů a lajků."
 
-#: src/pages/catchup.jsx:1750
+#: src/pages/catchup.jsx:1755
 msgid "Sort: Density"
 msgstr "Třídit: Hustota"
 
-#: src/pages/catchup.jsx:1753
+#: src/pages/catchup.jsx:1758
 msgid "Posts are sorted by information density or depth. Shorter posts are \"lighter\" while longer posts are \"heavier\". Posts with photos are \"heavier\" than posts without photos."
 msgstr "Příspěvky jsou tříděny podle informační hustoty nebo hloubky. kratší příspěvky jsou \"lehčí\" zatímco delší příspěvky jsou \"těžší\". Příspěvky s fotkami jsou \"těžší\" než příspěvky bez fotografií."
 
-#: src/pages/catchup.jsx:1760
+#: src/pages/catchup.jsx:1765
 msgid "Group: Authors"
 msgstr "Skupina: Autoři"
 
-#: src/pages/catchup.jsx:1763
+#: src/pages/catchup.jsx:1768
 msgid "Posts are grouped by authors, sorted by posts count per author."
 msgstr "Příspěvky jsou seskupeny podle autorů a seřazeny podle počtu příspěvků na autora."
 
-#: src/pages/catchup.jsx:1810
+#: src/pages/catchup.jsx:1815
 msgid "Next author"
 msgstr "Další autor"
 
-#: src/pages/catchup.jsx:1818
+#: src/pages/catchup.jsx:1823
 msgid "Previous author"
 msgstr "Předchozí autor"
 
-#: src/pages/catchup.jsx:1834
+#: src/pages/catchup.jsx:1839
 msgid "Scroll to top"
 msgstr "Přejít na začátek"
 
-#: src/pages/favourites.jsx:28
+#: src/pages/collection.jsx:58
+msgid "Date added"
+msgstr ""
+
+#. Sort by name
+#: src/pages/collection.jsx:61
+msgctxt "sorting"
+msgid "Name"
+msgstr ""
+
+#: src/pages/collection.jsx:67
+msgid "Last active"
+msgstr ""
+
+#: src/pages/collection.jsx:68
+msgid "Most followers"
+msgstr ""
+
+#: src/pages/collection.jsx:173
+#: src/pages/collection.jsx:174
+#: src/pages/collection.jsx:278
+msgid "Collection"
+msgstr ""
+
+#: src/pages/collection.jsx:209
+msgid "Removed from collection"
+msgstr ""
+
+#: src/pages/collection.jsx:212
+msgid "Unable to remove from collection"
+msgstr ""
+
+#: src/pages/collection.jsx:318
+msgid "Post collection"
+msgstr ""
+
+#: src/pages/collection.jsx:458
+msgid "Report collection…"
+msgstr ""
+
+#: src/pages/collection.jsx:468
+#: src/pages/status.jsx:1678
+msgid "Experimental"
+msgstr ""
+
+#: src/pages/collection.jsx:496
+#: src/pages/status.jsx:1185
+msgid "Error: {e}"
+msgstr "Chyba: {e}"
+
+#: src/pages/collection.jsx:515
+msgid "Switch to collection's server ({serverDomain})"
+msgstr ""
+
+#: src/pages/collection.jsx:539
+msgid "Unable to load collection."
+msgstr ""
+
+#: src/pages/collection.jsx:557
+msgid "<link><icon/> Collection</link> by <name/>"
+msgstr ""
+
+#: src/pages/collection.jsx:634
+msgid "No accounts in this collection yet."
+msgstr ""
+
+#: src/pages/collection.jsx:697
+msgid "Marked as sensitive"
+msgstr ""
+
+#: src/pages/favourites.jsx:33
 msgid "No likes yet. Go like something!"
 msgstr "Neudělili jste žádné \"líbí se mi\". Označte něco, co se vám líbí!"
 
-#: src/pages/favourites.jsx:29
+#: src/pages/favourites.jsx:34
 msgid "Unable to load likes."
 msgstr "Nepodařilo se načíst lajky."
 
@@ -3665,6 +4098,11 @@ msgstr "Nikdy"
 msgid "New filter"
 msgstr "Nový filtr"
 
+#: src/pages/filters.jsx:143
+#: src/pages/filters.jsx:229
+msgid "Edit filter"
+msgstr "Upravit filtr"
+
 #. placeholder {0}: filters.length
 #: src/pages/filters.jsx:152
 msgid "{0, plural, one {# filter} other {# filters}}"
@@ -3681,10 +4119,6 @@ msgstr "Zatím žádné filtry."
 #: src/pages/filters.jsx:178
 msgid "Add filter"
 msgstr "Přidat filtr"
-
-#: src/pages/filters.jsx:229
-msgid "Edit filter"
-msgstr "Upravit filtr"
 
 #: src/pages/filters.jsx:346
 msgid "Unable to edit filter"
@@ -3910,19 +4344,19 @@ msgstr ""
 msgid "Go to my server (<0>{currentInstance}</0>)"
 msgstr ""
 
-#: src/pages/home.jsx:239
+#: src/pages/home.jsx:236
 msgid "Unable to fetch notifications."
 msgstr "Nelze načíst oznámení."
 
-#: src/pages/home.jsx:260
+#: src/pages/home.jsx:257
 msgid "<0>New</0> <1>Follow Requests</1>"
 msgstr "<0>Nové</0> <1>Žádosti o sledování</1>"
 
-#: src/pages/http-route.jsx:68
+#: src/pages/http-route.jsx:71
 msgid "Resolving…"
 msgstr "Připojování…"
 
-#: src/pages/http-route.jsx:79
+#: src/pages/http-route.jsx:82
 msgid "Unable to resolve URL"
 msgstr "Nelze najít URL adresu"
 
@@ -3940,10 +4374,6 @@ msgstr "Spravovat členy"
 msgid "Remove <0>@{0}</0> from list?"
 msgstr "Odstranit <0>@{0}</0> ze seznamu?"
 
-#: src/pages/list.jsx:388
-msgid "Remove…"
-msgstr ""
-
 #. placeholder {0}: lists.length
 #: src/pages/lists.jsx:115
 msgid "{0, plural, one {# list} other {# lists}}"
@@ -3958,17 +4388,9 @@ msgstr "Nemáte žádné seznamy."
 msgid "Failed to register application"
 msgstr "Nepodařilo se zaregistrovat aplikaci"
 
-#: src/pages/login.jsx:218
-#~ msgid "instance domain"
-#~ msgstr ""
-
 #: src/pages/login.jsx:246
 msgid "server domain"
 msgstr ""
-
-#: src/pages/login.jsx:253
-#~ msgid "Failed to log in. Please try again or try another instance."
-#~ msgstr ""
 
 #: src/pages/login.jsx:271
 msgid "e.g. “mastodon.social”"
@@ -4010,133 +4432,137 @@ msgstr "Nikdo vás nezmínil :("
 msgid "Unable to load mentions."
 msgstr "Nepodařilo se načíst odpovědi."
 
-#: src/pages/notifications.jsx:103
-msgid "You don't follow"
-msgstr "Nesledujete"
-
-#: src/pages/notifications.jsx:104
-msgid "Who don't follow you"
-msgstr "Kdo tě nesleduje"
-
-#: src/pages/notifications.jsx:105
-msgid "With a new account"
-msgstr "S novým účtem"
-
-#: src/pages/notifications.jsx:106
-msgid "Who unsolicitedly private mention you"
+#: src/pages/notifications.jsx:136
+msgid "People you don't follow"
 msgstr ""
 
-#: src/pages/notifications.jsx:107
-msgid "Who are limited by server moderators"
+#: src/pages/notifications.jsx:137
+msgid "People not following you"
 msgstr ""
 
-#: src/pages/notifications.jsx:707
-#: src/pages/notifications.jsx:1060
+#: src/pages/notifications.jsx:138
+msgid "New accounts"
+msgstr ""
+
+#: src/pages/notifications.jsx:139
+msgid "Unsolicited private mentions"
+msgstr ""
+
+#: src/pages/notifications.jsx:140
+msgid "Moderated accounts"
+msgstr ""
+
+#: src/pages/notifications.jsx:141
+msgid "Bot accounts"
+msgstr ""
+
+#: src/pages/notifications.jsx:782
+#: src/pages/notifications.jsx:1139
 msgid "Notifications settings"
 msgstr "Nastavení oznámení"
 
-#: src/pages/notifications.jsx:725
+#: src/pages/notifications.jsx:800
 msgid "New notifications"
 msgstr "Nová oznámení"
 
 #. placeholder {0}: announcements.length
-#: src/pages/notifications.jsx:736
+#: src/pages/notifications.jsx:811
 msgid "{0, plural, one {Announcement} other {Announcements}}"
 msgstr ""
 
-#: src/pages/notifications.jsx:783
-#: src/pages/settings.jsx:1311
+#: src/pages/notifications.jsx:858
+#: src/pages/settings.jsx:1518
 msgid "Follow requests"
 msgstr ""
 
 #. placeholder {0}: followRequests.length
-#: src/pages/notifications.jsx:788
+#: src/pages/notifications.jsx:863
 msgid "{0, plural, one {# follow request} other {# follow requests}}"
 msgstr ""
 
 #. placeholder {0}: notificationsPolicy.summary.pendingRequestsCount
-#: src/pages/notifications.jsx:843
+#: src/pages/notifications.jsx:918
 msgid "{0, plural, one {Filtered notifications from # person} other {Filtered notifications from # people}}"
 msgstr ""
 
-#: src/pages/notifications.jsx:926
+#: src/pages/notifications.jsx:1001
 msgid "Only mentions"
 msgstr "Pouze @zmínky"
 
-#: src/pages/notifications.jsx:932
+#: src/pages/notifications.jsx:1007
 msgid "Today"
 msgstr "Dnes"
 
-#: src/pages/notifications.jsx:937
+#: src/pages/notifications.jsx:1012
 msgid "You're all caught up."
 msgstr "Přečetli jste všechny komentáře."
 
-#: src/pages/notifications.jsx:960
+#: src/pages/notifications.jsx:1039
 msgid "Yesterday"
 msgstr "Včera"
 
-#: src/pages/notifications.jsx:1008
+#: src/pages/notifications.jsx:1087
 msgid "Unable to load notifications"
 msgstr "Nelze načíst oznámení"
 
-#: src/pages/notifications.jsx:1087
+#: src/pages/notifications.jsx:1170
 msgid "Notifications settings updated"
 msgstr "Nastavení oznámení aktualizováno"
 
-#: src/pages/notifications.jsx:1095
-msgid "Filter out notifications from people:"
-msgstr "Filtrovat oznámení od lidí:"
+#: src/pages/notifications.jsx:1178
+msgid "Filter notifications from:"
+msgstr ""
 
-#: src/pages/notifications.jsx:1109
+#: src/pages/notifications.jsx:1194
 msgid "Filter"
 msgstr "Filtr"
 
-#: src/pages/notifications.jsx:1112
+#: src/pages/notifications.jsx:1197
 msgid "Ignore"
 msgstr "Ignorovat"
 
 #. placeholder {0}: niceDateTime(updatedAtDate)
-#: src/pages/notifications.jsx:1185
+#: src/pages/notifications.jsx:1270
 msgid "Updated <0>{0}</0>"
 msgstr "Aktualizováno <0>{0}</0>"
 
 #. placeholder {0}: account.username
-#: src/pages/notifications.jsx:1253
+#: src/pages/notifications.jsx:1338
 msgid "View notifications from <0>@{0}</0>"
 msgstr ""
 
 #. placeholder {0}: account.username
-#: src/pages/notifications.jsx:1274
+#: src/pages/notifications.jsx:1359
 msgid "Notifications from <0>@{0}</0>"
 msgstr ""
 
 #. placeholder {0}: request.account.username
-#: src/pages/notifications.jsx:1343
+#: src/pages/notifications.jsx:1428
 msgid "Notifications from @{0} will not be filtered from now on."
 msgstr ""
 
-#: src/pages/notifications.jsx:1348
+#: src/pages/notifications.jsx:1433
 msgid "Unable to accept notification request"
 msgstr ""
 
-#: src/pages/notifications.jsx:1353
+#: src/pages/notifications.jsx:1438
 msgid "Allow"
 msgstr "Povolit"
 
 #. placeholder {0}: request.account.username
-#: src/pages/notifications.jsx:1374
+#: src/pages/notifications.jsx:1459
 msgid "Notifications from @{0} will not show up in Filtered notifications from now on."
 msgstr ""
 
-#: src/pages/notifications.jsx:1379
+#: src/pages/notifications.jsx:1464
 msgid "Unable to dismiss notification request"
 msgstr ""
 
-#: src/pages/notifications.jsx:1384
+#: src/pages/notifications.jsx:1469
 msgid "Dismiss"
 msgstr "Odmítnout"
 
-#: src/pages/notifications.jsx:1399
+#: src/pages/notifications.jsx:1484
 msgid "Dismissed"
 msgstr ""
 
@@ -4207,448 +4633,459 @@ msgstr ""
 msgid "Failed to delete scheduled post"
 msgstr ""
 
-#: src/pages/search.jsx:51
+#: src/pages/search.jsx:60
 msgid "Search: {q} (Posts)"
 msgstr ""
 
-#: src/pages/search.jsx:54
+#: src/pages/search.jsx:63
 msgid "Search: {q} (Accounts)"
 msgstr ""
 
-#: src/pages/search.jsx:57
+#: src/pages/search.jsx:66
 msgid "Search: {q} (Hashtags)"
 msgstr ""
 
-#: src/pages/search.jsx:60
+#: src/pages/search.jsx:69
 msgid "Search: {q}"
 msgstr ""
 
-#: src/pages/search.jsx:354
-#: src/pages/search.jsx:436
-msgid "Hashtags"
-msgstr "Hashtagy"
-
-#: src/pages/search.jsx:386
-#: src/pages/search.jsx:440
-#: src/pages/search.jsx:510
-msgid "See more"
-msgstr ""
-
-#: src/pages/search.jsx:412
+#: src/pages/search.jsx:126
 msgid "See more accounts"
 msgstr "Zobrazit další účty"
 
-#: src/pages/search.jsx:426
+#: src/pages/search.jsx:127
 msgid "No accounts found."
 msgstr ""
 
-#: src/pages/search.jsx:482
+#: src/pages/search.jsx:143
+#: src/pages/search.jsx:470
+msgid "Hashtags"
+msgstr "Hashtagy"
+
+#: src/pages/search.jsx:144
 msgid "See more hashtags"
 msgstr ""
 
-#: src/pages/search.jsx:496
+#: src/pages/search.jsx:145
 msgid "No hashtags found."
 msgstr ""
 
-#: src/pages/search.jsx:540
+#: src/pages/search.jsx:177
 msgid "See more posts"
 msgstr "Zobrazit více příspěvků"
 
-#: src/pages/search.jsx:554
+#: src/pages/search.jsx:178
 msgid "No posts found."
 msgstr ""
 
-#: src/pages/search.jsx:599
+#: src/pages/search.jsx:503
+msgid "See more"
+msgstr ""
+
+#: src/pages/search.jsx:576
 msgid "Enter your search term or paste a URL above to get started."
 msgstr ""
 
-#: src/pages/settings.jsx:109
+#: src/pages/settings.jsx:106
 msgid "Settings"
 msgstr "Nastavení"
 
-#: src/pages/settings.jsx:118
+#: src/pages/settings.jsx:115
 msgid "Appearance"
 msgstr "Vzhled"
 
-#: src/pages/settings.jsx:194
-msgid "Light"
-msgstr "Světlý"
-
-#: src/pages/settings.jsx:205
-msgid "Dark"
-msgstr "Tmavý"
-
-#: src/pages/settings.jsx:218
+#: src/pages/settings.jsx:193
+#: src/pages/settings.jsx:276
 msgid "Auto"
 msgstr ""
 
-#: src/pages/settings.jsx:228
+#: src/pages/settings.jsx:204
+msgid "Light"
+msgstr "Světlý"
+
+#: src/pages/settings.jsx:215
+msgid "Dark"
+msgstr "Tmavý"
+
+#: src/pages/settings.jsx:225
 msgid "Text size"
 msgstr "Velikost textu"
 
-#: src/pages/settings.jsx:236
+#: src/pages/settings.jsx:233
 msgid "Display language"
 msgstr ""
 
-#: src/pages/settings.jsx:244
+#: src/pages/settings.jsx:241
 msgid "Volunteer translations"
 msgstr ""
 
-#: src/pages/settings.jsx:255
-msgid "Posting"
-msgstr ""
-
-#: src/pages/settings.jsx:261
-msgid "Default visibility"
-msgstr "Výchozí viditelnost"
-
-#: src/pages/settings.jsx:262
-#: src/pages/settings.jsx:308
-#: src/pages/settings.jsx:356
-msgid "Synced"
-msgstr "Synchronizováno"
-
-#: src/pages/settings.jsx:285
-msgid "Default visibility updated"
+#: src/pages/settings.jsx:250
+msgid "Time format"
 msgstr ""
 
 #: src/pages/settings.jsx:287
+msgid "12-hour"
+msgstr ""
+
+#: src/pages/settings.jsx:298
+msgid "24-hour"
+msgstr ""
+
+#: src/pages/settings.jsx:319
+msgid "Keep navigation bars visible while scrolling"
+msgstr ""
+
+#: src/pages/settings.jsx:333
+msgid "Show username instead of display name on timeline posts"
+msgstr ""
+
+#: src/pages/settings.jsx:344
+msgid "Posting"
+msgstr ""
+
+#: src/pages/settings.jsx:350
+msgid "Default visibility"
+msgstr "Výchozí viditelnost"
+
+#: src/pages/settings.jsx:351
+#: src/pages/settings.jsx:397
+#: src/pages/settings.jsx:445
+msgid "Synced"
+msgstr "Synchronizováno"
+
+#: src/pages/settings.jsx:374
+msgid "Default visibility updated"
+msgstr ""
+
+#: src/pages/settings.jsx:376
 msgid "Failed to update default visibility"
 msgstr ""
 
-#: src/pages/settings.jsx:316
-#~ msgid "Failed to update posting privacy"
-#~ msgstr ""
-
-#: src/pages/settings.jsx:358
+#: src/pages/settings.jsx:447
 msgid "Synced to your server's settings. <0>Go to your server ({instance}) for more settings.</0>"
 msgstr ""
 
-#: src/pages/settings.jsx:373
+#: src/pages/settings.jsx:464
+msgid "Wellbeing"
+msgstr ""
+
+#: src/pages/settings.jsx:478
+msgid "Hide Trending timeline"
+msgstr ""
+
+#: src/pages/settings.jsx:492
+msgid "Hide Local timeline"
+msgstr ""
+
+#: src/pages/settings.jsx:507
+msgid "Hide Federated timeline"
+msgstr ""
+
+#: src/pages/settings.jsx:521
+msgid "Hide post metrics"
+msgstr ""
+
+#: src/pages/settings.jsx:535
+msgid "Hide profile metrics"
+msgstr ""
+
+#: src/pages/settings.jsx:549
+msgid "Lowercase timeline post text"
+msgstr ""
+
+#: src/pages/settings.jsx:554
+msgid "Only affects languages with letter case, like English."
+msgstr ""
+
+#: src/pages/settings.jsx:565
 msgid "Experiments"
 msgstr ""
 
-#: src/pages/settings.jsx:386
+#: src/pages/settings.jsx:579
 msgid "Auto refresh timeline posts"
 msgstr ""
 
-#: src/pages/settings.jsx:398
-msgid "Boosts carousel"
-msgstr ""
-
-#: src/pages/settings.jsx:398
-#~ msgid "Synced to your instance server's settings. <0>Go to your instance ({instance}) for more settings.</0>"
-#~ msgstr ""
-
-#: src/pages/settings.jsx:415
+#: src/pages/settings.jsx:622
 msgid "Post translation"
 msgstr ""
 
-#: src/pages/settings.jsx:426
+#: src/pages/settings.jsx:634
 msgid "Translate to "
 msgstr "Přeložit do "
 
-#: src/pages/settings.jsx:437
+#: src/pages/settings.jsx:645
 msgid "System language ({systemTargetLanguageText})"
 msgstr ""
 
 #. placeholder {0}: snapStates.settings.contentTranslationHideLanguages .length
-#: src/pages/settings.jsx:463
+#: src/pages/settings.jsx:671
 msgid "{0, plural, =0 {Hide \"Translate\" button for:} other {Hide \"Translate\" button for (#):}}"
 msgstr ""
 
-#: src/pages/settings.jsx:518
+#: src/pages/settings.jsx:726
 msgid "Note: This feature uses external translation services, powered by <0>{TRANSLATION_API_NAME}</0>."
 msgstr ""
 
-#: src/pages/settings.jsx:546
+#: src/pages/settings.jsx:754
 msgid "Auto inline translation"
 msgstr ""
 
-#: src/pages/settings.jsx:550
+#: src/pages/settings.jsx:758
 msgid "Automatically show translation for posts in timeline. Only works for <0>short</0> posts without content warning, media and poll."
 msgstr ""
 
-#: src/pages/settings.jsx:577
+#: src/pages/settings.jsx:780
 msgid "Paginated timeline (beta)"
 msgstr ""
 
-#: src/pages/settings.jsx:581
+#: src/pages/settings.jsx:785
 msgid "Manual pagination of timeline posts instead of infinite scrolling. Only works for Home/Following timeline for now. Auto refresh and boosts carousel will not work when this is enabled."
 msgstr ""
 
-#: src/pages/settings.jsx:601
+#: src/pages/settings.jsx:806
 msgid "GIF Picker for composer"
 msgstr ""
 
-#: src/pages/settings.jsx:605
+#: src/pages/settings.jsx:811
 msgid "Note: This feature uses external GIF search service, powered by <0>GIPHY</0>. G-rated (suitable for viewing by all ages), tracking parameters are stripped, referrer information is omitted from requests, but search queries and IP address information will still reach their servers."
 msgstr ""
 
-#: src/pages/settings.jsx:634
+#: src/pages/settings.jsx:841
 msgid "Image description generator"
 msgstr "Generátor popisu obrázků"
 
-#: src/pages/settings.jsx:639
+#: src/pages/settings.jsx:847
 msgid "Only for new images while composing new posts."
 msgstr ""
 
-#: src/pages/settings.jsx:646
+#: src/pages/settings.jsx:854
 msgid "Note: This feature uses external AI service, powered by <0>img-alt-api</0>. May not work well. Only for images and in English."
 msgstr ""
 
-#: src/pages/settings.jsx:674
+#: src/pages/settings.jsx:883
 msgid "\"Cloud\" import/export for shortcuts settings"
 msgstr ""
 
-#: src/pages/settings.jsx:679
+#: src/pages/settings.jsx:889
 msgid "⚠️⚠️⚠️ Very experimental.<0/>Stored in your own profile’s notes. Profile (private) notes are mainly used for other profiles, and hidden for own profile."
 msgstr ""
 
-#: src/pages/settings.jsx:682
-#~ msgid "Server-side grouped notifications"
-#~ msgstr ""
-
-#: src/pages/settings.jsx:686
-#~ msgid "Alpha-stage feature. Potentially improved grouping window but basic grouping logic."
-#~ msgstr ""
-
-#: src/pages/settings.jsx:690
+#: src/pages/settings.jsx:900
 msgid "Note: This feature uses currently-logged-in server API."
 msgstr ""
 
-#: src/pages/settings.jsx:706
+#: src/pages/settings.jsx:917
 msgid "Cloak mode <0>(<1>Text</1> → <2>████</2>)</0>"
 msgstr ""
 
-#: src/pages/settings.jsx:715
+#: src/pages/settings.jsx:927
 msgid "Replace text as blocks, useful when taking screenshots, for privacy reasons."
 msgstr ""
 
-#: src/pages/settings.jsx:723
-#~ msgid "Note: This feature uses currently-logged-in instance server API."
-#~ msgstr ""
-
-#: src/pages/settings.jsx:744
+#: src/pages/settings.jsx:953
 msgid "Install {CLIENT_NAME}"
 msgstr ""
 
-#: src/pages/settings.jsx:752
+#: src/pages/settings.jsx:962
 msgid "About"
 msgstr ""
 
-#: src/pages/settings.jsx:791
+#: src/pages/settings.jsx:1001
 msgid "<0>Built</0> by <1>@cheeaun</1>"
 msgstr ""
 
-#: src/pages/settings.jsx:820
+#: src/pages/settings.jsx:1030
 msgid "Sponsor"
 msgstr ""
 
-#: src/pages/settings.jsx:828
+#: src/pages/settings.jsx:1038
 msgid "Donate"
 msgstr "Přispět"
 
-#: src/pages/settings.jsx:844
+#: src/pages/settings.jsx:1054
 msgid "What's new"
 msgstr ""
 
-#: src/pages/settings.jsx:848
+#: src/pages/settings.jsx:1058
 msgid "Privacy Policy"
 msgstr "Ochrana osobních údajů"
 
 #. placeholder {0}: WEBSITE.replace(/https?:\/\//g, '').replace(/\/$/, '')
-#: src/pages/settings.jsx:855
+#: src/pages/settings.jsx:1065
 msgid "<0>Site:</0> {0}"
 msgstr ""
 
 #. placeholder {0}: !__FAKE_COMMIT_HASH__ && ( <span class="ib insignificant"> ( <a href={`https://github.com/cheeaun/phanpy/commit/${__COMMIT_HASH__}`} target="_blank" rel="noopener" > <RelativeTime datetime={new Date(__BUILD_TIME__)} /> </a> ) </span> )
-#: src/pages/settings.jsx:862
+#: src/pages/settings.jsx:1072
 msgid "<0>Version:</0> <1/> {0}"
 msgstr "<0>Verze:</0> <1/> {0}"
 
-#: src/pages/settings.jsx:877
+#: src/pages/settings.jsx:1087
 msgid "Version string copied"
 msgstr ""
 
-#: src/pages/settings.jsx:880
+#: src/pages/settings.jsx:1090
 msgid "Unable to copy version string"
 msgstr ""
 
 #. Preview of one character, in largest size
 #. Preview of one character, in smallest size
-#: src/pages/settings.jsx:1024
-#: src/pages/settings.jsx:1048
+#: src/pages/settings.jsx:1234
+#: src/pages/settings.jsx:1258
 msgid "A"
 msgstr ""
 
-#: src/pages/settings.jsx:1208
-#: src/pages/settings.jsx:1213
+#: src/pages/settings.jsx:1411
 msgid "Failed to update subscription. Please try again."
 msgstr ""
 
-#: src/pages/settings.jsx:1219
+#: src/pages/settings.jsx:1416
 msgid "Failed to remove subscription. Please try again."
 msgstr ""
 
-#: src/pages/settings.jsx:1226
+#: src/pages/settings.jsx:1423
 msgid "Push Notifications (beta)"
 msgstr "Push notifikace (beta)"
 
-#: src/pages/settings.jsx:1248
+#: src/pages/settings.jsx:1445
 msgid "Push notifications are blocked. Please enable them in your browser settings."
 msgstr ""
 
 #. placeholder {0}: [ { value: 'all', label: t`anyone`, }, { value: 'followed', label: t`people I follow`, }, { value: 'follower', label: t`followers`, }, ].map((type) => ( <option value={type.value}>{type.label}</option> ))
-#: src/pages/settings.jsx:1257
+#: src/pages/settings.jsx:1455
 msgid "Allow from <0>{0}</0>"
 msgstr ""
 
-#: src/pages/settings.jsx:1266
+#: src/pages/settings.jsx:1464
 msgid "anyone"
 msgstr ""
 
-#: src/pages/settings.jsx:1270
+#: src/pages/settings.jsx:1468
 msgid "people I follow"
 msgstr ""
 
-#: src/pages/settings.jsx:1274
+#: src/pages/settings.jsx:1472
 msgid "followers"
 msgstr ""
 
-#: src/pages/settings.jsx:1307
+#: src/pages/settings.jsx:1514
 msgid "Follows"
 msgstr ""
 
-#: src/pages/settings.jsx:1315
+#: src/pages/settings.jsx:1522
 msgid "Polls"
 msgstr "Ankety"
 
-#: src/pages/settings.jsx:1319
+#: src/pages/settings.jsx:1526
 msgid "Post edits"
 msgstr ""
 
-#: src/pages/settings.jsx:1340
+#: src/pages/settings.jsx:1547
 msgid "Push permission was not granted since your last login. You'll need to <0><1>log in</1> again to grant push permission</0>."
 msgstr ""
 
-#: src/pages/settings.jsx:1356
+#: src/pages/settings.jsx:1563
 msgid "NOTE: Push notifications only work for <0>one account</0>."
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/pages/status.jsx:791
-#: src/pages/status.jsx:1485
-msgid "post.title"
+#: src/pages/status.jsx:159
+msgid "Unable to load post."
 msgstr ""
 
-#: src/pages/status.jsx:1007
-#~ msgid "This post is from another instance (<0>{instance}</0>). Interactions (reply, boost, etc) are not possible."
-#~ msgstr ""
+#: src/pages/status.jsx:840
+#: src/pages/status.jsx:1540
+msgctxt "single post"
+msgid "Post"
+msgstr ""
 
-#: src/pages/status.jsx:1042
-#~ msgid "Switch to my instance to enable interactions"
-#~ msgstr ""
-
-#: src/pages/status.jsx:1088
+#: src/pages/status.jsx:1137
 msgid "You're not logged in. Interactions (reply, boost, etc) are not possible."
 msgstr ""
 
-#: src/pages/status.jsx:1108
+#: src/pages/status.jsx:1157
 msgid "This post is from another server (<0>{instance}</0>). Interactions (reply, boost, etc) are not possible."
 msgstr ""
 
-#: src/pages/status.jsx:1136
-msgid "Error: {e}"
-msgstr "Chyba: {e}"
-
-#: src/pages/status.jsx:1143
+#: src/pages/status.jsx:1192
 msgid "Switch to my server to enable interactions"
 msgstr ""
 
-#: src/pages/status.jsx:1251
+#: src/pages/status.jsx:1303
 msgid "Unable to load replies."
 msgstr "Nepodařilo se načíst odpovědi."
 
-#: src/pages/status.jsx:1307
+#: src/pages/status.jsx:1362
 msgid "{months, plural, one {# month later} other {# months later}}"
 msgstr ""
 
-#: src/pages/status.jsx:1313
+#: src/pages/status.jsx:1368
 msgid "{years, plural, one {# year later} other {# years later}}"
 msgstr ""
 
-#: src/pages/status.jsx:1445
+#: src/pages/status.jsx:1500
 msgid "Back"
 msgstr "Zpět"
 
-#: src/pages/status.jsx:1476
+#: src/pages/status.jsx:1531
 msgid "Go to main post"
 msgstr ""
 
 #. placeholder {0}: ancestors.length
-#: src/pages/status.jsx:1499
+#: src/pages/status.jsx:1554
 msgid "{0} posts above ‒ Go to top"
 msgstr ""
 
-#: src/pages/status.jsx:1543
-#~ msgid "Switch to post's instance ({0})"
-#~ msgstr ""
-
-#: src/pages/status.jsx:1546
-#~ msgid "Switch to post's instance"
-#~ msgstr ""
-
-#: src/pages/status.jsx:1548
-#: src/pages/status.jsx:1611
+#: src/pages/status.jsx:1603
+#: src/pages/status.jsx:1666
 msgid "Switch to Side Peek view"
 msgstr ""
 
-#: src/pages/status.jsx:1612
+#: src/pages/status.jsx:1645
+#~ msgid "Show all sensitive content"
+#~ msgstr ""
+
+#: src/pages/status.jsx:1667
 msgid "Switch to Full view"
 msgstr ""
 
-#: src/pages/status.jsx:1630
-msgid "Show all sensitive content"
+#: src/pages/status.jsx:1673
+#: src/pages/status.jsx:1787
+msgid "Show all content warnings"
 msgstr ""
 
-#: src/pages/status.jsx:1635
-msgid "Experimental"
-msgstr ""
-
-#: src/pages/status.jsx:1644
+#: src/pages/status.jsx:1687
 msgid "Unable to switch"
 msgstr ""
 
 #. placeholder {0}: punycode.toUnicode( postInstance, )
-#: src/pages/status.jsx:1651
+#: src/pages/status.jsx:1694
 msgid "Switch to post's server ({0})"
 msgstr ""
 
-#: src/pages/status.jsx:1654
+#: src/pages/status.jsx:1697
 msgid "Switch to post's server"
 msgstr ""
 
-#: src/pages/status.jsx:1667
+#: src/pages/status.jsx:1710
 msgid "View Edit History Snapshots"
 msgstr ""
 
-#: src/pages/status.jsx:1725
+#: src/pages/status.jsx:1767
 msgid "Unable to load post"
 msgstr ""
 
 #. placeholder {0}: replies.length
 #. placeholder {1}: shortenNumber(replies.length)
-#: src/pages/status.jsx:1862
+#: src/pages/status.jsx:1917
 msgid "{0, plural, one {# reply} other {<0>{1}</0> replies}}"
 msgstr ""
 
 #. placeholder {0}: shortenNumber(totalComments)
-#: src/pages/status.jsx:1880
+#: src/pages/status.jsx:1935
 msgid "{totalComments, plural, one {# comment} other {<0>{0}</0> comments}}"
 msgstr ""
 
-#: src/pages/status.jsx:1902
+#: src/pages/status.jsx:1957
 msgid "View post with its replies"
 msgstr ""
 
@@ -4726,18 +5163,6 @@ msgstr ""
 #: src/pages/welcome.jsx:157
 msgid "A separate timeline for followings. Email-inspired interface to sort and filter posts."
 msgstr ""
-
-#: src/pages/welcome.jsx:157
-#~ msgid "Screenshot of grouped notifications"
-#~ msgstr ""
-
-#: src/pages/welcome.jsx:161
-#~ msgid "Grouped notifications"
-#~ msgstr ""
-
-#: src/pages/welcome.jsx:164
-#~ msgid "Similar notifications are grouped and collapsed to reduce clutter."
-#~ msgstr ""
 
 #: src/pages/welcome.jsx:167
 msgid "Screenshot of nested comments thread"

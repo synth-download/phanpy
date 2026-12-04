@@ -24,7 +24,6 @@ import './utils/toast-alert';
 
 import BackgroundService from './components/background-service';
 import ComposeButton from './components/compose-button';
-import { ICONS } from './components/ICONS';
 import KeyboardShortcutsHelp from './components/keyboard-shortcuts-help';
 import Loader from './components/loader';
 import Modals from './components/modals';
@@ -33,10 +32,12 @@ import NotificationService from './components/notification-service';
 import SearchCommand from './components/search-command';
 import Shortcuts from './components/shortcuts';
 import NotFound from './pages/404';
+import AccountCollections from './pages/account-collections';
 import AccountStatuses from './pages/account-statuses';
 import AnnualReport from './pages/annual-report';
 import Bookmarks from './pages/bookmarks';
 import Catchup from './pages/catchup';
+import Collection from './pages/collection';
 import Favourites from './pages/favourites';
 import Filters from './pages/filters';
 import FollowedHashtags from './pages/followed-hashtags';
@@ -68,6 +69,7 @@ import {
 import { getAccessToken } from './utils/auth';
 import { AuthProvider, useAuth } from './utils/auth-context';
 import focusDeck from './utils/focus-deck';
+import { initSubscription } from './utils/push-notifications';
 import states, { hideAllModals, initStates, statusKey } from './utils/states';
 import store from './utils/store';
 import {
@@ -120,15 +122,18 @@ window.__STATES_STATS__ = () => {
   console.warn('STATE stats', counts);
 
   const { statuses } = states;
-  const unmountedPosts = [];
-  for (const key in statuses) {
-    const $post = document.querySelector(
-      `[data-state-post-id~="${key}"], [data-state-post-ids~="${key}"]`,
-    );
-    if (!$post) {
-      unmountedPosts.push(key);
-    }
-  }
+  const mountedKeys = new Set();
+  document
+    .querySelectorAll('[data-state-post-id], [data-state-post-ids]')
+    .forEach(($post) => {
+      const id = $post.dataset.statePostId?.trim?.();
+      const ids = $post.dataset.statePostIds?.trim?.();
+      if (id) mountedKeys.add(id);
+      if (ids) ids.split(/\s+/).forEach((key) => mountedKeys.add(key));
+    });
+  const unmountedPosts = Object.keys(statuses).filter(
+    (key) => !mountedKeys.has(key),
+  );
   console.warn('Unmounted posts', unmountedPosts.length, unmountedPosts);
 };
 
@@ -141,16 +146,22 @@ setInterval(
     const { statuses, unfurledLinks, notifications } = states;
     let keysCount = 0;
     const { instance } = api();
+    const mountedKeys = new Set();
+    document
+      .querySelectorAll('[data-state-post-id], [data-state-post-ids]')
+      .forEach(($post) => {
+        const id = $post.dataset.statePostId;
+        const ids = $post.dataset.statePostIds;
+        if (id) mountedKeys.add(id);
+        if (ids) ids.split(/\s+/).forEach((key) => mountedKeys.add(key));
+      });
     for (const key in statuses) {
       if (!window.__IDLE__) break;
       try {
-        const $post = document.querySelector(
-          `[data-state-post-id~="${key}"], [data-state-post-ids~="${key}"]`,
-        );
         const postInNotifications = notifications.some(
           (n) => key === statusKey(n.status?.id, instance),
         );
-        if (!$post && !postInNotifications) {
+        if (!mountedKeys.has(key) && !postInNotifications) {
           delete states.statuses[key];
           delete states.statusQuotes[key];
           for (const link in unfurledLinks) {
@@ -171,23 +182,6 @@ setInterval(
   },
   15 * 60 * 1000,
 );
-
-// Preload icons
-// There's probably a better way to do this
-// Related: https://github.com/vitejs/vite/issues/10600
-setTimeout(() => {
-  for (const icon in ICONS) {
-    setTimeout(() => {
-      if (Array.isArray(ICONS[icon])) {
-        ICONS[icon][0]?.();
-      } else if (typeof ICONS[icon] === 'object') {
-        ICONS[icon].module?.();
-      } else {
-        ICONS[icon]?.();
-      }
-    }, 1);
-  }
-}, 5000);
 
 (() => {
   window.__IDLE__ = true;
@@ -347,6 +341,11 @@ subscribe(states, (changes) => {
       const $body = document.body;
       $body.classList.toggle('cloak', value);
     }
+
+    // Add/Remove lowercase class to body
+    if (path.join('.') === 'settings.lowercasePostText') {
+      document.body.classList.toggle('lowercase-post-text', value);
+    }
   }
 });
 
@@ -400,6 +399,17 @@ const isPWA =
   window.matchMedia('(display-mode: standalone)').matches ||
   window.navigator.standalone === true;
 const PATH_RESTORE_TIME_LIMIT = 1 * 60 * 60 * 1000; // 1 hour, should be good enough
+
+// One-shot params, don't restore them
+function stripNotificationParams(path) {
+  const i = path.indexOf('?');
+  if (i === -1) return path;
+  const params = new URLSearchParams(path.slice(i + 1));
+  params.delete('id');
+  params.delete('access_token');
+  const query = params.toString();
+  return query ? `${path.slice(0, i)}?${query}` : path.slice(0, i);
+}
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
@@ -559,6 +569,13 @@ function App() {
 
   useEffect(focusDeck, [location, isLoggedIn]);
 
+  useEffect(() => {
+    if (!isLoggedIn) return;
+    initSubscription().catch((err) => {
+      console.warn('🔔 Failed to init subscription', err);
+    });
+  }, [isLoggedIn]);
+
   // Save last page for PWA restoration
   const restoredRef = useRef(false);
   const lastPathKey = 'pwaLastPath';
@@ -569,8 +586,12 @@ function App() {
       if (isRootPath(location.pathname)) {
         store.local.del(lastPathKey);
       } else {
+        const path =
+          location.pathname === '/notifications'
+            ? stripNotificationParams(location.pathname + location.search)
+            : location.pathname + location.search;
         store.local.setJSON(lastPathKey, {
-          path: location.pathname + location.search,
+          path,
           lastAccessed: Date.now(),
         });
       }
@@ -579,26 +600,32 @@ function App() {
 
   // Restore last page on PWA reopen
   useEffect(() => {
-    if (restoredRef.current) return;
-    const isRootPath = !location.pathname || location.pathname === '/';
-    if (!isRootPath) return;
-    if (isPWA && isLoggedIn && uiState === 'default') {
-      const lastPath = store.local.getJSON(lastPathKey);
-      if (lastPath) {
-        setTimeout(() => {
-          if (lastPath?.path) {
-            const timeSinceLastAccess =
-              Date.now() - (lastPath.lastAccessed || 0);
-            if (timeSinceLastAccess < PATH_RESTORE_TIME_LIMIT) {
-              window.location.hash = lastPath.path;
-            }
-          }
-          store.local.del(lastPathKey);
-        }, 300);
+    if (restoredRef.current || !isPWA || !isLoggedIn || uiState !== 'default')
+      return;
+    restoredRef.current = true;
+    if (location.pathname !== '/' || location.search || location.hash) return;
+
+    const lastPath = store.local.getJSON(lastPathKey);
+    if (!lastPath) return;
+
+    const timer = setTimeout(() => {
+      // The hash can change before the router sees the new route.
+      const { hash } = window.location;
+      if (hash && hash !== '#/') return;
+
+      if (
+        lastPath.path &&
+        Date.now() - (lastPath.lastAccessed || 0) < PATH_RESTORE_TIME_LIMIT
+      ) {
+        const path = lastPath.path.startsWith('/notifications')
+          ? stripNotificationParams(lastPath.path)
+          : lastPath.path;
+        window.location.hash = path;
       }
-      restoredRef.current = true;
-    }
-  }, [uiState, isLoggedIn]);
+      store.local.del(lastPathKey);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [location, uiState, isLoggedIn]);
 
   // Signal to service worker that this client is ready to receive share data
   useEffect(() => {
@@ -886,7 +913,11 @@ function SecondaryRoutes() {
         }
       />
       <Route path="/:instance?/t/:hashtag" element={<Hashtag />} />
-      <Route path="/:instance?/a/:id" element={<AccountStatuses />} />
+      <Route path="/:instance?/a/:id">
+        <Route index element={<AccountStatuses />} />
+        <Route path="c" element={<AccountCollections />} />
+      </Route>
+      <Route path="/:instance?/c/:id" element={<Collection />} />
       <Route path="/:instance?/p">
         <Route index element={<Public />} />
         <Route path="l" element={<Public local />} />

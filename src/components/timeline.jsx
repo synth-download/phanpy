@@ -16,6 +16,7 @@ import { useSnapshot } from 'valtio';
 import FilterContext from '../utils/filter-context';
 import { filteredItems, isFiltered } from '../utils/filters';
 import isRTL from '../utils/is-rtl';
+import setRef from '../utils/set-ref';
 import showToast from '../utils/show-toast';
 import states, { statusKey } from '../utils/states';
 import statusPeek from '../utils/status-peek';
@@ -245,6 +246,7 @@ function Timeline({
 }) {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
+  const autoHideBars = snapStates.settings.autoHideBars;
   const [items, setItems] = useState([]);
   const [uiState, setUIState] = useState('start');
   const [showMore, setShowMore] = useState(false);
@@ -269,7 +271,10 @@ function Timeline({
           const ts = (loadItemsTS.current = Date.now());
           let { done, value } = await fetchItems(firstLoad);
           if (ts !== loadItemsTS.current) return;
-          if (Array.isArray(value)) {
+          if (done) {
+            // Iterator has completed (no more pages)
+            setShowMore(false);
+          } else if (Array.isArray(value)) {
             // Avoid grouping for pinned posts
             const [pinnedPosts, otherPosts] = value.reduce(
               (acc, item) => {
@@ -302,7 +307,9 @@ function Timeline({
             if (!value.length) done = true;
             setShowMore(!done);
           } else {
-            setShowMore(false);
+            // Iterator returned unexpected data type
+            console.warn('Unexpected iterator result', { done, value });
+            throw new Error('Timeline load failed');
           }
           setUIState('default');
           __BENCHMARK.end(`timeline-${id}-load`);
@@ -339,8 +346,10 @@ function Timeline({
   }, [loadItems, showNewPostsIndicator]);
   const dotRef = useHotkeys('.', handleLoadNewPosts, {
     useKey: true,
+    ignoreModifiers: true,
     ignoreEventWhen: (e) => {
       // Allow '.' even with Shift (some keyboard layouts require Shift for '.')
+      // NOTE: ignoreModifiers:true required so lib doesn't reject Shift+. first.
       if (e.key === '.') return false;
       return e.metaKey || e.ctrlKey || e.altKey || e.shiftKey;
     },
@@ -363,7 +372,11 @@ function Timeline({
   const scrollFnCallback = useCallback(
     ({ scrollDirection, nearReachStart, reachStart }) => {
       if (headerRef.current) {
-        const hiddenUI = scrollDirection === 'end' && !nearReachStart;
+        const hiddenUI =
+          autoHideBars &&
+          !snapStates.composerState.minimized &&
+          scrollDirection === 'end' &&
+          !nearReachStart;
         headerRef.current.hidden = hiddenUI;
       }
       setNearReachStart(nearReachStart);
@@ -371,8 +384,19 @@ function Timeline({
         loadItems(true);
       }
     },
-    [setNearReachStart, loadItems],
+    [
+      setNearReachStart,
+      loadItems,
+      autoHideBars,
+      snapStates.composerState.minimized,
+    ],
   );
+  // Reveal the header when a draft is minimized so the compose button stays reachable
+  useEffect(() => {
+    if (snapStates.composerState.minimized && headerRef.current) {
+      headerRef.current.hidden = false;
+    }
+  }, [snapStates.composerState.minimized]);
   const { resetScrollDirection } = useScrollFn(
     {
       scrollableRef,
@@ -491,10 +515,10 @@ function Timeline({
         }`}
         ref={(node) => {
           scrollableRef.current = node;
-          jRef.current = node;
-          kRef.current = node;
-          oRef.current = node;
-          dotRef.current = node;
+          setRef(jRef, node);
+          setRef(kRef, node);
+          setRef(oRef, node);
+          setRef(dotRef, node);
         }}
         tabIndex="-1"
         onClick={(e) => {
@@ -535,7 +559,7 @@ function Timeline({
                 {headerStart !== null && headerStart !== undefined ? (
                   headerStart
                 ) : (
-                  <Link to="/" class="button plain home-button">
+                  <Link to="/" class="button plain4 home-button">
                     <Icon icon="home" size="l" alt={t`Home`} />
                   </Link>
                 )}
@@ -653,7 +677,7 @@ function Timeline({
               <br />
               <br />
               <button type="button" onClick={() => loadItems(!items.length)}>
-                <Trans>Try again</Trans>
+                <Trans comment="Infinitive form">Try again</Trans>
               </button>
             </p>
           )}
@@ -700,26 +724,16 @@ export const TimelineItem = memo(
         const filteredItemsIDs = new Set();
         // Here, we don't hide filtered posts, but we sort them last
         fItems.sort((a, b) => {
-          // if (a._filtered && !b._filtered) {
-          //   return 1;
-          // }
-          // if (!a._filtered && b._filtered) {
-          //   return -1;
-          // }
           const aFiltered = isFiltered(a.filtered, filterContext);
           const bFiltered = isFiltered(b.filtered, filterContext);
-          if (aFiltered && aFiltered?.action !== 'blur') {
-            filteredItemsIDs.add(a.id);
-          }
-          if (bFiltered && bFiltered?.action !== 'blur') {
-            filteredItemsIDs.add(b.id);
-          }
-          if (aFiltered && !bFiltered) {
-            return 1;
-          }
-          if (!aFiltered && bFiltered) {
-            return -1;
-          }
+          const aShouldSort = aFiltered && aFiltered.action !== 'blur';
+          const bShouldSort = bFiltered && bFiltered.action !== 'blur';
+
+          if (aShouldSort) filteredItemsIDs.add(a.id);
+          if (bShouldSort) filteredItemsIDs.add(b.id);
+
+          if (aShouldSort && !bShouldSort) return 1;
+          if (!aShouldSort && bShouldSort) return -1;
           return 0;
         });
 
@@ -747,7 +761,23 @@ export const TimelineItem = memo(
 
         return (
           <li key={`timeline-${statusID}`} class="timeline-item-carousel">
-            <StatusCarousel title={title} class={`${type}-carousel`}>
+            <StatusCarousel
+              title={title}
+              class={`${type}-carousel`}
+              infoButton={
+                type === 'boosts' && (
+                  <button
+                    type="button"
+                    class="small plain status-carousel-info-button more-insignificant"
+                    onClick={() => {
+                      states.showBoostsCarouselInfo = true;
+                    }}
+                  >
+                    <Icon icon="question" alt={t`About boosts carousel`} />
+                  </button>
+                )
+              }
+            >
               {fItems.map((item) => {
                 const { id: statusID, reblog, _pinned, _grouped } = item;
                 if (_grouped) {
@@ -942,11 +972,16 @@ export const TimelineItem = memo(
   },
 );
 
-function StatusCarousel({ title, class: className, children }) {
+function StatusCarousel({ title, class: className, infoButton, children }) {
   const { t } = useLingui();
   const carouselRef = useRef();
   const startButtonRef = useRef();
   const endButtonRef = useRef();
+  const visibleItemsRef = useRef([]);
+
+  const [activeIndexes, setActiveIndexes] = useState([0]);
+  const [columnCount, setColumnCount] = useState(0);
+  const [hasOverflow, setHasOverflow] = useState(false);
 
   const [render, setRender] = useState(false);
   useEffect(() => {
@@ -955,15 +990,92 @@ function StatusCarousel({ title, class: className, children }) {
     }, 1);
   }, []);
 
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    let rafId;
+    const computeActiveIndexes = () => {
+      rafId = null;
+      const carouselRect = carousel.getBoundingClientRect();
+      // Count only visible columns (empty items are hidden via CSS,
+      // grouped items share one column)
+      const items = Array.from(carousel.children).filter(
+        (el) => el.tagName === 'LI' && el.getBoundingClientRect().width > 0,
+      );
+      visibleItemsRef.current = items;
+      const nextActiveIndexes = [];
+      items.forEach((el, i) => {
+        const rect = el.getBoundingClientRect();
+        const overlap =
+          Math.min(rect.right, carouselRect.right) -
+          Math.max(rect.left, carouselRect.left);
+        if (
+          overlap > 0 &&
+          overlap >= Math.min(rect.width, carouselRect.width) * 0.5
+        ) {
+          nextActiveIndexes.push(i);
+        }
+      });
+      setActiveIndexes((prev) =>
+        prev.length === nextActiveIndexes.length &&
+        prev.every((index, i) => index === nextActiveIndexes[i])
+          ? prev
+          : nextActiveIndexes,
+      );
+      setColumnCount(items.length);
+      setHasOverflow(carousel.scrollWidth > carousel.clientWidth);
+    };
+    const scheduleCompute = () => {
+      if (rafId == null) rafId = requestAnimationFrame(computeActiveIndexes);
+    };
+    computeActiveIndexes();
+    carousel.addEventListener('scroll', scheduleCompute, { passive: true });
+    const resizeObserver = new ResizeObserver(scheduleCompute);
+    resizeObserver.observe(carousel);
+    return () => {
+      carousel.removeEventListener('scroll', scheduleCompute);
+      resizeObserver.disconnect();
+      if (rafId != null) cancelAnimationFrame(rafId);
+    };
+  }, [render]);
+
+  const scrollToItem = (index) => {
+    visibleItemsRef.current[index]?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+  };
+
   return (
     <div class={`status-carousel ${className}`}>
       <header>
-        <h3>{title}</h3>
-        <span>
+        <h3>
+          {title} {infoButton}
+        </h3>
+        {columnCount > 1 && hasOverflow && (
+          <div class="carousel-pagination">
+            {Array.from({ length: columnCount }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                class={`carousel-pagination-dot ${
+                  activeIndexes.includes(i) ? 'active' : ''
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  scrollToItem(i);
+                }}
+              />
+            ))}
+          </div>
+        )}
+        <span class="status-carousel-actions">
           <button
             ref={startButtonRef}
             type="button"
-            class="small plain2"
+            class="small light"
             // disabled={reachStart}
             onClick={() => {
               const left =
@@ -980,7 +1092,7 @@ function StatusCarousel({ title, class: className, children }) {
           <button
             ref={endButtonRef}
             type="button"
-            class="small plain2"
+            class="small light"
             // disabled={reachEnd}
             onClick={() => {
               const left =

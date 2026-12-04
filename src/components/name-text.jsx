@@ -1,9 +1,11 @@
 import './name-text.css';
 
 import { useLingui } from '@lingui/react';
+import punycode from 'punycode/';
 
 import { api } from '../utils/api';
 import mem from '../utils/mem';
+import { SHORTCODES_REGEX } from '../utils/shortcodes';
 import states from '../utils/states';
 
 import Avatar from './avatar';
@@ -22,7 +24,6 @@ const nameCollator = mem((locale) => {
 });
 
 const ACCT_REGEX = /([^@]+)(@.+)/i;
-const SHORTCODES_REGEX = /(\:(\w|\+|\-)+\:)(?=|[\!\.\?]|$)/g;
 const SPACES_REGEX = /\s+/g;
 const NON_ALPHA_NUMERIC_REGEX = /[^a-z0-9@\.]/gi;
 
@@ -33,6 +34,7 @@ function NameText({
   showAcct,
   short,
   external,
+  subtle,
   onClick,
 }) {
   const { i18n } = useLingui();
@@ -49,14 +51,15 @@ function NameText({
     username,
     roles,
   } = account;
-  const [_, acct1, acct2] = acct.match(ACCT_REGEX) || [, acct];
+  const unicodeAcct = punycode.toUnicode(acct);
+  const [_, acct1, acct2] = unicodeAcct.match(ACCT_REGEX) || [, unicodeAcct];
 
   if (!instance) instance = api().instance;
 
   const trimmedUsername = username.toLowerCase().trim();
   const trimmedDisplayName = (displayName || '').toLowerCase().trim();
   const shortenedDisplayName = trimmedDisplayName
-    .replace(SHORTCODES_REGEX, '') // Remove shortcodes, regex from https://regex101.com/r/iE9uV0/1
+    .replace(SHORTCODES_REGEX, '')
     .replace(SPACES_REGEX, ''); // E.g. "My name" === "myname"
   const shortenedAlphaNumericDisplayName = shortenedDisplayName.replace(
     NON_ALPHA_NUMERIC_REGEX,
@@ -76,13 +79,15 @@ function NameText({
 
   return (
     <a
-      class={`name-text ${showAcct ? 'show-acct' : ''} ${short ? 'short' : ''}`}
+      class={`name-text ${showAcct ? 'show-acct' : ''} ${short ? 'short' : ''} ${
+        subtle ? 'subtle' : ''
+      }`}
       href={url}
       target={external ? '_blank' : null}
       title={
         displayName
-          ? `${displayName} (${acct2 ? '' : '@'}${acct})`
-          : `${acct2 ? '' : '@'}${acct}`
+          ? `${displayName} (${acct2 ? '' : '@'}${unicodeAcct})`
+          : `${acct2 ? '' : '@'}${unicodeAcct}`
       }
       onClick={(e) => {
         if (external) return;
@@ -106,7 +111,7 @@ function NameText({
           <Avatar url={avatarStatic || avatar} squircle={bot} />{' '}
         </>
       )}
-      {displayName && !short ? (
+      {displayName && !short && !subtle ? (
         <>
           <b dir="auto">
             <EmojiText

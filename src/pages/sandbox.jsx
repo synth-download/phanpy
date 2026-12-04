@@ -2,6 +2,7 @@ import './sandbox.css';
 
 import { useEffect, useState } from 'preact/hooks';
 import { uid } from 'uid/single';
+import { useSnapshot } from 'valtio';
 
 import testGIFURL from '../assets/sandbox/big-buck-bunny-muted.webm';
 import testPreviewURL from '../assets/sandbox/big-buck-bunny-preview.png';
@@ -44,6 +45,10 @@ const MOCK_STATUS = ({ toggles = {} } = {}) => {
     pollExpired,
     pollVoted,
     showCard,
+    cardType,
+    cardImage,
+    cardAuthors,
+    cardDescription,
     size,
     filters,
     quoteFilters,
@@ -51,6 +56,9 @@ const MOCK_STATUS = ({ toggles = {} } = {}) => {
     showTags,
     tagsCount,
     deleted,
+    showCollectionCard,
+    collectionCardsCount,
+    collectionAccountsCount,
   } = toggles;
 
   const shortContent = 'This is a test status with short text content.';
@@ -74,16 +82,20 @@ const MOCK_STATUS = ({ toggles = {} } = {}) => {
   const hashtagsContent = `<p>This is a test status with hashtags. <a href="https://example.social/tags/coding" class="hashtag" rel="tag">#coding</a> <a href="https://example.social/tags/webdev" class="hashtag" rel="tag">#webdev</a> <a href="https://example.social/tags/javascript" class="hashtag" rel="tag">#javascript</a> <a href="https://example.social/tags/reactjs" class="hashtag" rel="tag">#reactjs</a> <a href="https://example.social/tags/preact" class="hashtag" rel="tag">#preact</a></p><p>Hashtags should be formatted and clickable.</p>`;
   const mentionsContent = `<p>This is a test status with mentions. Hello <a href="https://example.social/@cheeaun" class="u-url mention">@cheeaun</a> and <a href="https://example.social/@test" class="u-url mention">@test</a>! What do you think about this <a href="https://example.social/@another_user" class="u-url mention">@another_user</a>?</p><p>Mentions should be highlighted and clickable.</p>`;
   const mathContent = `<p>This is a test status with mathematical expressions. Here's an inline formula \\( E = mc^2 \\) and a display formula:</p><p>\\[ \\frac{\\left(n!\\right)^2}{2}\\sum _{k=0}^m\\frac{1}{n-k}{n-k \\choose k}^2 \\]</p><p>The MathBlock component should detect and offer to render these LaTeX expressions.</p>`;
+  const codeContent = `<p>This is a test status with inline <code>code</code> and a code block:</p><pre><code>const foo = 'bar';
+console.log(foo);</code></pre>`;
 
   const base = {
     // Random ID to un-memoize Status
     id: hashID(toggles),
     account: {
-      username: 'test',
-      name: 'Test',
+      id: 'sandbox-account',
+      username: 'TestUsername',
+      name: 'Test Display Name',
+      displayName: 'Test Display Name',
       // avatar: 'https://picsum.photos/seed/avatar/200',
       avatar: '/logo-192.png',
-      acct: 'test@localhost',
+      acct: 'TestUsername@localhost',
       url: 'https://test.localhost',
     },
     content:
@@ -102,7 +114,9 @@ const MOCK_STATUS = ({ toggles = {} } = {}) => {
                     ? mentionsContent
                     : contentType === 'math'
                       ? mathContent
-                      : shortContent
+                      : contentType === 'code'
+                        ? codeContent
+                        : shortContent
         : '',
     visibility: toggles.visibility || 'public',
     createdAt: new Date().toISOString(),
@@ -311,39 +325,102 @@ const MOCK_STATUS = ({ toggles = {} } = {}) => {
 
   // Add link preview card if enabled
   if (showCard) {
+    const isVideoCard = cardType === 'video';
+    const isPostCard = cardType === 'post';
+    const cardPortrait = cardImage === 'portrait';
+    const cardBlurhash = cardImage === 'blurhash';
+    const cardNoImage = cardImage === 'none';
+    const [cardWidth, cardHeight] = cardPortrait ? [400, 900] : [600, 400];
+    // Blurhash-only cards render through the blurred-image branch
+    const resolvedCardType = cardBlurhash
+      ? 'photo'
+      : isPostCard
+        ? 'link'
+        : cardType;
     base.card = {
-      url: 'https://example.com/article',
+      url: isVideoCard
+        ? 'https://www.youtube.com/watch?v=aqz-KE-bpKQ'
+        : isPostCard
+          ? 'https://x.com/example/status/123456789'
+          : 'https://example.com/article',
       title: 'Example Article Title',
       description:
-        'This is a sample description for the link preview card that appears under content.',
-      type: 'link',
-      image: 'https://picsum.photos/seed/card/600/400',
-      width: 600,
-      height: 400,
-      providerName: 'Example Website',
+        cardDescription === 'none'
+          ? ''
+          : cardDescription === 'same-as-title'
+            ? 'Example Article Title'
+            : 'This is a sample description for the link preview card that appears under content.',
+      type: resolvedCardType,
+      image:
+        resolvedCardType !== 'link' || cardNoImage || cardBlurhash
+          ? undefined
+          : `https://picsum.photos/seed/card${cardPortrait ? '-portrait' : ''}/${cardWidth}/${cardHeight}`,
+      embedUrl:
+        resolvedCardType === 'photo'
+          ? `https://picsum.photos/seed/card-photo/${cardWidth}/${cardHeight}`
+          : undefined,
+      blurhash: cardBlurhash ? 'LEHV6nWB2yk8pyo0adR*.7kCMdnj' : undefined,
+      width: cardWidth,
+      height: cardHeight,
+      providerName: isVideoCard ? 'YouTube' : 'Example Website',
       providerUrl: 'https://example.com',
       authorName: 'John Doe',
       authorUrl: 'https://example.com/author',
       language: 'en',
       publishedAt: new Date().toISOString(),
-      authors: [
-        {
-          account: {
-            id: '1',
-            username: 'test 2',
-            name: 'Test 2',
-            avatar: '/logo-192.png',
-            acct: 'test2@localhost',
-            url: 'https://test2.localhost',
-          },
-        },
-      ],
+      authors: cardAuthors
+        ? [
+            {
+              account: {
+                id: '1',
+                username: 'test 2',
+                name: 'Test 2',
+                displayName: 'Test 2 Display Name',
+                avatar: '/logo-192.png',
+                acct: 'test2@localhost',
+                url: 'https://test2.localhost',
+              },
+            },
+          ]
+        : undefined,
     };
   }
 
   // Add _deleted flag if enabled
   if (deleted) {
     base._deleted = true;
+  }
+
+  // Add tagged collections if enabled
+  if (showCollectionCard) {
+    const cardsCount = Math.min(
+      6,
+      Math.max(1, parseInt(collectionCardsCount, 10) || 1),
+    );
+    const accountsCount = Math.max(
+      0,
+      parseInt(collectionAccountsCount, 10) || 0,
+    );
+    base.taggedCollections = Array(cardsCount)
+      .fill(0)
+      .map((_, j) => ({
+        id: `sandbox-collection-${j}`,
+        name: `Sandbox Test Collection ${j + 1}`,
+        description:
+          'A sample collection for testing the CollectionCard component.',
+        url: `https://example.com/collection/sandbox-test-${j}`,
+        itemsCount: accountsCount,
+        items: Array(accountsCount)
+          .fill(0)
+          .map((_, i) => ({
+            accountId: `sandbox-collection-${j}-${i}`,
+          })),
+        accountId: base.account?.id || 'sandbox-creator',
+        language: 'en',
+        updatedAt: new Date().toISOString(),
+        discoverable: true,
+        sensitive: false,
+      }));
   }
 
   console.log('Final base', base);
@@ -366,6 +443,10 @@ const INITIAL_STATE = {
   pollExpired: false,
   pollVoted: false,
   showCard: false,
+  cardType: 'link', // Card type: link, post, photo, video
+  cardImage: 'landscape', // Image variant: landscape, portrait, blurhash, none
+  cardDescription: 'default', // Description variant: default, none, same-as-title
+  cardAuthors: true, // Show the "More from [author]" byline
   showQuotes: false,
   quotesCount: '1',
   quoteNestingLevel: '0',
@@ -380,6 +461,16 @@ const INITIAL_STATE = {
   showTags: false, // New toggle for showing status tags
   tagsCount: 'few', // New option for tags count: 'few' (3) or 'many' (10)
   deleted: false, // Toggle to mark status as deleted
+  showCollectionCard: false, // Toggle to show collection card
+  collectionCardsCount: '1', // Number of collection cards (max 6)
+  collectionAccountsCount: '3', // Number of accounts in each collection
+  hidePostMetrics: false, // Hide post metrics (replies/boosts/favourites counts)
+  hideProfileMetrics: false, // Hide profile metrics (followers/following/posts counts)
+  lowercasePostText: false, // Lowercase post text
+  postUsernameOnly: false, // Show username instead of display name on posts
+  boosted: false, // Fake boosted state for the main post (no API calls)
+  liked: false, // Fake liked state for the main post (no API calls)
+  bookmarked: false, // Fake bookmarked state for the main post (no API calls)
 };
 
 export default function Sandbox() {
@@ -389,8 +480,19 @@ export default function Sandbox() {
   // This makes sameInstance=true and authenticated=true if logged in
   const { instance: currentInstance } = api();
 
+  // Snapshot the settings so toggling them re-renders the preview
+  const snapStates = useSnapshot(states.settings);
+
   // Consolidated state for all toggles
-  const [toggleState, setToggleState] = useState(INITIAL_STATE);
+  // Seed the settings-backed toggles from the current global settings
+  const [initialState] = useState(() => ({
+    ...INITIAL_STATE,
+    hidePostMetrics: !!states.settings.hidePostMetrics,
+    hideProfileMetrics: !!states.settings.hideProfileMetrics,
+    lowercasePostText: !!states.settings.lowercasePostText,
+    postUsernameOnly: !!states.settings.postUsernameOnly,
+  }));
+  const [toggleState, setToggleState] = useState(initialState);
 
   // Update function with view transitions
   const updateToggles = (updates) => {
@@ -445,6 +547,43 @@ export default function Sandbox() {
     };
   }, [toggleState.mediaPreference, toggleState.expandWarnings]);
 
+  // These toggles drive global settings that Status reads directly, so we do
+  // have to change states.settings while the sandbox is open. Keep it strictly
+  // sandboxed: block persistence for these keys and restore the originals on exit.
+  useEffect(() => {
+    const originalSet = store.account.set;
+    store.account.set = (key, value) => {
+      if (
+        key === 'settings-hidePostMetrics' ||
+        key === 'settings-hideProfileMetrics' ||
+        key === 'settings-lowercasePostText' ||
+        key === 'settings-postUsernameOnly'
+      ) {
+        return;
+      }
+      return originalSet.call(store.account, key, value);
+    };
+    return () => {
+      states.settings.hidePostMetrics = initialState.hidePostMetrics;
+      states.settings.hideProfileMetrics = initialState.hideProfileMetrics;
+      states.settings.lowercasePostText = initialState.lowercasePostText;
+      states.settings.postUsernameOnly = initialState.postUsernameOnly;
+      store.account.set = originalSet;
+    };
+  }, []);
+
+  useEffect(() => {
+    states.settings.hidePostMetrics = toggleState.hidePostMetrics;
+    states.settings.hideProfileMetrics = toggleState.hideProfileMetrics;
+    states.settings.lowercasePostText = toggleState.lowercasePostText;
+    states.settings.postUsernameOnly = toggleState.postUsernameOnly;
+  }, [
+    toggleState.hidePostMetrics,
+    toggleState.hideProfileMetrics,
+    toggleState.lowercasePostText,
+    toggleState.postUsernameOnly,
+  ]);
+
   // Mock the api to simulate authentication for the sandbox's instance
   // This makes sameInstance=true and authenticated=true for poll voting
   useEffect(() => {
@@ -497,6 +636,10 @@ export default function Sandbox() {
       pollExpired: toggleState.pollExpired,
       pollVoted: toggleState.pollVoted,
       showCard: toggleState.showCard,
+      cardType: toggleState.cardType,
+      cardImage: toggleState.cardImage,
+      cardDescription: toggleState.cardDescription,
+      cardAuthors: toggleState.cardAuthors,
       showQuotes: toggleState.showQuotes,
       quotesCount: toggleState.quotesCount,
       quoteNestingLevel: toggleState.quoteNestingLevel,
@@ -507,8 +650,20 @@ export default function Sandbox() {
       showTags: toggleState.showTags, // Add showTags toggle
       tagsCount: toggleState.tagsCount, // Add tagsCount option
       deleted: toggleState.deleted, // Add deleted toggle
+      showCollectionCard: toggleState.showCollectionCard,
+      collectionCardsCount: toggleState.collectionCardsCount,
+      collectionAccountsCount: toggleState.collectionAccountsCount,
     },
   });
+
+  // Fake boost/like/bookmark state for the main post only.
+  // Intentionally not passed into MOCK_STATUS toggles so the status ID stays
+  // stable — an ID change would tear down and recreate quote posts.
+  // Quote posts are separate status objects in states.statuses, so they're
+  // unaffected by these flags.
+  mockStatus.reblogged = toggleState.boosted;
+  mockStatus.favourited = toggleState.liked;
+  mockStatus.bookmarked = toggleState.bookmarked;
 
   if (toggleState.contextType === 'reblog') {
     const rebloggedStatus = { ...mockStatus };
@@ -600,11 +755,16 @@ export default function Sandbox() {
         });
 
         // Also clean up the status objects
+        // Match both raw keys and instance-prefixed keys (statusKey format)
+        // so no stale quote statuses are left behind
         Object.keys(states.statuses).forEach((key) => {
+          const rawKey = key.startsWith(currentInstance + '/')
+            ? key.slice(currentInstance.length + 1)
+            : key;
           if (
-            key.startsWith('quote-') ||
-            key.startsWith('nested-quote-') ||
-            key.startsWith('deep-nested-')
+            rawKey.startsWith('quote-') ||
+            rawKey.startsWith('nested-quote-') ||
+            rawKey.startsWith('deep-nested-')
           ) {
             // Remove all quote-related status objects
             delete states.statuses[key];
@@ -734,8 +894,15 @@ export default function Sandbox() {
               // Add nested quotes to every other quote - use stable ID
               const nestedQuoteId = `nested-quote-${i}-12345`;
 
+              // Use the proper instance-prefixed key (statusKey) so it matches
+              // the `data-state-post-id` rendered in the DOM. The states GC
+              // prunes keys that aren't mounted, so a raw key here would get
+              // deleted and the nested quote would silently blank out.
+              const nestedStatusKey = statusKey(nestedQuoteId, currentInstance);
+              delete states.statuses[nestedStatusKey];
+
               // Add the nested quote post to states.statuses
-              states.statuses[nestedQuoteId] = {
+              states.statuses[nestedStatusKey] = {
                 id: nestedQuoteId,
                 content: `<p>This is a nested quote inside quote ${i + 1}</p>`,
                 account: {
@@ -766,7 +933,15 @@ export default function Sandbox() {
                 // Only add deepest nesting to first quote
                 const deepNestedId = `deep-nested-${i}-12345`;
 
-                states.statuses[deepNestedId] = {
+                // Same as nested quotes: prefix with instance so the key
+                // matches the DOM's data-state-post-id and survives GC
+                const deepNestedStatusKey = statusKey(
+                  deepNestedId,
+                  currentInstance,
+                );
+                delete states.statuses[deepNestedStatusKey];
+
+                states.statuses[deepNestedStatusKey] = {
                   id: deepNestedId,
                   content: `<p>This is a deeply nested quote (level 2)</p>`,
                   account: {
@@ -831,6 +1006,20 @@ export default function Sandbox() {
     updateToggles({ filters: newFilters });
   };
 
+  // Fake boost/like/bookmark triggers for the main post, for playing the
+  // post's action button animations without real API calls.
+  // Deliberately bypass updateToggles' view transitions so the animations
+  // play in full instead of being masked by the transition.
+  const toggleBoosted = () => {
+    setToggleState((prev) => ({ ...prev, boosted: !prev.boosted }));
+  };
+  const toggleLiked = () => {
+    setToggleState((prev) => ({ ...prev, liked: !prev.liked }));
+  };
+  const toggleBookmarked = () => {
+    setToggleState((prev) => ({ ...prev, bookmarked: !prev.bookmarked }));
+  };
+
   // Handler for quote filter checkboxes
   const handleQuoteFilterChange = (index) => {
     const newQuoteFilters = [...toggleState.quoteFilters];
@@ -840,12 +1029,12 @@ export default function Sandbox() {
 
   // Function to check if the current state is different from the initial state
   const hasChanges = () => {
-    return Object.keys(INITIAL_STATE).some((key) => {
-      if (Array.isArray(INITIAL_STATE[key])) {
-        if (INITIAL_STATE[key].length !== toggleState[key].length) return true;
-        return INITIAL_STATE[key].some((val, i) => val !== toggleState[key][i]);
+    return Object.keys(initialState).some((key) => {
+      if (Array.isArray(initialState[key])) {
+        if (initialState[key].length !== toggleState[key].length) return true;
+        return initialState[key].some((val, i) => val !== toggleState[key][i]);
       }
-      return INITIAL_STATE[key] !== toggleState[key];
+      return initialState[key] !== toggleState[key];
     });
   };
 
@@ -853,12 +1042,66 @@ export default function Sandbox() {
   const resetToInitialState = () => {
     if (document.startViewTransition) {
       document.startViewTransition(() => {
-        setToggleState({ ...INITIAL_STATE });
+        setToggleState({ ...initialState });
       });
     } else {
-      setToggleState({ ...INITIAL_STATE });
+      setToggleState({ ...initialState });
     }
   };
+
+  // Pre-populate states.accounts with collection account data
+  // This must happen synchronously during render so CollectionCard can read them
+  if (toggleState.showCollectionCard) {
+    const cardsCount = Math.min(
+      6,
+      Math.max(1, parseInt(toggleState.collectionCardsCount, 10) || 1),
+    );
+    const accountsCount = Math.max(
+      0,
+      parseInt(toggleState.collectionAccountsCount, 10) || 0,
+    );
+
+    // Add creator account
+    states.accounts['sandbox-creator'] = {
+      id: 'sandbox-creator',
+      username: 'sandbox-creator',
+      acct: `sandbox-creator@${currentInstance}`,
+      displayName: 'Sandbox Creator',
+      avatarStatic: `https://picsum.photos/seed/sandbox-creator/200`,
+      avatar: `https://picsum.photos/seed/sandbox-creator/200`,
+      bot: false,
+      url: `https://${currentInstance}/@sandbox-creator`,
+    };
+    if (!states.accounts['sandbox-account']) {
+      states.accounts['sandbox-account'] = {
+        id: 'sandbox-account',
+        username: 'TestUsername',
+        acct: `TestUsername@${currentInstance}`,
+        displayName: 'Test Display Name',
+        avatarStatic: '/logo-192.png',
+        avatar: '/logo-192.png',
+        bot: false,
+        url: `https://${currentInstance}/@test`,
+      };
+    }
+
+    // Add collection member accounts for all collections
+    for (let j = 0; j < cardsCount; j++) {
+      for (let i = 0; i < accountsCount; i++) {
+        const id = `sandbox-collection-${j}-${i}`;
+        states.accounts[id] = {
+          id,
+          username: `collection${j}-${i}`,
+          acct: `collection${j}-${i}@${currentInstance}`,
+          displayName: `Collection ${j + 1} User ${i}`,
+          avatarStatic: `https://picsum.photos/seed/sandbox-coll-${j}-${i}/200`,
+          avatar: `https://picsum.photos/seed/sandbox-coll-${j}-${i}/200`,
+          bot: i === 0,
+          url: `https://${currentInstance}/@collection${j}-${i}`,
+        };
+      }
+    }
+  }
 
   return (
     <main id="sandbox">
@@ -901,7 +1144,7 @@ export default function Sandbox() {
               instance={currentInstance}
               allowFilters={true}
               showFollowedTags
-              key={`status-${toggleState.mediaPreference}-${toggleState.expandWarnings}-${Date.now()}`}
+              key={`status-${toggleState.mediaPreference}-${toggleState.expandWarnings}-${snapStates.hidePostMetrics}-${snapStates.postUsernameOnly}-${Date.now()}`}
               // Prevent opening as URL
               onMediaClick={(e, i, media, status) => {
                 e.preventDefault();
@@ -965,6 +1208,99 @@ export default function Sandbox() {
                   />
                   <span>Deleted</span>
                 </label>
+              </li>
+              <li>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={toggleState.postUsernameOnly}
+                    onChange={() =>
+                      updateToggles({
+                        postUsernameOnly: !toggleState.postUsernameOnly,
+                      })
+                    }
+                  />
+                  <span>Show username instead of display name</span>
+                </label>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <b>Wellbeing</b>
+            <ul>
+              <li>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={toggleState.hidePostMetrics}
+                    onChange={() =>
+                      updateToggles({
+                        hidePostMetrics: !toggleState.hidePostMetrics,
+                      })
+                    }
+                  />
+                  <span>Hide post metrics</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={toggleState.hideProfileMetrics}
+                    onChange={() =>
+                      updateToggles({
+                        hideProfileMetrics: !toggleState.hideProfileMetrics,
+                      })
+                    }
+                  />
+                  <span>Hide profile metrics</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={toggleState.lowercasePostText}
+                    onChange={() =>
+                      updateToggles({
+                        lowercasePostText: !toggleState.lowercasePostText,
+                      })
+                    }
+                  />
+                  <span>Lowercase timeline post text</span>
+                </label>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <b>Actions</b>
+            <ul>
+              <li>
+                <button
+                  type="button"
+                  class="small plain6 action-button boost"
+                  onClick={toggleBoosted}
+                >
+                  {toggleState.boosted ? 'Unboost' : 'Boost'}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="small plain6 action-button like"
+                  onClick={toggleLiked}
+                >
+                  {toggleState.liked ? 'Unlike' : 'Like'}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="small plain6 action-button bookmark"
+                  onClick={toggleBookmarked}
+                >
+                  {toggleState.bookmarked ? 'Unbookmark' : 'Bookmark'}
+                </button>
               </li>
             </ul>
           </li>
@@ -1147,6 +1483,18 @@ export default function Sandbox() {
                         disabled={!toggleState.hasContent}
                       />
                       <span>With math</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="contentType"
+                        checked={toggleState.contentType === 'code'}
+                        onChange={() => updateToggles({ contentType: 'code' })}
+                        disabled={!toggleState.hasContent}
+                      />
+                      <span>With code</span>
                     </label>
                   </li>
                 </ul>
@@ -1403,6 +1751,195 @@ export default function Sandbox() {
                   <span>Link preview card</span>
                   <sup>1</sup>
                 </label>
+                {toggleState.showCard && (
+                  <ul>
+                    <li>
+                      <b>Type</b>
+                      <ul>
+                        <li>
+                          <label>
+                            <input
+                              type="radio"
+                              name="cardType"
+                              checked={toggleState.cardType === 'link'}
+                              onChange={() =>
+                                updateToggles({ cardType: 'link' })
+                              }
+                            />
+                            <span>Link</span>
+                          </label>
+                        </li>
+                        <li>
+                          <label>
+                            <input
+                              type="radio"
+                              name="cardType"
+                              checked={toggleState.cardType === 'post'}
+                              onChange={() =>
+                                updateToggles({ cardType: 'post' })
+                              }
+                            />
+                            <span>Post</span>
+                          </label>
+                        </li>
+                        <li>
+                          <label>
+                            <input
+                              type="radio"
+                              name="cardType"
+                              checked={toggleState.cardType === 'photo'}
+                              onChange={() =>
+                                updateToggles({ cardType: 'photo' })
+                              }
+                            />
+                            <span>Photo</span>
+                          </label>
+                        </li>
+                        <li>
+                          <label>
+                            <input
+                              type="radio"
+                              name="cardType"
+                              checked={toggleState.cardType === 'video'}
+                              onChange={() =>
+                                updateToggles({ cardType: 'video' })
+                              }
+                            />
+                            <span>Video (YouTube)</span>
+                          </label>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={toggleState.cardImage !== 'none'}
+                          onChange={(e) =>
+                            updateToggles({
+                              cardImage: e.target.checked
+                                ? 'landscape'
+                                : 'none',
+                            })
+                          }
+                          disabled={
+                            toggleState.cardType !== 'link' &&
+                            toggleState.cardType !== 'post'
+                          }
+                        />
+                        <span>Image</span>
+                      </label>
+                      {toggleState.cardImage !== 'none' && (
+                        <ul>
+                          <li>
+                            <label>
+                              <input
+                                type="radio"
+                                name="cardImage"
+                                checked={toggleState.cardImage === 'landscape'}
+                                onChange={() =>
+                                  updateToggles({ cardImage: 'landscape' })
+                                }
+                                disabled={
+                                  toggleState.cardType !== 'link' &&
+                                  toggleState.cardType !== 'post'
+                                }
+                              />
+                              <span>Landscape</span>
+                            </label>
+                          </li>
+                          <li>
+                            <label>
+                              <input
+                                type="radio"
+                                name="cardImage"
+                                checked={toggleState.cardImage === 'portrait'}
+                                onChange={() =>
+                                  updateToggles({ cardImage: 'portrait' })
+                                }
+                                disabled={
+                                  toggleState.cardType !== 'link' &&
+                                  toggleState.cardType !== 'post'
+                                }
+                              />
+                              <span>Portrait</span>
+                            </label>
+                          </li>
+                          <li>
+                            <label>
+                              <input
+                                type="radio"
+                                name="cardImage"
+                                checked={toggleState.cardImage === 'blurhash'}
+                                onChange={() =>
+                                  updateToggles({ cardImage: 'blurhash' })
+                                }
+                                disabled={
+                                  toggleState.cardType !== 'link' &&
+                                  toggleState.cardType !== 'post'
+                                }
+                              />
+                              <span>Blurhash only</span>
+                            </label>
+                          </li>
+                        </ul>
+                      )}
+                    </li>
+                    <li>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={toggleState.cardDescription !== 'none'}
+                          onChange={(e) =>
+                            updateToggles({
+                              cardDescription: e.target.checked
+                                ? 'default'
+                                : 'none',
+                            })
+                          }
+                        />
+                        <span>Description</span>
+                      </label>
+                      {toggleState.cardDescription !== 'none' && (
+                        <ul>
+                          <li>
+                            <label>
+                              <input
+                                type="checkbox"
+                                checked={
+                                  toggleState.cardDescription ===
+                                  'same-as-title'
+                                }
+                                onChange={(e) =>
+                                  updateToggles({
+                                    cardDescription: e.target.checked
+                                      ? 'same-as-title'
+                                      : 'default',
+                                  })
+                                }
+                              />
+                              <span>Same as title</span>
+                            </label>
+                          </li>
+                        </ul>
+                      )}
+                    </li>
+                    <li>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={toggleState.cardAuthors}
+                          onChange={() =>
+                            updateToggles({
+                              cardAuthors: !toggleState.cardAuthors,
+                            })
+                          }
+                        />
+                        <span>Byline author</span>
+                      </label>
+                    </li>
+                  </ul>
+                )}
               </li>
               <li>
                 <label>
@@ -1465,6 +2002,7 @@ export default function Sandbox() {
                     }}
                     disabled={!toggleState.showQuotes}
                   />
+                  <sup>2</sup>
                 </label>
                 {toggleState.showQuotes && (
                   <ul>
@@ -1659,6 +2197,62 @@ export default function Sandbox() {
                           </label>
                         </li>
                       </ul>
+                    </li>
+                  </ul>
+                )}
+              </li>
+              <li>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={toggleState.showCollectionCard}
+                    onChange={() =>
+                      updateToggles({
+                        showCollectionCard: !toggleState.showCollectionCard,
+                      })
+                    }
+                  />
+                  <span>Collection card</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="6"
+                    value={toggleState.collectionCardsCount}
+                    step="1"
+                    onChange={(e) => {
+                      const count = Math.min(
+                        6,
+                        Math.max(1, parseInt(e.target.value, 10) || 1),
+                      );
+                      updateToggles({
+                        collectionCardsCount: String(count),
+                      });
+                    }}
+                    disabled={!toggleState.showCollectionCard}
+                  />
+                </label>
+                {toggleState.showCollectionCard && (
+                  <ul>
+                    <li>
+                      <label>
+                        <span>Accounts count</span>
+                        <input
+                          type="number"
+                          min="0"
+                          max="25"
+                          value={toggleState.collectionAccountsCount}
+                          step="1"
+                          onChange={(e) => {
+                            const count = Math.max(
+                              0,
+                              parseInt(e.target.value, 10) || 0,
+                            );
+                            updateToggles({
+                              collectionAccountsCount: String(count),
+                            });
+                          }}
+                        />
+                      </label>
                     </li>
                   </ul>
                 )}
@@ -1897,6 +2491,10 @@ export default function Sandbox() {
             <li>
               Link preview card conditionally renders based on presence of other
               elements like media, etc.
+            </li>
+            <li>
+              Only the first quote post is rendered at small/medium size. Set
+              size to Large to show all of them.
             </li>
             {/* <li>"Always hide media" is not supported yet.</li> */}
           </ul>
