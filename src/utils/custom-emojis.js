@@ -2,8 +2,8 @@ import Fuse from 'fuse.js';
 import utfData from 'emojibase-data/en/compact.json';
 import utfShortcodes from 'emojibase-data/en/shortcodes/github.json'
 import utfGroups from 'emojibase-data/meta/groups.json';
-import { api } from './api';
 
+import { api } from './api';
 import pmem from './pmem';
 
 function remapEmojiData() {
