@@ -26,7 +26,6 @@ import { getLangDetector } from '../utils/browser-translator';
 import { useEditHistory } from '../utils/edit-history-context';
 import FilterContext from '../utils/filter-context';
 import { isFiltered } from '../utils/filters';
-import { SAVE_TERMINOLOGY } from '../utils/flags';
 import getTranslateTargetLanguage from '../utils/get-translate-target-language';
 import getHTMLText from '../utils/getHTMLText';
 import haptics from '../utils/haptics';
@@ -51,7 +50,7 @@ import { speak, supportsTTS } from '../utils/speech';
 import states, { getStatus, saveStatus, statusKey } from '../utils/states';
 import statusPeek from '../utils/status-peek';
 import { getAPIVersions, getCurrentAccID } from '../utils/store-utils';
-import supports from '../utils/supports';
+import supports, { supportsVersion } from '../utils/supports';
 import useTruncated from '../utils/useTruncated';
 import visibilityIconsMap from '../utils/visibility-icons-map';
 import visibilityText from '../utils/visibility-text';
@@ -340,6 +339,7 @@ function Status({
 }) {
   const { _, t, i18n } = useLingui();
   const rtf = RTF(i18n.locale);
+  const saveTerminology = supportsVersion('mastodon', '>=5');
 
   if (ghost) {
     const { inReplyToAccountId } = ghost;
@@ -1068,13 +1068,13 @@ function Status({
       if (!isSizeLarge && done) {
         showToast(
           bookmarked
-            ? SAVE_TERMINOLOGY
+            ? saveTerminology
               ? t({
                   message: `Removed @${username || acct}'s post from Saved`,
                   comment: '"Saved" is Saved Posts.',
                 })
               : t`Unbookmarked @${username || acct}'s post`
-            : SAVE_TERMINOLOGY
+            : saveTerminology
               ? t`Saved @${username || acct}'s post`
               : t`Bookmarked @${username || acct}'s post`,
         );
@@ -1440,14 +1440,14 @@ function Status({
                 <Icon icon="bookmark" />
                 <span>
                   {bookmarked
-                    ? SAVE_TERMINOLOGY
+                    ? saveTerminology
                       ? t({
                           message: 'Unsave',
                           context: 'saved post',
                           comment: 'Short for "Remove from Saved".',
                         })
                       : t`Unbookmark`
-                    : SAVE_TERMINOLOGY
+                    : saveTerminology
                       ? t({
                           message: 'Save',
                           context: 'saved post',
@@ -2417,7 +2417,7 @@ function Status({
                 icon="bookmark"
                 size="s"
                 alt={
-                  SAVE_TERMINOLOGY
+                  saveTerminology
                     ? t({
                         message: 'Saved',
                         comment: 'Post is saved to Saved Posts.',
@@ -3344,7 +3344,7 @@ function Status({
                     <StatusButton
                       checked={bookmarked}
                       title={
-                        SAVE_TERMINOLOGY
+                        saveTerminology
                           ? [
                               t({
                                 message: 'Save',
@@ -3358,7 +3358,7 @@ function Status({
                           : [t`Bookmark`, t`Unbookmark`]
                       }
                       alt={
-                        SAVE_TERMINOLOGY
+                        saveTerminology
                           ? [
                               t({
                                 message: 'Save',
@@ -3704,6 +3704,7 @@ const QuoteStatuses = memo(
 
     if (!uniqueQuotes?.length && fallbackQuote?.quotedStatus) {
       // Just render it
+      const { quotedStatus } = fallbackQuote;
       return (
         <div
           class="status-card-container"
@@ -3714,14 +3715,13 @@ const QuoteStatuses = memo(
           <QuoteStatus
             quote={{
               // Same structure as the one in saveStatus (utils/states)
-              id,
+              id: quotedStatus.id,
               instance,
               // url
               state: fallbackQuote.state,
-              // account
               native: true,
               // Inject whole quoteStatus instead of reading from states
-              quoteStatus: fallbackQuote.quotedStatus,
+              quoteStatus: quotedStatus,
             }}
           />
         </div>
